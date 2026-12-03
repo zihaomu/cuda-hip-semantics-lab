@@ -164,10 +164,11 @@
     "signature_probe.py": "b98fe378898d4cf298fd05f06cbfb10dd5b50c11e71942a88b77dfdab03c35c5",
     "summary.json": "27edc3e74122808c397db19ee176b6bc77db6816b596b30841cb586d904c4aa6",
     "transform_probe.py": "4f40863856e7fd6234e489322c1e2a9ba1a68d65503bd89bfbab77f49c8f7c51",
-    "verify.py": "c8e45239f3397f13d0a4e12dd797a71558d60357b64d257a2f1546862bac64e6"
+    "verify.py": "9b959c434e2ac356e2c0f53709783977ee5ca84b3ffa725711b3d330f6f4ab2a"
   },
   "navigation_sha256": {
-    "README.md": "e3cc69236d7dc14c41e129aaebe5e28af251f1619729aa03bbdcb2c188372f61",
+    "README.md": "82cd9362763b558bebb1754cfd066b9e0bd3fbc363d36781184bbea432201562",
+    "README.zh-CN.md": "c2bdbe8d52c980f067b02694b0887315b75998b94c114da46a661356abe5fa3a",
     "blog.zh-CN.md": "2502177eb384cda19a8bfb5c0a106b6b199f3595a259899b6939d3988b8e97a2"
   }
 }

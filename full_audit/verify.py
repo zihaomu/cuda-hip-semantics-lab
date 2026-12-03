@@ -74,7 +74,8 @@ def main():
     recipes=read(ROOT/'results/recipe-check.json')
     assert recipes['header_sha256']==sha(ROOT/'portable_semantics.hpp')
     assert all(v['different_bits']==0 for v in recipes['cases'].values())
-    for p in (markdown,ROOT/'README.md',ROOT/'REPRODUCE.md',ROOT.parent/'README.md',ROOT.parent/'blog.zh-CN.md'):
+    navigation = [ROOT.parent/name for name in ('README.md','README.zh-CN.md','blog.zh-CN.md')]
+    for p in (markdown,ROOT/'README.md',ROOT/'REPRODUCE.md',*navigation):
         for link in re.findall(r'\]\(([^)\n]+)\)',p.read_text()):
             u=urlsplit(link)
             if not (u.scheme or u.netloc or not u.path):
@@ -98,8 +99,7 @@ def main():
         for url,h in pages.items(): cache(url,h)
     files={str(p.relative_to(ROOT)):sha(p) for p in sorted(ROOT.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name!='verification.json'}
     snapshot=dict(official_rows=len(rows),official_tables=len(sources['pages']),source_pages_with_hash=len(pages),reports=reports,
-            files_sha256=files,navigation_sha256={str(p.relative_to(ROOT.parent)):sha(p) for p in
-                              [ROOT.parent/'README.md',ROOT.parent/'blog.zh-CN.md']})
+            files_sha256=files,navigation_sha256={str(p.relative_to(ROOT.parent)):sha(p) for p in navigation})
     record=ROOT/'verification.json'
     if args.record:
         record.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n')
