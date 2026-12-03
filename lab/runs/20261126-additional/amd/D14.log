@@ -1,0 +1,8 @@
+IDENTITY {"backend":"hip","name":"AMD Radeon AI PRO R9700","pci":"0000:e3:00.0","runtime_version":71626385,"driver_api_version":71626385,"warp_size":32,"clock_khz":2350000,"architecture":"gfx1201"}
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+RESULT {"case":"D14","kind":"attribute","requested_max_bytes":1024,"before_max_bytes":65536,"set_code":0,"after_max_bytes":1024}
+RESULT {"case":"D14","kind":"launch","shared_bytes":512,"launch_code":0,"launch_text":"no error","sync_code":0,"value":46,"expected_when_executed":46}
+RESULT {"case":"D14","kind":"launch","shared_bytes":2048,"launch_code":0,"launch_text":"no error","sync_code":0,"value":46,"expected_when_executed":46}
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1

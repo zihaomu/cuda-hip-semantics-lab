@@ -1,0 +1,14 @@
+IDENTITY {"backend":"cuda","name":"NVIDIA GeForce RTX 5090","pci":"0000:81:00.0","runtime_version":13040,"driver_api_version":13040,"warp_size":32,"clock_khz":2407000,"architecture":"sm_120"}
+DSO /usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09
+DSO /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92
+RESULT {"case":"D05","direction":"h2d","host_memory":"pinned_default","bytes":4096,"repetition":0,"delay_nominal_ms":30,"api_host_us":5.700,"stream_complete_at_return":false,"query_code":600,"bad_words":0,"status":"completed_correct"}
+RESULT {"case":"D05","direction":"h2d","host_memory":"pinned_default","bytes":4096,"repetition":1,"delay_nominal_ms":30,"api_host_us":5.020,"stream_complete_at_return":false,"query_code":600,"bad_words":0,"status":"completed_correct"}
+RESULT {"case":"D05","direction":"h2d","host_memory":"pinned_default","bytes":4096,"repetition":2,"delay_nominal_ms":30,"api_host_us":3.000,"stream_complete_at_return":false,"query_code":600,"bad_words":0,"status":"completed_correct"}
+DSO /usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09
+DSO /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92

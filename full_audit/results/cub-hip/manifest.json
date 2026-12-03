@@ -1,0 +1,46 @@
+{
+  "side": "hip",
+  "pci": "0000:43:00.0",
+  "rc": 0,
+  "command": [
+    "/opt/venv/bin/hipcc",
+    "-DAMD",
+    "-x",
+    "hip",
+    "--offload-arch=gfx1201",
+    "--rocm-path=/opt/rocm/core-10.1",
+    "--hip-path=/opt/rocm/core-10.1",
+    "--rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode",
+    "-std=c++17",
+    "-O2",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/cub-hip/cub.cu",
+    "-o",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/cub-hip/cub.bin"
+  ],
+  "native_compile_exit": 1,
+  "replacements": {
+    "CUB_PTX_WARP_THREADS": "warpSize"
+  },
+  "results": {
+    "CUB_MAX": null,
+    "CUB_MIN": null,
+    "CUB_NAMESPACE_BEGIN": 1,
+    "CUB_NAMESPACE_END": 1,
+    "CUB_PTX_ARCH": 1,
+    "CUB_PTX_WARP_THREADS": 32,
+    "CUB_RUNTIME_FUNCTION": 1,
+    "CUB_STDERR": null,
+    "CubDebug": 1,
+    "_CubLog": 1,
+    "__CUB_ALIGN_BYTES": 1
+  },
+  "generator_sha256": "a4dbcc917a76e64f2bee9d30f7152e4fd425af0a1ec3134d71415931c175a014",
+  "template_sha256": "77655eabe38ebba2036fd052fa6511f997f41b56ef9d4c7e0e205c1ec383d83a",
+  "source_sha256": "25b7636765ee8c32888622897bbe7af473cba3c52ed85441e164ababf43c59bc",
+  "binary_sha256": "1b05ff447a7acabcdf92e8640c57aabd8467bfcb77ab92370323ee3cef781f72",
+  "words_sha256": "20e2f7cfe308d5b0d5299d31d4880ac80a7232fe071d2560d07f7ca82ce370a6",
+  "loaded_libraries": {
+    "/opt/rocm/core-10.1/lib/libamdhip64.so.7.16.26385-0000000": "5ad5a94ea0c3a4152b83925330c6c9a59739d4239b3c5e048aa89e1dad609a0a",
+    "/opt/rocm/core-10.1/lib/libhsa-runtime64.so.1.21.0": "676299ffa5f6b00180b8147ff65643d37b30bb39936282850ed55d9d23b7985e"
+  }
+}

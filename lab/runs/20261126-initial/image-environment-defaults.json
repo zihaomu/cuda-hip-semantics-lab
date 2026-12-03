@@ -1,0 +1,12 @@
+{
+  "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+  "scope": "Immutable image defaults inspected after execution; not a substitute for an unrecorded per-process environment. Launcher passes no overrides for these keys.",
+  "environment": {
+    "HIP_HOST_COHERENT": null,
+    "GPU_ENABLE_PAL": null,
+    "HSA_XNACK": null,
+    "HSA_ENABLE_SDMA": null,
+    "GPU_STREAMOPS_CP_WAIT": null,
+    "CUDA_MODULE_LOADING": null
+  }
+}

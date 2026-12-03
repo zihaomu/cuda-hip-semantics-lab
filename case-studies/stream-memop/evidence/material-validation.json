@@ -1,0 +1,49 @@
+{
+  "syntax_checks_passed": true,
+  "help_commands_passed": true,
+  "offline_evidence_audit_passed": true,
+  "runner_cpu_only_fixtures": [
+    {
+      "name": "success",
+      "expected": "NO_MISMATCH",
+      "actual": "NO_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "stale",
+      "expected": "OBSERVED_MISMATCH",
+      "actual": "OBSERVED_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "partial_must_fail",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "passed": true
+    },
+    {
+      "name": "unsupported",
+      "expected": "SKIP",
+      "actual": "SKIP",
+      "passed": true
+    },
+    {
+      "name": "api_error",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "passed": true
+    },
+    {
+      "name": "timeout",
+      "expected": "TIMEOUT",
+      "actual": "TIMEOUT",
+      "passed": true
+    }
+  ],
+  "packaged_scripts_new_gpu_execution": false,
+  "fresh_cuda_or_hip_compilation": false,
+  "note": "Synthetic process-status tests use temporary CPU-only executable fixtures, never counted as CUDA/HIP measurements. Original GPU sources match historically compiled/tested source bytes.",
+  "relative_markdown_links_passed": true,
+  "headline_counts_and_pr_states_verified": true,
+  "validated_utc": "2026-11-04T08:13:23.464866+00:00"
+}

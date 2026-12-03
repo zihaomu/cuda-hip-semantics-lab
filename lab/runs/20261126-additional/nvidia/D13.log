@@ -1,0 +1,16 @@
+IDENTITY {"backend":"cuda","name":"NVIDIA GeForce RTX 5090","pci":"0000:81:00.0","runtime_version":13040,"driver_api_version":13040,"warp_size":32,"clock_khz":2407000,"architecture":"sm_120"}
+DSO /usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09
+DSO /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92
+RESULT {"case":"D13","memory":"null","query_code":0,"type_numeric":0,"host_alias_equals_input":true,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"unregistered_host","query_code":0,"type_numeric":0,"host_alias_equals_input":true,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"mapped_pinned_host","query_code":0,"type_numeric":1,"host_alias_equals_input":true,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"device_base","query_code":0,"type_numeric":2,"host_alias_equals_input":false,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"device_offset16","query_code":0,"type_numeric":2,"host_alias_equals_input":false,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+DSO /usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09
+DSO /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92

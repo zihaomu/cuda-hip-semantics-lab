@@ -1,0 +1,13 @@
+{
+  "number": 13877,
+  "html_url": "https://github.com/ROCm/rocm-systems/pull/13877",
+  "title": "fix(clr): release prior stream writes before memop publication",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "updated_at": "2026-10-27T13:45:48Z",
+  "merge_commit_sha": "592d5d106c1b25f564b4d3270b8f9c102530af35",
+  "head_sha": "65467398df1f6781507dda33227d8f4cf078a2c7",
+  "base_ref": "develop",
+  "observed_utc": "2026-11-04T07:59:55.829353+00:00"
+}

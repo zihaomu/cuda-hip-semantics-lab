@@ -1,0 +1,122 @@
+{
+  "scope": "Official documentation acquisition metadata; no whole-page republication. CUDA references pinned to 13.0; measured toolkit is 13.4.",
+  "sources": [
+    {
+      "id": "HX-memory",
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/memory_management.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/memory_management.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:49.969529+00:00",
+      "html_sha256": "57b23abca79994030ace12701ff31a699f0d161524596eb251ed92c5b0fb5f6f",
+      "title": "Memory management — HIP 7.16.0 Documentation"
+    },
+    {
+      "id": "HX-stream",
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_management.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_management.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:49.830690+00:00",
+      "html_sha256": "2f839ddb7dbb06c80eacecdd6b9a9a695f3438fc58ad9856d981c0c60ceb66b7",
+      "title": "Stream management — HIP 7.16.0 Documentation"
+    },
+    {
+      "id": "HX-device",
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/device_management.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/device_management.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:50.229571+00:00",
+      "html_sha256": "4b96a2f0b72bd0fed378baa3905b034193ecae773181bb8a750d534300d8e86d",
+      "title": "Device management — HIP 7.16.0 Documentation"
+    },
+    {
+      "id": "HX-execution",
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/execution_control.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/execution_control.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:50.294661+00:00",
+      "html_sha256": "f8b7a84a3a364452040634a09ad093c7400350efa70e2f46517a6a8acf8210e2",
+      "title": "Execution control — HIP 7.16.0 Documentation"
+    },
+    {
+      "id": "HX-enums",
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/doxygen/html/group___global_defs.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/doxygen/html/group___global_defs.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:50.786893+00:00",
+      "html_sha256": "0ec3def576bf4a6daad88b03f92ff60821e59cba7bf067f5e4169810ff697942",
+      "title": "HIP Runtime API Reference: Global enum and defines — HIP 7.16.0 Documentation"
+    },
+    {
+      "id": "CX-memory",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__MEMORY.html",
+      "resolved_url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__MEMORY.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:51.149715+00:00",
+      "html_sha256": "401cc6278e48b2b88c3a8488d87a6129abdd98cb5cf46ef41281fd6f7d511550",
+      "title": "CUDA Runtime API :: CUDA Toolkit Documentation"
+    },
+    {
+      "id": "CX-stream",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__STREAM.html",
+      "resolved_url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__STREAM.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:52.223957+00:00",
+      "html_sha256": "3ea7ff936004abe3bedf2c6c53cbcc87621cad0fac5487bc7cbf30ea83adeea0",
+      "title": "CUDA Runtime API :: CUDA Toolkit Documentation"
+    },
+    {
+      "id": "CX-device",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__DEVICE.html",
+      "resolved_url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__DEVICE.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:51.941454+00:00",
+      "html_sha256": "d5011b2442e980dce01112a03ea761f44bdd046b5632591beaf296947a88292d",
+      "title": "CUDA Runtime API :: CUDA Toolkit Documentation"
+    },
+    {
+      "id": "CX-execution",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__EXECUTION.html",
+      "resolved_url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__EXECUTION.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:53.348636+00:00",
+      "html_sha256": "9ed7516275cf4d4dadfff36ef5d1c7d4b8e784c9e191a79f8acc2ddb1c99f8a2",
+      "title": "CUDA Runtime API :: CUDA Toolkit Documentation"
+    },
+    {
+      "id": "CX-math",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SINGLE.html",
+      "resolved_url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SINGLE.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:53.542861+00:00",
+      "html_sha256": "6b8824bc94e583f564d48cca9481610e1a11949d4188e02b08dc98da6635d2c0",
+      "title": "7. Single Precision Intrinsics — CUDA Math API Reference Manual 13.0 documentation"
+    },
+    {
+      "id": "CX-pointer",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/structcudaPointerAttributes.html",
+      "resolved_url": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/structcudaPointerAttributes.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:54.530636+00:00",
+      "html_sha256": "59ae16342cbe149c06a79a5e128ec86d7ff8743376be2eb7cb599027bc3b449a",
+      "title": "CUDA Runtime API :: CUDA Toolkit Documentation"
+    },
+    {
+      "id": "M1",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:54.195957+00:00",
+      "html_sha256": "ad611c6a5c38a791e66a4c7340089fc08c19f3135e75504e964d58aad8e166d2",
+      "title": "CUDA Runtime API supported by HIP — HIPIFY Documentation"
+    },
+    {
+      "id": "M3",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Device_API_supported_by_HIP.html",
+      "resolved_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Device_API_supported_by_HIP.html",
+      "http_status": 200,
+      "retrieved_utc": "2026-11-26T09:41:54.781794+00:00",
+      "html_sha256": "ee7e1daf720d03130d90c6a68427283cf7568bff47e00458c572e7e22d9ad323",
+      "title": "CUDA DEVICE API supported by HIP — HIPIFY Documentation"
+    }
+  ]
+}

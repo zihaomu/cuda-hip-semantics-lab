@@ -1,0 +1,1003 @@
+{
+  "side": "cuda",
+  "pci": "0000:81:00.0",
+  "ops": [
+    {
+      "row": 4210,
+      "cuda": "__h2div",
+      "symbol": "__h2div",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4211,
+      "cuda": "__habs",
+      "symbol": "__habs",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4212,
+      "cuda": "__habs2",
+      "symbol": "__habs2",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4213,
+      "cuda": "__hadd",
+      "symbol": "__hadd",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4214,
+      "cuda": "__hadd2",
+      "symbol": "__hadd2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4215,
+      "cuda": "__hadd2_rn",
+      "symbol": "__hadd2_rn",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4216,
+      "cuda": "__hadd2_sat",
+      "symbol": "__hadd2_sat",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4217,
+      "cuda": "__hadd_rn",
+      "symbol": "__hadd_rn",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4218,
+      "cuda": "__hadd_sat",
+      "symbol": "__hadd_sat",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4221,
+      "cuda": "__half2float",
+      "symbol": "__half2float",
+      "arity": 1,
+      "input": "h",
+      "result": "f32",
+      "portable": false
+    },
+    {
+      "row": 4252,
+      "cuda": "__hbeq2",
+      "symbol": "__hbeq2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4253,
+      "cuda": "__hbequ2",
+      "symbol": "__hbequ2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4254,
+      "cuda": "__hbge2",
+      "symbol": "__hbge2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4255,
+      "cuda": "__hbgeu2",
+      "symbol": "__hbgeu2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4256,
+      "cuda": "__hbgt2",
+      "symbol": "__hbgt2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4257,
+      "cuda": "__hbgtu2",
+      "symbol": "__hbgtu2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4258,
+      "cuda": "__hble2",
+      "symbol": "__hble2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4259,
+      "cuda": "__hbleu2",
+      "symbol": "__hbleu2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4260,
+      "cuda": "__hblt2",
+      "symbol": "__hblt2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4261,
+      "cuda": "__hbltu2",
+      "symbol": "__hbltu2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4262,
+      "cuda": "__hbne2",
+      "symbol": "__hbne2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4263,
+      "cuda": "__hbneu2",
+      "symbol": "__hbneu2",
+      "arity": 2,
+      "input": "v",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4265,
+      "cuda": "__hdiv",
+      "symbol": "__hdiv",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4266,
+      "cuda": "__heq",
+      "symbol": "__heq",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4267,
+      "cuda": "__heq2",
+      "symbol": "__heq2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4269,
+      "cuda": "__hequ",
+      "symbol": "__hequ",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4270,
+      "cuda": "__hequ2",
+      "symbol": "__hequ2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4272,
+      "cuda": "__hfma",
+      "symbol": "__hfma",
+      "arity": 3,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4273,
+      "cuda": "__hfma2",
+      "symbol": "__hfma2",
+      "arity": 3,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4275,
+      "cuda": "__hfma2_sat",
+      "symbol": "__hfma2_sat",
+      "arity": 3,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4277,
+      "cuda": "__hfma_sat",
+      "symbol": "__hfma_sat",
+      "arity": 3,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4278,
+      "cuda": "__hge",
+      "symbol": "__hge",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4279,
+      "cuda": "__hge2",
+      "symbol": "__hge2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4281,
+      "cuda": "__hgeu",
+      "symbol": "__hgeu",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4282,
+      "cuda": "__hgeu2",
+      "symbol": "__hgeu2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4284,
+      "cuda": "__hgt",
+      "symbol": "__hgt",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4285,
+      "cuda": "__hgt2",
+      "symbol": "__hgt2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4287,
+      "cuda": "__hgtu",
+      "symbol": "__hgtu",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4288,
+      "cuda": "__hgtu2",
+      "symbol": "__hgtu2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4298,
+      "cuda": "__hisinf",
+      "symbol": "__hisinf",
+      "arity": 1,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4299,
+      "cuda": "__hisnan",
+      "symbol": "__hisnan",
+      "arity": 1,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4300,
+      "cuda": "__hisnan2",
+      "symbol": "__hisnan2",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4301,
+      "cuda": "__hle",
+      "symbol": "__hle",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4302,
+      "cuda": "__hle2",
+      "symbol": "__hle2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4304,
+      "cuda": "__hleu",
+      "symbol": "__hleu",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4305,
+      "cuda": "__hleu2",
+      "symbol": "__hleu2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4307,
+      "cuda": "__hlt",
+      "symbol": "__hlt",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4308,
+      "cuda": "__hlt2",
+      "symbol": "__hlt2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4310,
+      "cuda": "__hltu",
+      "symbol": "__hltu",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4311,
+      "cuda": "__hltu2",
+      "symbol": "__hltu2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4313,
+      "cuda": "__hmax",
+      "symbol": "__hmax",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4314,
+      "cuda": "__hmax2",
+      "symbol": "__hmax2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4316,
+      "cuda": "__hmax_nan",
+      "symbol": "__hmax_nan",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4317,
+      "cuda": "__hmin",
+      "symbol": "__hmin",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4318,
+      "cuda": "__hmin2",
+      "symbol": "__hmin2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4320,
+      "cuda": "__hmin_nan",
+      "symbol": "__hmin_nan",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4321,
+      "cuda": "__hmul",
+      "symbol": "__hmul",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4322,
+      "cuda": "__hmul2",
+      "symbol": "__hmul2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4323,
+      "cuda": "__hmul2_rn",
+      "symbol": "__hmul2_rn",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4324,
+      "cuda": "__hmul2_sat",
+      "symbol": "__hmul2_sat",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4325,
+      "cuda": "__hmul_rn",
+      "symbol": "__hmul_rn",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4326,
+      "cuda": "__hmul_sat",
+      "symbol": "__hmul_sat",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4327,
+      "cuda": "__hne",
+      "symbol": "__hne",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4328,
+      "cuda": "__hne2",
+      "symbol": "__hne2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4330,
+      "cuda": "__hneg",
+      "symbol": "__hneg",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4331,
+      "cuda": "__hneg2",
+      "symbol": "__hneg2",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4332,
+      "cuda": "__hneu",
+      "symbol": "__hneu",
+      "arity": 2,
+      "input": "h",
+      "result": "int",
+      "portable": false
+    },
+    {
+      "row": 4333,
+      "cuda": "__hneu2",
+      "symbol": "__hneu2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4335,
+      "cuda": "__hsub",
+      "symbol": "__hsub",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4336,
+      "cuda": "__hsub2",
+      "symbol": "__hsub2",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4337,
+      "cuda": "__hsub2_rn",
+      "symbol": "__hsub2_rn",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4338,
+      "cuda": "__hsub2_sat",
+      "symbol": "__hsub2_sat",
+      "arity": 2,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4339,
+      "cuda": "__hsub_rn",
+      "symbol": "__hsub_rn",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4340,
+      "cuda": "__hsub_sat",
+      "symbol": "__hsub_sat",
+      "arity": 2,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4757,
+      "cuda": "h2ceil",
+      "symbol": "h2ceil",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4758,
+      "cuda": "h2cos",
+      "symbol": "h2cos",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4759,
+      "cuda": "h2exp",
+      "symbol": "h2exp",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4760,
+      "cuda": "h2exp10",
+      "symbol": "h2exp10",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4761,
+      "cuda": "h2exp2",
+      "symbol": "h2exp2",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4762,
+      "cuda": "h2floor",
+      "symbol": "h2floor",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4763,
+      "cuda": "h2log",
+      "symbol": "h2log",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4764,
+      "cuda": "h2log10",
+      "symbol": "h2log10",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4765,
+      "cuda": "h2log2",
+      "symbol": "h2log2",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4766,
+      "cuda": "h2rcp",
+      "symbol": "h2rcp",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4767,
+      "cuda": "h2rint",
+      "symbol": "h2rint",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4768,
+      "cuda": "h2rsqrt",
+      "symbol": "h2rsqrt",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4769,
+      "cuda": "h2sin",
+      "symbol": "h2sin",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4770,
+      "cuda": "h2sqrt",
+      "symbol": "h2sqrt",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4773,
+      "cuda": "h2trunc",
+      "symbol": "h2trunc",
+      "arity": 1,
+      "input": "v",
+      "result": "v",
+      "portable": false
+    },
+    {
+      "row": 4774,
+      "cuda": "hceil",
+      "symbol": "hceil",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4775,
+      "cuda": "hcos",
+      "symbol": "hcos",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4776,
+      "cuda": "hexp",
+      "symbol": "hexp",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4777,
+      "cuda": "hexp10",
+      "symbol": "hexp10",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4778,
+      "cuda": "hexp2",
+      "symbol": "hexp2",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4779,
+      "cuda": "hfloor",
+      "symbol": "hfloor",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4780,
+      "cuda": "hlog",
+      "symbol": "hlog",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4781,
+      "cuda": "hlog10",
+      "symbol": "hlog10",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4782,
+      "cuda": "hlog2",
+      "symbol": "hlog2",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4783,
+      "cuda": "hrcp",
+      "symbol": "hrcp",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4784,
+      "cuda": "hrint",
+      "symbol": "hrint",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4785,
+      "cuda": "hrsqrt",
+      "symbol": "hrsqrt",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4786,
+      "cuda": "hsin",
+      "symbol": "hsin",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4787,
+      "cuda": "hsqrt",
+      "symbol": "hsqrt",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    },
+    {
+      "row": 4790,
+      "cuda": "htrunc",
+      "symbol": "htrunc",
+      "arity": 1,
+      "input": "h",
+      "result": "h",
+      "portable": false
+    }
+  ],
+  "samples": [
+    0,
+    1,
+    1023,
+    1024,
+    5120,
+    13312,
+    14336,
+    15359,
+    15360,
+    15361,
+    15872,
+    16384,
+    16896,
+    18688,
+    31743,
+    31744,
+    32257,
+    32768,
+    32769,
+    33791,
+    33792,
+    37888,
+    46080,
+    47104,
+    48127,
+    48128,
+    48129,
+    48640,
+    49152,
+    49664,
+    51456,
+    64511,
+    64512,
+    65025
+  ],
+  "rc": 0,
+  "compile": [
+    "/usr/local/cuda-13.4/bin/nvcc",
+    "-arch=sm_120",
+    "-cudart=shared",
+    "-std=c++17",
+    "-O2",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/half-cuda/half.cu",
+    "-o",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/half-cuda/half.bin"
+  ],
+  "run": [
+    "/home/zihaomu/hip-cuda-full-audit-20261203/half-cuda/half.bin",
+    "0000:81:00.0"
+  ],
+  "generator_sha256": "0de820e0b82408978175efef75d97baa5d4e12a25000d91e5077de66f0cd52e1",
+  "template_sha256": "77655eabe38ebba2036fd052fa6511f997f41b56ef9d4c7e0e205c1ec383d83a",
+  "source_sha256": "70454ab5f1f6ccfc377c837cc5421c34de484d5c53916abaa41a263642ad5734",
+  "binary_sha256": "aac5a8d0463a73e7883a35b750129f51b02fbc42e2511778638fa1aa876877e4",
+  "raw_compressed_sha256": "a6d1ae82fbc698b390b4f62c3a0d628f6fde3569cbf7192d081a7f83827aedbd",
+  "raw_sha256": "31caa7d15e8d6ff3477d317e612bde178aa679c1e1133f2b8d05f24b1293d43e",
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  }
+}

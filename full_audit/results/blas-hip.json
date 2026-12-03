@@ -1,0 +1,132 @@
+{
+  "pci": "0000:43:00.0",
+  "source_sha256": "1c254076c6bd57b04d085c304ebd8583326e4a5dc5751fb09204919fe6e79b4b",
+  "rc": 0,
+  "cases": {
+    "finite": [
+      "-3",
+      "4",
+      "0",
+      "1"
+    ],
+    "ties": [
+      "-4",
+      "4",
+      "4",
+      "-4"
+    ],
+    "nan_first": [
+      "nan",
+      "3",
+      "1",
+      "2"
+    ],
+    "nan_last": [
+      "3",
+      "1",
+      "2",
+      "nan"
+    ],
+    "signed_zeros": [
+      "-0.0",
+      "0.0",
+      "-0.0",
+      "0.0"
+    ],
+    "two_inf": [
+      "inf",
+      "2",
+      "-inf",
+      "1"
+    ]
+  },
+  "results": {
+    "hipblasIsamin": {
+      "finite": 3,
+      "ties": 1,
+      "nan_first": 1,
+      "nan_last": 2,
+      "signed_zeros": 1,
+      "two_inf": 4
+    },
+    "hipblasIsamax": {
+      "finite": 2,
+      "ties": 1,
+      "nan_first": 1,
+      "nan_last": 1,
+      "signed_zeros": 1,
+      "two_inf": 1
+    },
+    "hipblasSasum": {
+      "finite": "00000041",
+      "ties": "00008041",
+      "nan_first": "0000c07f",
+      "nan_last": "0000c07f",
+      "signed_zeros": "00000000",
+      "two_inf": "0000807f"
+    },
+    "hipblasSnrm2": {
+      "finite": "2b2ba340",
+      "ties": "00000041",
+      "nan_first": "0000c07f",
+      "nan_last": "0000c07f",
+      "signed_zeros": "00000000",
+      "two_inf": "0000807f"
+    },
+    "hipblasSdot": {
+      "finite": "0000d041",
+      "ties": "00008042",
+      "nan_first": "0000c07f",
+      "nan_last": "0000c07f",
+      "signed_zeros": "00000000",
+      "two_inf": "0000807f"
+    },
+    "hipblasIdamin": {
+      "finite": 3,
+      "ties": 1,
+      "nan_first": 1,
+      "nan_last": 2,
+      "signed_zeros": 1,
+      "two_inf": 4
+    },
+    "hipblasIdamax": {
+      "finite": 2,
+      "ties": 1,
+      "nan_first": 1,
+      "nan_last": 1,
+      "signed_zeros": 1,
+      "two_inf": 1
+    },
+    "hipblasDasum": {
+      "finite": "0000000000002040",
+      "ties": "0000000000003040",
+      "nan_first": "000000000000f87f",
+      "nan_last": "000000000000f87f",
+      "signed_zeros": "0000000000000000",
+      "two_inf": "000000000000f07f"
+    },
+    "hipblasDnrm2": {
+      "finite": "f62f125f65651440",
+      "ties": "0000000000002040",
+      "nan_first": "000000000000f87f",
+      "nan_last": "000000000000f87f",
+      "signed_zeros": "0000000000000000",
+      "two_inf": "000000000000f07f"
+    },
+    "hipblasDdot": {
+      "finite": "0000000000003a40",
+      "ties": "0000000000005040",
+      "nan_first": "000000000000f87f",
+      "nan_last": "000000000000f87f",
+      "signed_zeros": "0000000000000000",
+      "two_inf": "000000000000f07f"
+    }
+  },
+  "float_encoding": "host little-endian IEEE bytes",
+  "loaded_libraries": {
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5": "52fa89ce901efb729d63cd675bf591ae0605710f15ddd6e89dea4e80cf760237",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/libhipblas.so.3": "d98e00f04bc8c5fc1c18e9934127b3907598979044c1bb07bba5894575353033"
+  }
+}

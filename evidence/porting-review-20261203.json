@@ -1,0 +1,58 @@
+{
+  "reviewed_utc": "2026-12-03T03:42:47.654367+00:00",
+  "article_title": "CUDA 与 HIP：接口映射之外的语义差异",
+  "article_status": "local migration examples edition",
+  "files_sha256": {
+    "blog.zh-CN.md": "5f6677969473de0aa694a386f60ff727a7f6ed6204ccad5e3421cfc49a5bd75d",
+    "porting/README.md": "9d4432cf90d3f5660a65d9b55905daaa404679d6b195989b234e47865d207807",
+    "README.md": "f883642496bd4543d9c79af81997e29aeec1b24df4031e86cc6ea80c6e016995",
+    "porting/compare_divide.py": "536b067d2392996f7f28f2316da17f8212acb3fb13cb2d7b29967baea2f803e5",
+    "porting/results/hip/manifest.json": "a09c9745a0012cddd37b862250f390524cd8b5e3161406485dd9414f57f0af8f",
+    "porting/results/cuda/manifest.json": "982f30c26fb941d7d54b296d7c9bcbd33eb97603245df5d4fda1b0b765a9394b",
+    "porting/results/divide-comparison.json": "5ee9da8bebbee560048cce7e0d749eb2a1e3d493c8a96b320cfd6cdd59085d7f"
+  },
+  "case_anchors": [
+    "d01",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "d06",
+    "d07",
+    "d08",
+    "d09",
+    "d10",
+    "d11",
+    "d12",
+    "d13",
+    "d14",
+    "d15",
+    "d16"
+  ],
+  "local_markdown_links_checked": 96,
+  "successful_formal_commands_verified": 8,
+  "lab_20261126_sha256sums_verified": true,
+  "cross_backend_divide_comparison": {
+    "inputs": 56,
+    "identical_bits": 39,
+    "different_nan_bits": 17,
+    "mismatches": []
+  },
+  "new_hip_modes": "single device, eager, wave32, memory pools supported",
+  "prior_evidence_only": [
+    "Graph replay",
+    "original API observations"
+  ],
+  "outside_new_measurements": [
+    "wave64 runtime",
+    "latency/throughput qualification",
+    "multi-stream pool or concurrent ticket stress"
+  ],
+  "passed": true,
+  "mapping_scope_clarification": {
+    "utc": "2026-12-03T03:50:47.373239+00:00",
+    "sample_rows": 47,
+    "runtime_memory_management_rows_with_hip_name": 60,
+    "runtime_graph_management_rows_with_hip_name": 87
+  }
+}

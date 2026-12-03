@@ -1,0 +1,132 @@
+[
+  {
+    "cuda_api": "cudaMemset",
+    "hip_api": "hipMemset",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D09"
+  },
+  {
+    "cuda_api": "cudaMemsetAsync",
+    "hip_api": "hipMemsetAsync",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D09"
+  },
+  {
+    "cuda_api": "cudaStreamDestroy",
+    "hip_api": "hipStreamDestroy",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D10"
+  },
+  {
+    "cuda_api": "cudaMallocAsync",
+    "hip_api": "hipMallocAsync",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D11"
+  },
+  {
+    "cuda_api": "cudaDeviceGetLimit",
+    "hip_api": "hipDeviceGetLimit",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D12"
+  },
+  {
+    "cuda_api": "cudaDeviceSetLimit",
+    "hip_api": "hipDeviceSetLimit",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D12"
+  },
+  {
+    "cuda_api": "cudaPointerGetAttributes",
+    "hip_api": "hipPointerGetAttributes",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D13"
+  },
+  {
+    "cuda_api": "cudaFuncSetAttribute",
+    "hip_api": "hipFuncSetAttribute",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D14"
+  },
+  {
+    "cuda_api": "cudaFuncGetAttributes",
+    "hip_api": "hipFuncGetAttributes",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D14"
+  },
+  {
+    "cuda_api": "cudaDeviceGetStreamPriorityRange",
+    "hip_api": "hipDeviceGetStreamPriorityRange",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D15"
+  },
+  {
+    "cuda_api": "cudaStreamCreateWithPriority",
+    "hip_api": "hipStreamCreateWithPriority",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D15"
+  },
+  {
+    "cuda_api": "cudaStreamGetPriority",
+    "hip_api": "hipStreamGetPriority",
+    "mapping_source": "M1",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "api_family": "runtime",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D15"
+  },
+  {
+    "cuda_api": "__fdividef",
+    "hip_api": "__fdividef",
+    "mapping_source": "M3",
+    "mapping_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Device_API_supported_by_HIP.html",
+    "api_family": "device",
+    "evidence_kind": "official_name_mapping",
+    "review_note": "Name mapping only; read API-specific contracts.",
+    "semantic_review": "D16"
+  }
+]

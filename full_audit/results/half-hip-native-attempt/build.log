@@ -1,0 +1,72 @@
+/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/half-hip/half.cu:78:21: error: use of undeclared identifier '__hmax2'; did you mean '__hmax'?
+   78 | case 51: value=pack(__hmax2(xv,yv));break;
+      |                     ^~~~~~~
+      |                     __hmax
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:758:31: note: '__hmax' declared here
+  758 | inline __HOST_DEVICE__ __half __hmax(const __half x, const __half y) {
+      |                               ^
+/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/half-hip/half.cu:78:29: error: no viable conversion from '__half2' to '__half'
+   78 | case 51: value=pack(__hmax2(xv,yv));break;
+      |                             ^~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:86:29: note: candidate constructor not viable: no known conversion from '__half2' to 'const __half_raw &' for 1st argument
+   86 |   __HOST_DEVICE__ constexpr __half(const __half_raw& x) : __x{x.x} {}
+      |                             ^      ~~~~~~~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:89:3: note: candidate constructor not viable: no known conversion from '__half2' to 'decltype(data)' (aka '_Float16') for 1st argument
+   89 |   __half(decltype(data) x) : data{x} {}
+      |   ^      ~~~~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:94:3: note: candidate constructor not viable: no known conversion from '__half2' to 'const __half &' for 1st argument
+   94 |   __half(const __half&) = default;
+      |   ^      ~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:96:3: note: candidate constructor not viable: no known conversion from '__half2' to '__half &&' for 1st argument
+   96 |   __half(__half&&) = default;
+      |   ^      ~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:70:40: note: candidate template ignored: disabled by 'enable_if' [with T = __half2]
+   70 |     typename __hip_internal::enable_if<cond, T>::type;
+      |                                        ^
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:70:40: note: candidate template ignored: disabled by 'enable_if' [with T = __half2]
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:346:3: note: candidate function
+  346 |   operator decltype(data)() const { return data; }
+      |   ^
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:348:3: note: candidate function
+  348 |   operator __half2_raw() const {
+      |   ^
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:758:51: note: passing argument to parameter 'x' here
+  758 | inline __HOST_DEVICE__ __half __hmax(const __half x, const __half y) {
+      |                                                   ^
+/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/half-hip/half.cu:81:21: error: use of undeclared identifier '__hmin2'; did you mean '__hmin'?
+   81 | case 54: value=pack(__hmin2(xv,yv));break;
+      |                     ^~~~~~~
+      |                     __hmin
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:771:31: note: '__hmin' declared here
+  771 | inline __HOST_DEVICE__ __half __hmin(const __half x, const __half y) {
+      |                               ^
+/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/half-hip/half.cu:81:29: error: no viable conversion from '__half2' to '__half'
+   81 | case 54: value=pack(__hmin2(xv,yv));break;
+      |                             ^~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:86:29: note: candidate constructor not viable: no known conversion from '__half2' to 'const __half_raw &' for 1st argument
+   86 |   __HOST_DEVICE__ constexpr __half(const __half_raw& x) : __x{x.x} {}
+      |                             ^      ~~~~~~~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:89:3: note: candidate constructor not viable: no known conversion from '__half2' to 'decltype(data)' (aka '_Float16') for 1st argument
+   89 |   __half(decltype(data) x) : data{x} {}
+      |   ^      ~~~~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:94:3: note: candidate constructor not viable: no known conversion from '__half2' to 'const __half &' for 1st argument
+   94 |   __half(const __half&) = default;
+      |   ^      ~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:96:3: note: candidate constructor not viable: no known conversion from '__half2' to '__half &&' for 1st argument
+   96 |   __half(__half&&) = default;
+      |   ^      ~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:70:40: note: candidate template ignored: disabled by 'enable_if' [with T = __half2]
+   70 |     typename __hip_internal::enable_if<cond, T>::type;
+      |                                        ^
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:70:40: note: candidate template ignored: disabled by 'enable_if' [with T = __half2]
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:346:3: note: candidate function
+  346 |   operator decltype(data)() const { return data; }
+      |   ^
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:348:3: note: candidate function
+  348 |   operator __half2_raw() const {
+      |   ^
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_hip_fp16.h:771:51: note: passing argument to parameter 'x' here
+  771 | inline __HOST_DEVICE__ __half __hmin(const __half x, const __half y) {
+      |                                                   ^
+4 errors generated when compiling for gfx1201.
+failed to execute:/opt/rocm/core-10.1/lib/llvm/bin/clang++  --offload-arch=gfx1201 --driver-mode=g++ --hip-link  -DAMD -x hip --rocm-path=/opt/rocm/core-10.1 --hip-path=/opt/rocm/core-10.1 --rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode -std=c++17 -O2 /home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/half-hip/half.cu -o "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/half-hip/half.bin"

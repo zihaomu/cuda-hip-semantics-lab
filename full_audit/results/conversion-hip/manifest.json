@@ -1,0 +1,901 @@
+{
+  "side": "hip",
+  "pci": "0000:43:00.0",
+  "ops": [
+    {
+      "row": 4047,
+      "cuda": "__bfloat162float",
+      "symbol": "__bfloat162float",
+      "source": "bfloat16",
+      "dest": "float"
+    },
+    {
+      "row": 4094,
+      "cuda": "__double2bfloat16",
+      "symbol": "__double2bfloat16",
+      "source": "double",
+      "dest": "bfloat16"
+    },
+    {
+      "row": 4095,
+      "cuda": "__double2float_rd",
+      "symbol": "__double2float_rd",
+      "source": "double",
+      "dest": "float"
+    },
+    {
+      "row": 4096,
+      "cuda": "__double2float_rn",
+      "symbol": "__double2float_rn",
+      "source": "double",
+      "dest": "float"
+    },
+    {
+      "row": 4097,
+      "cuda": "__double2float_ru",
+      "symbol": "__double2float_ru",
+      "source": "double",
+      "dest": "float"
+    },
+    {
+      "row": 4098,
+      "cuda": "__double2float_rz",
+      "symbol": "__double2float_rz",
+      "source": "double",
+      "dest": "float"
+    },
+    {
+      "row": 4101,
+      "cuda": "__double2int_rd",
+      "symbol": "__double2int_rd",
+      "source": "double",
+      "dest": "int"
+    },
+    {
+      "row": 4102,
+      "cuda": "__double2int_rn",
+      "symbol": "__double2int_rn",
+      "source": "double",
+      "dest": "int"
+    },
+    {
+      "row": 4103,
+      "cuda": "__double2int_ru",
+      "symbol": "__double2int_ru",
+      "source": "double",
+      "dest": "int"
+    },
+    {
+      "row": 4104,
+      "cuda": "__double2int_rz",
+      "symbol": "__double2int_rz",
+      "source": "double",
+      "dest": "int"
+    },
+    {
+      "row": 4105,
+      "cuda": "__double2ll_rd",
+      "symbol": "__double2ll_rd",
+      "source": "double",
+      "dest": "ll"
+    },
+    {
+      "row": 4106,
+      "cuda": "__double2ll_rn",
+      "symbol": "__double2ll_rn",
+      "source": "double",
+      "dest": "ll"
+    },
+    {
+      "row": 4107,
+      "cuda": "__double2ll_ru",
+      "symbol": "__double2ll_ru",
+      "source": "double",
+      "dest": "ll"
+    },
+    {
+      "row": 4108,
+      "cuda": "__double2ll_rz",
+      "symbol": "__double2ll_rz",
+      "source": "double",
+      "dest": "ll"
+    },
+    {
+      "row": 4110,
+      "cuda": "__double2uint_rd",
+      "symbol": "__double2uint_rd",
+      "source": "double",
+      "dest": "uint"
+    },
+    {
+      "row": 4111,
+      "cuda": "__double2uint_rn",
+      "symbol": "__double2uint_rn",
+      "source": "double",
+      "dest": "uint"
+    },
+    {
+      "row": 4112,
+      "cuda": "__double2uint_ru",
+      "symbol": "__double2uint_ru",
+      "source": "double",
+      "dest": "uint"
+    },
+    {
+      "row": 4113,
+      "cuda": "__double2uint_rz",
+      "symbol": "__double2uint_rz",
+      "source": "double",
+      "dest": "uint"
+    },
+    {
+      "row": 4114,
+      "cuda": "__double2ull_rd",
+      "symbol": "__double2ull_rd",
+      "source": "double",
+      "dest": "ull"
+    },
+    {
+      "row": 4115,
+      "cuda": "__double2ull_rn",
+      "symbol": "__double2ull_rn",
+      "source": "double",
+      "dest": "ull"
+    },
+    {
+      "row": 4116,
+      "cuda": "__double2ull_ru",
+      "symbol": "__double2ull_ru",
+      "source": "double",
+      "dest": "ull"
+    },
+    {
+      "row": 4117,
+      "cuda": "__double2ull_rz",
+      "symbol": "__double2ull_rz",
+      "source": "double",
+      "dest": "ull"
+    },
+    {
+      "row": 4149,
+      "cuda": "__float2bfloat16",
+      "symbol": "__float2bfloat16",
+      "source": "float",
+      "dest": "bfloat16"
+    },
+    {
+      "row": 4155,
+      "cuda": "__float2half",
+      "symbol": "__float2half",
+      "source": "float",
+      "dest": "half"
+    },
+    {
+      "row": 4157,
+      "cuda": "__float2half_rd",
+      "symbol": "__float2half_rd",
+      "source": "float",
+      "dest": "half"
+    },
+    {
+      "row": 4158,
+      "cuda": "__float2half_rn",
+      "symbol": "__float2half_rn",
+      "source": "float",
+      "dest": "half"
+    },
+    {
+      "row": 4159,
+      "cuda": "__float2half_ru",
+      "symbol": "__float2half_ru",
+      "source": "float",
+      "dest": "half"
+    },
+    {
+      "row": 4160,
+      "cuda": "__float2half_rz",
+      "symbol": "__float2half_rz",
+      "source": "float",
+      "dest": "half"
+    },
+    {
+      "row": 4161,
+      "cuda": "__float2int_rd",
+      "symbol": "__float2int_rd",
+      "source": "float",
+      "dest": "int"
+    },
+    {
+      "row": 4162,
+      "cuda": "__float2int_rn",
+      "symbol": "__float2int_rn",
+      "source": "float",
+      "dest": "int"
+    },
+    {
+      "row": 4163,
+      "cuda": "__float2int_ru",
+      "symbol": "__float2int_ru",
+      "source": "float",
+      "dest": "int"
+    },
+    {
+      "row": 4164,
+      "cuda": "__float2int_rz",
+      "symbol": "__float2int_rz",
+      "source": "float",
+      "dest": "int"
+    },
+    {
+      "row": 4165,
+      "cuda": "__float2ll_rd",
+      "symbol": "__float2ll_rd",
+      "source": "float",
+      "dest": "ll"
+    },
+    {
+      "row": 4166,
+      "cuda": "__float2ll_rn",
+      "symbol": "__float2ll_rn",
+      "source": "float",
+      "dest": "ll"
+    },
+    {
+      "row": 4167,
+      "cuda": "__float2ll_ru",
+      "symbol": "__float2ll_ru",
+      "source": "float",
+      "dest": "ll"
+    },
+    {
+      "row": 4168,
+      "cuda": "__float2ll_rz",
+      "symbol": "__float2ll_rz",
+      "source": "float",
+      "dest": "ll"
+    },
+    {
+      "row": 4169,
+      "cuda": "__float2uint_rd",
+      "symbol": "__float2uint_rd",
+      "source": "float",
+      "dest": "uint"
+    },
+    {
+      "row": 4170,
+      "cuda": "__float2uint_rn",
+      "symbol": "__float2uint_rn",
+      "source": "float",
+      "dest": "uint"
+    },
+    {
+      "row": 4171,
+      "cuda": "__float2uint_ru",
+      "symbol": "__float2uint_ru",
+      "source": "float",
+      "dest": "uint"
+    },
+    {
+      "row": 4172,
+      "cuda": "__float2uint_rz",
+      "symbol": "__float2uint_rz",
+      "source": "float",
+      "dest": "uint"
+    },
+    {
+      "row": 4173,
+      "cuda": "__float2ull_rd",
+      "symbol": "__float2ull_rd",
+      "source": "float",
+      "dest": "ull"
+    },
+    {
+      "row": 4174,
+      "cuda": "__float2ull_rn",
+      "symbol": "__float2ull_rn",
+      "source": "float",
+      "dest": "ull"
+    },
+    {
+      "row": 4175,
+      "cuda": "__float2ull_ru",
+      "symbol": "__float2ull_ru",
+      "source": "float",
+      "dest": "ull"
+    },
+    {
+      "row": 4176,
+      "cuda": "__float2ull_rz",
+      "symbol": "__float2ull_rz",
+      "source": "float",
+      "dest": "ull"
+    },
+    {
+      "row": 4221,
+      "cuda": "__half2float",
+      "symbol": "__half2float",
+      "source": "half",
+      "dest": "float"
+    },
+    {
+      "row": 4223,
+      "cuda": "__half2int_rd",
+      "symbol": "__half2int_rd",
+      "source": "half",
+      "dest": "int"
+    },
+    {
+      "row": 4224,
+      "cuda": "__half2int_rn",
+      "symbol": "__half2int_rn",
+      "source": "half",
+      "dest": "int"
+    },
+    {
+      "row": 4225,
+      "cuda": "__half2int_ru",
+      "symbol": "__half2int_ru",
+      "source": "half",
+      "dest": "int"
+    },
+    {
+      "row": 4226,
+      "cuda": "__half2int_rz",
+      "symbol": "__half2int_rz",
+      "source": "half",
+      "dest": "int"
+    },
+    {
+      "row": 4227,
+      "cuda": "__half2ll_rd",
+      "symbol": "__half2ll_rd",
+      "source": "half",
+      "dest": "ll"
+    },
+    {
+      "row": 4228,
+      "cuda": "__half2ll_rn",
+      "symbol": "__half2ll_rn",
+      "source": "half",
+      "dest": "ll"
+    },
+    {
+      "row": 4229,
+      "cuda": "__half2ll_ru",
+      "symbol": "__half2ll_ru",
+      "source": "half",
+      "dest": "ll"
+    },
+    {
+      "row": 4230,
+      "cuda": "__half2ll_rz",
+      "symbol": "__half2ll_rz",
+      "source": "half",
+      "dest": "ll"
+    },
+    {
+      "row": 4231,
+      "cuda": "__half2short_rd",
+      "symbol": "__half2short_rd",
+      "source": "half",
+      "dest": "short"
+    },
+    {
+      "row": 4232,
+      "cuda": "__half2short_rn",
+      "symbol": "__half2short_rn",
+      "source": "half",
+      "dest": "short"
+    },
+    {
+      "row": 4233,
+      "cuda": "__half2short_ru",
+      "symbol": "__half2short_ru",
+      "source": "half",
+      "dest": "short"
+    },
+    {
+      "row": 4234,
+      "cuda": "__half2short_rz",
+      "symbol": "__half2short_rz",
+      "source": "half",
+      "dest": "short"
+    },
+    {
+      "row": 4236,
+      "cuda": "__half2uint_rd",
+      "symbol": "__half2uint_rd",
+      "source": "half",
+      "dest": "uint"
+    },
+    {
+      "row": 4237,
+      "cuda": "__half2uint_rn",
+      "symbol": "__half2uint_rn",
+      "source": "half",
+      "dest": "uint"
+    },
+    {
+      "row": 4238,
+      "cuda": "__half2uint_ru",
+      "symbol": "__half2uint_ru",
+      "source": "half",
+      "dest": "uint"
+    },
+    {
+      "row": 4239,
+      "cuda": "__half2uint_rz",
+      "symbol": "__half2uint_rz",
+      "source": "half",
+      "dest": "uint"
+    },
+    {
+      "row": 4240,
+      "cuda": "__half2ull_rd",
+      "symbol": "__half2ull_rd",
+      "source": "half",
+      "dest": "ull"
+    },
+    {
+      "row": 4241,
+      "cuda": "__half2ull_rn",
+      "symbol": "__half2ull_rn",
+      "source": "half",
+      "dest": "ull"
+    },
+    {
+      "row": 4242,
+      "cuda": "__half2ull_ru",
+      "symbol": "__half2ull_ru",
+      "source": "half",
+      "dest": "ull"
+    },
+    {
+      "row": 4243,
+      "cuda": "__half2ull_rz",
+      "symbol": "__half2ull_rz",
+      "source": "half",
+      "dest": "ull"
+    },
+    {
+      "row": 4244,
+      "cuda": "__half2ushort_rd",
+      "symbol": "__half2ushort_rd",
+      "source": "half",
+      "dest": "ushort"
+    },
+    {
+      "row": 4245,
+      "cuda": "__half2ushort_rn",
+      "symbol": "__half2ushort_rn",
+      "source": "half",
+      "dest": "ushort"
+    },
+    {
+      "row": 4246,
+      "cuda": "__half2ushort_ru",
+      "symbol": "__half2ushort_ru",
+      "source": "half",
+      "dest": "ushort"
+    },
+    {
+      "row": 4247,
+      "cuda": "__half2ushort_rz",
+      "symbol": "__half2ushort_rz",
+      "source": "half",
+      "dest": "ushort"
+    },
+    {
+      "row": 4342,
+      "cuda": "__int2bfloat16_rn",
+      "symbol": "__int2bfloat16_rn",
+      "source": "int",
+      "dest": "bfloat16"
+    },
+    {
+      "row": 4345,
+      "cuda": "__int2double_rn",
+      "symbol": "__int2double_rn",
+      "source": "int",
+      "dest": "double"
+    },
+    {
+      "row": 4346,
+      "cuda": "__int2float_rd",
+      "symbol": "__int2float_rd",
+      "source": "int",
+      "dest": "float"
+    },
+    {
+      "row": 4347,
+      "cuda": "__int2float_rn",
+      "symbol": "__int2float_rn",
+      "source": "int",
+      "dest": "float"
+    },
+    {
+      "row": 4348,
+      "cuda": "__int2float_ru",
+      "symbol": "__int2float_ru",
+      "source": "int",
+      "dest": "float"
+    },
+    {
+      "row": 4349,
+      "cuda": "__int2float_rz",
+      "symbol": "__int2float_rz",
+      "source": "int",
+      "dest": "float"
+    },
+    {
+      "row": 4350,
+      "cuda": "__int2half_rd",
+      "symbol": "__int2half_rd",
+      "source": "int",
+      "dest": "half"
+    },
+    {
+      "row": 4351,
+      "cuda": "__int2half_rn",
+      "symbol": "__int2half_rn",
+      "source": "int",
+      "dest": "half"
+    },
+    {
+      "row": 4352,
+      "cuda": "__int2half_ru",
+      "symbol": "__int2half_ru",
+      "source": "int",
+      "dest": "half"
+    },
+    {
+      "row": 4353,
+      "cuda": "__int2half_rz",
+      "symbol": "__int2half_rz",
+      "source": "int",
+      "dest": "half"
+    },
+    {
+      "row": 4371,
+      "cuda": "__ll2double_rd",
+      "symbol": "__ll2double_rd",
+      "source": "ll",
+      "dest": "double"
+    },
+    {
+      "row": 4372,
+      "cuda": "__ll2double_rn",
+      "symbol": "__ll2double_rn",
+      "source": "ll",
+      "dest": "double"
+    },
+    {
+      "row": 4373,
+      "cuda": "__ll2double_ru",
+      "symbol": "__ll2double_ru",
+      "source": "ll",
+      "dest": "double"
+    },
+    {
+      "row": 4374,
+      "cuda": "__ll2double_rz",
+      "symbol": "__ll2double_rz",
+      "source": "ll",
+      "dest": "double"
+    },
+    {
+      "row": 4375,
+      "cuda": "__ll2float_rd",
+      "symbol": "__ll2float_rd",
+      "source": "ll",
+      "dest": "float"
+    },
+    {
+      "row": 4376,
+      "cuda": "__ll2float_rn",
+      "symbol": "__ll2float_rn",
+      "source": "ll",
+      "dest": "float"
+    },
+    {
+      "row": 4377,
+      "cuda": "__ll2float_ru",
+      "symbol": "__ll2float_ru",
+      "source": "ll",
+      "dest": "float"
+    },
+    {
+      "row": 4378,
+      "cuda": "__ll2float_rz",
+      "symbol": "__ll2float_rz",
+      "source": "ll",
+      "dest": "float"
+    },
+    {
+      "row": 4379,
+      "cuda": "__ll2half_rd",
+      "symbol": "__ll2half_rd",
+      "source": "ll",
+      "dest": "half"
+    },
+    {
+      "row": 4380,
+      "cuda": "__ll2half_rn",
+      "symbol": "__ll2half_rn",
+      "source": "ll",
+      "dest": "half"
+    },
+    {
+      "row": 4381,
+      "cuda": "__ll2half_ru",
+      "symbol": "__ll2half_ru",
+      "source": "ll",
+      "dest": "half"
+    },
+    {
+      "row": 4382,
+      "cuda": "__ll2half_rz",
+      "symbol": "__ll2half_rz",
+      "source": "ll",
+      "dest": "half"
+    },
+    {
+      "row": 4513,
+      "cuda": "__short2half_rd",
+      "symbol": "__short2half_rd",
+      "source": "short",
+      "dest": "half"
+    },
+    {
+      "row": 4514,
+      "cuda": "__short2half_rn",
+      "symbol": "__short2half_rn",
+      "source": "short",
+      "dest": "half"
+    },
+    {
+      "row": 4515,
+      "cuda": "__short2half_ru",
+      "symbol": "__short2half_ru",
+      "source": "short",
+      "dest": "half"
+    },
+    {
+      "row": 4516,
+      "cuda": "__short2half_rz",
+      "symbol": "__short2half_rz",
+      "source": "short",
+      "dest": "half"
+    },
+    {
+      "row": 4542,
+      "cuda": "__uint2double_rn",
+      "symbol": "__uint2double_rn",
+      "source": "uint",
+      "dest": "double"
+    },
+    {
+      "row": 4543,
+      "cuda": "__uint2float_rd",
+      "symbol": "__uint2float_rd",
+      "source": "uint",
+      "dest": "float"
+    },
+    {
+      "row": 4544,
+      "cuda": "__uint2float_rn",
+      "symbol": "__uint2float_rn",
+      "source": "uint",
+      "dest": "float"
+    },
+    {
+      "row": 4545,
+      "cuda": "__uint2float_ru",
+      "symbol": "__uint2float_ru",
+      "source": "uint",
+      "dest": "float"
+    },
+    {
+      "row": 4546,
+      "cuda": "__uint2float_rz",
+      "symbol": "__uint2float_rz",
+      "source": "uint",
+      "dest": "float"
+    },
+    {
+      "row": 4547,
+      "cuda": "__uint2half_rd",
+      "symbol": "__uint2half_rd",
+      "source": "uint",
+      "dest": "half"
+    },
+    {
+      "row": 4548,
+      "cuda": "__uint2half_rn",
+      "symbol": "__uint2half_rn",
+      "source": "uint",
+      "dest": "half"
+    },
+    {
+      "row": 4549,
+      "cuda": "__uint2half_ru",
+      "symbol": "__uint2half_ru",
+      "source": "uint",
+      "dest": "half"
+    },
+    {
+      "row": 4550,
+      "cuda": "__uint2half_rz",
+      "symbol": "__uint2half_rz",
+      "source": "uint",
+      "dest": "half"
+    },
+    {
+      "row": 4556,
+      "cuda": "__ull2double_rd",
+      "symbol": "__ull2double_rd",
+      "source": "ull",
+      "dest": "double"
+    },
+    {
+      "row": 4557,
+      "cuda": "__ull2double_rn",
+      "symbol": "__ull2double_rn",
+      "source": "ull",
+      "dest": "double"
+    },
+    {
+      "row": 4558,
+      "cuda": "__ull2double_ru",
+      "symbol": "__ull2double_ru",
+      "source": "ull",
+      "dest": "double"
+    },
+    {
+      "row": 4559,
+      "cuda": "__ull2double_rz",
+      "symbol": "__ull2double_rz",
+      "source": "ull",
+      "dest": "double"
+    },
+    {
+      "row": 4560,
+      "cuda": "__ull2float_rd",
+      "symbol": "__ull2float_rd",
+      "source": "ull",
+      "dest": "float"
+    },
+    {
+      "row": 4561,
+      "cuda": "__ull2float_rn",
+      "symbol": "__ull2float_rn",
+      "source": "ull",
+      "dest": "float"
+    },
+    {
+      "row": 4562,
+      "cuda": "__ull2float_ru",
+      "symbol": "__ull2float_ru",
+      "source": "ull",
+      "dest": "float"
+    },
+    {
+      "row": 4563,
+      "cuda": "__ull2float_rz",
+      "symbol": "__ull2float_rz",
+      "source": "ull",
+      "dest": "float"
+    },
+    {
+      "row": 4564,
+      "cuda": "__ull2half_rd",
+      "symbol": "__ull2half_rd",
+      "source": "ull",
+      "dest": "half"
+    },
+    {
+      "row": 4565,
+      "cuda": "__ull2half_rn",
+      "symbol": "__ull2half_rn",
+      "source": "ull",
+      "dest": "half"
+    },
+    {
+      "row": 4566,
+      "cuda": "__ull2half_ru",
+      "symbol": "__ull2half_ru",
+      "source": "ull",
+      "dest": "half"
+    },
+    {
+      "row": 4567,
+      "cuda": "__ull2half_rz",
+      "symbol": "__ull2half_rz",
+      "source": "ull",
+      "dest": "half"
+    },
+    {
+      "row": 4577,
+      "cuda": "__ushort2half_rd",
+      "symbol": "__ushort2half_rd",
+      "source": "ushort",
+      "dest": "half"
+    },
+    {
+      "row": 4578,
+      "cuda": "__ushort2half_rn",
+      "symbol": "__ushort2half_rn",
+      "source": "ushort",
+      "dest": "half"
+    },
+    {
+      "row": 4579,
+      "cuda": "__ushort2half_ru",
+      "symbol": "__ushort2half_ru",
+      "source": "ushort",
+      "dest": "half"
+    },
+    {
+      "row": 4580,
+      "cuda": "__ushort2half_rz",
+      "symbol": "__ushort2half_rz",
+      "source": "ushort",
+      "dest": "half"
+    }
+  ],
+  "samples": [
+    -16777217.0,
+    -32704.0,
+    -2049.0,
+    -3.125,
+    -2.5,
+    -1.9995,
+    -1.5,
+    -1.25,
+    -1.0,
+    -0.5,
+    -0.1,
+    -0.0,
+    0.0,
+    0.1,
+    0.5,
+    1.0,
+    1.0000000596046448,
+    1.00048828125,
+    1.00390625,
+    1.25,
+    1.5,
+    1.9995,
+    2.5,
+    3.125,
+    2049.0,
+    32704.0,
+    16777217.0
+  ],
+  "missing": {},
+  "rc": 0,
+  "command": [
+    "/opt/venv/bin/hipcc",
+    "-DAMD",
+    "-x",
+    "hip",
+    "--offload-arch=gfx1201",
+    "--rocm-path=/opt/rocm/core-10.1",
+    "--hip-path=/opt/rocm/core-10.1",
+    "--rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode",
+    "-std=c++17",
+    "-O2",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/conversion-hip/conversion.cu",
+    "-o",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/conversion-hip/conversion.bin"
+  ],
+  "generator_sha256": "bb560e29d183e489b1cee5aa5480f315314d0b54fcba64fbe85328e0a5f58ce0",
+  "template_sha256": "3d0da6f219e48a467cfe4a6a5307aa09c06c8aa1d8335b5d2516a1f31c6bc8e0",
+  "binary_sha256": "74e93c60dd4627a952e50c60d2db8f1779e0a8ac71de9a40190bf09633a04c55",
+  "source_sha256": "e635938262bfb0a8ce3dd1fa3e4df8a73fc350337321c5fa0efaffe6a59855ce",
+  "pairs_sha256": "ed5b19bf32804b136dc3711c0fb60c32098e59e5f3d4f173112845f1a1ba635e",
+  "loaded_libraries": {
+    "/opt/rocm/core-10.1/lib/libamdhip64.so.7.16.26385-0000000": "5ad5a94ea0c3a4152b83925330c6c9a59739d4239b3c5e048aa89e1dad609a0a",
+    "/opt/rocm/core-10.1/lib/libhsa-runtime64.so.1.21.0": "676299ffa5f6b00180b8147ff65643d37b30bb39936282850ed55d9d23b7985e"
+  }
+}

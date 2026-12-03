@@ -1,0 +1,1019 @@
+{
+  "start_utc": "2026-11-26T09:37:52.304563+00:00",
+  "backend": "cuda",
+  "suite": "additional",
+  "host": "supermicro",
+  "kernel": "7.0.0-31-generic",
+  "expected_pci": "0000:81:00.0",
+  "arch": "sm_120",
+  "environment": {
+    "HIP_VISIBLE_DEVICES": null,
+    "CUDA_VISIBLE_DEVICES": "GPU-5864d26e-25e9-041f-2901-2745fccf5e30",
+    "ROCR_VISIBLE_DEVICES": null,
+    "DEEPINFER_IMAGE_ID": null,
+    "DEEPINFER_ROCM_RELEASE": null,
+    "DEEPINFER_ENVIRONMENT_REPORT": null,
+    "LD_LIBRARY_PATH": "/usr/local/cuda-13.4/lib64",
+    "GPU_STREAMOPS_CP_WAIT": null
+  },
+  "source_sha256": {
+    "src/additional_lab.cpp": "42296e34d727a9f4a2d1b43b6d98a2cefd90555c12cd737bb950e9a4b3c8f35f",
+    "src/api.hh": "680a1cf898da8fdb99834e074607436c2124b58ec21b0f6e0c12ab1e109d3797",
+    "src/bounds_kernels.hh": "16fdfc864ff0f5167834e742d806da9c68d7e876e8ec16da7f4bcddc64bad55a",
+    "src/bounds_unit.cpp": "00fbf45fda2731412d53f7f15c333788cbee59142c51f72bbeff28f44add5055",
+    "src/memop_lab.cpp": "c5650ef74a3e417ada42996ac5d6a9748b772393b4e44a148f9a3132faad8108",
+    "src/signature_probe.cpp": "2457654b0771466eeb99849d9484a7be06e07f9a4b2cd2e7fb83aa44f34fdac1"
+  },
+  "source_snapshot": "source",
+  "runner_sha256": "d42b5a28558cae4370b81b62bc935ed297bd2d666fca907d5d9688d464729531",
+  "commands": [
+    {
+      "label": "compiler-version",
+      "command": [
+        "/usr/local/cuda-13.4/bin/nvcc",
+        "--version"
+      ],
+      "start_utc": "2026-11-26T09:37:52.305045+00:00",
+      "elapsed_seconds": 0.008540932554751635,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "compiler-version.log",
+      "log_sha256": "d5e3a195eebabdcebf990838dda4ca273b10cf09c7e01080333f03d60cc1db56",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "build",
+      "command": [
+        "/usr/local/cuda-13.4/bin/nvcc",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "cu",
+        "-arch=sm_120",
+        "-cudart=shared",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/source/additional_lab.cpp",
+        "-o",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "-Xcompiler=-pthread",
+        "-lcuda"
+      ],
+      "start_utc": "2026-11-26T09:37:52.313801+00:00",
+      "elapsed_seconds": 3.0226044273003936,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "signature-wait-mask",
+      "command": [
+        "/usr/local/cuda-13.4/bin/nvcc",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "cu",
+        "-arch=sm_120",
+        "-cudart=shared",
+        "-c",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/source/signature_probe.cpp",
+        "-o",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/signature-wait-mask.o"
+      ],
+      "start_utc": "2026-11-26T09:37:55.337119+00:00",
+      "elapsed_seconds": 0.26558599015697837,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "signature-wait-mask.log",
+      "log_sha256": "34cbcb1ba66bbc85205e45006e003a33db25b9e93590a798ecc45e45fb54013b",
+      "identities": [],
+      "results": [],
+      "api_errors": [],
+      "expected_compile_success": false
+    },
+    {
+      "label": "signature-event-system",
+      "command": [
+        "/usr/local/cuda-13.4/bin/nvcc",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "cu",
+        "-arch=sm_120",
+        "-cudart=shared",
+        "-DLAB_EVENT_FLAG",
+        "-c",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/source/signature_probe.cpp",
+        "-o",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/signature-event-system.o"
+      ],
+      "start_utc": "2026-11-26T09:37:55.603524+00:00",
+      "elapsed_seconds": 0.26535197999328375,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "signature-event-system.log",
+      "log_sha256": "992e5bfabb6ee35379f5755595c5106cc557e81de39ef2f0cc5f61e6c9c813e4",
+      "identities": [],
+      "results": [],
+      "api_errors": [],
+      "expected_compile_success": false
+    },
+    {
+      "label": "bounds-ptx",
+      "command": [
+        "/usr/local/cuda-13.4/bin/nvcc",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "cu",
+        "-arch=sm_120",
+        "-cudart=shared",
+        "--ptx",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/source/bounds_unit.cpp",
+        "-o",
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/bounds.ptx"
+      ],
+      "start_utc": "2026-11-26T09:37:55.869622+00:00",
+      "elapsed_seconds": 0.3154275668784976,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "bounds-ptx.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "identity-all",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "identity"
+      ],
+      "start_utc": "2026-11-26T09:37:56.186674+00:00",
+      "elapsed_seconds": 0.5159421153366566,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "identity-all.log",
+      "log_sha256": "8971338563980a2b1b094f51b12361b9c1423a0db0c0ef5beebe59d036f0905c",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "D09-offset0-sync",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "memset",
+        "0",
+        "sync"
+      ],
+      "start_utc": "2026-11-26T09:37:56.943096+00:00",
+      "elapsed_seconds": 0.4661466279067099,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D09-offset0-sync.log",
+      "log_sha256": "8ae434a87dff663a73f65a6d85a58a1a250853a1d0930d50a7a72cf9e31e81ad",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D09",
+          "offset": 0,
+          "async_api": false,
+          "repeat": 0,
+          "api_host_us": 4.9,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 0,
+          "async_api": false,
+          "repeat": 1,
+          "api_host_us": 3.74,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 0,
+          "async_api": false,
+          "repeat": 2,
+          "api_host_us": 3.35,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D09-offset0-async",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "memset",
+        "0",
+        "async"
+      ],
+      "start_utc": "2026-11-26T09:37:57.410482+00:00",
+      "elapsed_seconds": 0.466188199352473,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D09-offset0-async.log",
+      "log_sha256": "b4bff6cd3932e9049e187f0f623b12d16fe37915f71c7a15c650e80c259cd2a9",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D09",
+          "offset": 0,
+          "async_api": true,
+          "repeat": 0,
+          "api_host_us": 4.94,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 0,
+          "async_api": true,
+          "repeat": 1,
+          "api_host_us": 3.34,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 0,
+          "async_api": true,
+          "repeat": 2,
+          "api_host_us": 3.26,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D09-offset1-sync",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "memset",
+        "1",
+        "sync"
+      ],
+      "start_utc": "2026-11-26T09:37:57.878011+00:00",
+      "elapsed_seconds": 0.41606933204457164,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D09-offset1-sync.log",
+      "log_sha256": "1ec40ad26ae36169fdd6681ace3859c974369a1e30dbd25d5b4dcbc542060ae9",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D09",
+          "offset": 1,
+          "async_api": false,
+          "repeat": 0,
+          "api_host_us": 4.92,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 1,
+          "async_api": false,
+          "repeat": 1,
+          "api_host_us": 3.42,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 1,
+          "async_api": false,
+          "repeat": 2,
+          "api_host_us": 3.2,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D09-offset1-async",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "memset",
+        "1",
+        "async"
+      ],
+      "start_utc": "2026-11-26T09:37:58.295482+00:00",
+      "elapsed_seconds": 0.4159481106325984,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D09-offset1-async.log",
+      "log_sha256": "989028669f255c6a1bd5e0d5736a856bd851607dd48f76016b76c894f4361b2e",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D09",
+          "offset": 1,
+          "async_api": true,
+          "repeat": 0,
+          "api_host_us": 4.77,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 1,
+          "async_api": true,
+          "repeat": 1,
+          "api_host_us": 3.84,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 1,
+          "async_api": true,
+          "repeat": 2,
+          "api_host_us": 2.34,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D09-offset16-sync",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "memset",
+        "16",
+        "sync"
+      ],
+      "start_utc": "2026-11-26T09:37:58.712927+00:00",
+      "elapsed_seconds": 0.466532657854259,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D09-offset16-sync.log",
+      "log_sha256": "d49f0f86b52c01039a84f0efaf1aa9607456c5af5fe4522bc0e8b26190f34113",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D09",
+          "offset": 16,
+          "async_api": false,
+          "repeat": 0,
+          "api_host_us": 4.69,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 16,
+          "async_api": false,
+          "repeat": 1,
+          "api_host_us": 3.47,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 16,
+          "async_api": false,
+          "repeat": 2,
+          "api_host_us": 3.07,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D09-offset16-async",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "memset",
+        "16",
+        "async"
+      ],
+      "start_utc": "2026-11-26T09:37:59.181029+00:00",
+      "elapsed_seconds": 0.46628638822585344,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D09-offset16-async.log",
+      "log_sha256": "07294c22d42eeb727c10897bf197e4f8aef3989ef9e45b691835ca78b51f3702",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D09",
+          "offset": 16,
+          "async_api": true,
+          "repeat": 0,
+          "api_host_us": 4.76,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 16,
+          "async_api": true,
+          "repeat": 1,
+          "api_host_us": 3.89,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        },
+        {
+          "case": "D09",
+          "offset": 16,
+          "async_api": true,
+          "repeat": 2,
+          "api_host_us": 3.46,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_bytes": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D10-destroy",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "destroy"
+      ],
+      "start_utc": "2026-11-26T09:37:59.648971+00:00",
+      "elapsed_seconds": 0.41603200091049075,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D10-destroy.log",
+      "log_sha256": "615b3797598b9b398b88b520efc5aac32fc322e457726338f25b81fc8962d957",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D10",
+          "api_host_us": 3.51,
+          "event_complete_after_destroy": false,
+          "query_code": 600,
+          "bad_words": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D11-free-normal",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "free",
+        "normal"
+      ],
+      "start_utc": "2026-11-26T09:38:00.066641+00:00",
+      "elapsed_seconds": 0.41628474090248346,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D11-free-normal.log",
+      "log_sha256": "d1421ee8f3ef124c2733984cee981ba347a7dab6f0f9d69bd151dd35d3baa602",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D11",
+          "allocation_origin": "normal",
+          "free_code": 0,
+          "api_host_us": 25038.099,
+          "stream_complete_at_return": true,
+          "bad_words": 0,
+          "victim_used_by_pending_work": false
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D11-free-async",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "free",
+        "async"
+      ],
+      "start_utc": "2026-11-26T09:38:00.484569+00:00",
+      "elapsed_seconds": 0.41619198117405176,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D11-free-async.log",
+      "log_sha256": "3ecad60fb6b03af49855c35f49bc6f350b0e8c5c7f346ce69964731ca1161d54",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D11",
+          "allocation_origin": "async",
+          "free_code": 0,
+          "api_host_us": 111.91,
+          "stream_complete_at_return": false,
+          "bad_words": 0,
+          "victim_used_by_pending_work": false
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D11-free-null",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "free",
+        "null"
+      ],
+      "start_utc": "2026-11-26T09:38:00.902476+00:00",
+      "elapsed_seconds": 0.4159850706346333,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D11-free-null.log",
+      "log_sha256": "7f2e906a6ebd411e399d5ee667e83a5cb07225c469ee7fa0fb7630c1de9c3467",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D11",
+          "allocation_origin": "null",
+          "free_code": 0,
+          "api_host_us": 1.05,
+          "stream_complete_at_return": false,
+          "bad_words": 0,
+          "victim_used_by_pending_work": false
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D12",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "limits"
+      ],
+      "start_utc": "2026-11-26T09:38:01.320234+00:00",
+      "elapsed_seconds": 0.36598916398361325,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D12.log",
+      "log_sha256": "04dbda8e75c2a580b19f57c0f6a8a116f099ef5247922f4f753a9ede5157278e",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D12",
+          "limit": "stack",
+          "get_code": 0,
+          "get_text": "no error",
+          "bytes_before": 1024,
+          "set_attempted": true,
+          "set_code": 0,
+          "get_after_code": 0,
+          "bytes_after": 1024
+        },
+        {
+          "case": "D12",
+          "limit": "printf_fifo",
+          "get_code": 0,
+          "get_text": "no error",
+          "bytes_before": 8355840,
+          "set_attempted": true,
+          "set_code": 0,
+          "get_after_code": 0,
+          "bytes_after": 8355840
+        },
+        {
+          "case": "D12",
+          "limit": "device_malloc_heap",
+          "get_code": 0,
+          "get_text": "no error",
+          "bytes_before": 8388608,
+          "set_attempted": true,
+          "set_code": 0,
+          "get_after_code": 0,
+          "bytes_after": 8388608
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D13",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "pointer"
+      ],
+      "start_utc": "2026-11-26T09:38:01.688122+00:00",
+      "elapsed_seconds": 0.3659685435704887,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D13.log",
+      "log_sha256": "f46216f2679b3ef8bbb785ef94f1b53ae8eaa1feeb2c8fb79b720ad62e45bade",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D13",
+          "memory": "null",
+          "query_code": 0,
+          "type_numeric": 0,
+          "host_alias_equals_input": true,
+          "device_alias_equals_input": true,
+          "alias_fields_not_a_contract_for_unregistered": true
+        },
+        {
+          "case": "D13",
+          "memory": "unregistered_host",
+          "query_code": 0,
+          "type_numeric": 0,
+          "host_alias_equals_input": true,
+          "device_alias_equals_input": true,
+          "alias_fields_not_a_contract_for_unregistered": true
+        },
+        {
+          "case": "D13",
+          "memory": "mapped_pinned_host",
+          "query_code": 0,
+          "type_numeric": 1,
+          "host_alias_equals_input": true,
+          "device_alias_equals_input": true,
+          "alias_fields_not_a_contract_for_unregistered": true
+        },
+        {
+          "case": "D13",
+          "memory": "device_base",
+          "query_code": 0,
+          "type_numeric": 2,
+          "host_alias_equals_input": false,
+          "device_alias_equals_input": true,
+          "alias_fields_not_a_contract_for_unregistered": true
+        },
+        {
+          "case": "D13",
+          "memory": "device_offset16",
+          "query_code": 0,
+          "type_numeric": 2,
+          "host_alias_equals_input": false,
+          "device_alias_equals_input": true,
+          "alias_fields_not_a_contract_for_unregistered": true
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D14",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "shared"
+      ],
+      "start_utc": "2026-11-26T09:38:02.056057+00:00",
+      "elapsed_seconds": 0.365749754011631,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D14.log",
+      "log_sha256": "3efe95c18a65843b9bb7d9323f948152ee392095afbb82199391f01ba50bda1e",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D14",
+          "kind": "attribute",
+          "requested_max_bytes": 1024,
+          "before_max_bytes": 49152,
+          "set_code": 0,
+          "after_max_bytes": 1024
+        },
+        {
+          "case": "D14",
+          "kind": "launch",
+          "shared_bytes": 512,
+          "launch_code": 0,
+          "launch_text": "no error",
+          "sync_code": 0,
+          "value": 46,
+          "expected_when_executed": 46
+        },
+        {
+          "case": "D14",
+          "kind": "launch",
+          "shared_bytes": 2048,
+          "launch_code": 1,
+          "launch_text": "invalid argument",
+          "sync_code": -1,
+          "value": 0,
+          "expected_when_executed": 46
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D15",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "priority"
+      ],
+      "start_utc": "2026-11-26T09:38:02.423780+00:00",
+      "elapsed_seconds": 0.36557149374857545,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D15.log",
+      "log_sha256": "c093074686ccdf6ad2c33f9c6307ba73f99b4e9c1dc8b052229e7836d44afbeb",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D15",
+          "least": 0,
+          "greatest": -5,
+          "requested": -6,
+          "create_code": 0,
+          "query_code": 0,
+          "actual": -5
+        },
+        {
+          "case": "D15",
+          "least": 0,
+          "greatest": -5,
+          "requested": -5,
+          "create_code": 0,
+          "query_code": 0,
+          "actual": -5
+        },
+        {
+          "case": "D15",
+          "least": 0,
+          "greatest": -5,
+          "requested": 0,
+          "create_code": 0,
+          "query_code": 0,
+          "actual": 0
+        },
+        {
+          "case": "D15",
+          "least": 0,
+          "greatest": -5,
+          "requested": 0,
+          "create_code": 0,
+          "query_code": 0,
+          "actual": 0
+        },
+        {
+          "case": "D15",
+          "least": 0,
+          "greatest": -5,
+          "requested": 1,
+          "create_code": 0,
+          "query_code": 0,
+          "actual": 0
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "D16",
+      "command": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/memop_lab",
+        "math"
+      ],
+      "start_utc": "2026-11-26T09:38:02.791486+00:00",
+      "elapsed_seconds": 0.3658725540153682,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "D16.log",
+      "log_sha256": "048c589dc96fe15fb9681bde941f6fc8684106a7ab101f10451beb356e275bb4",
+      "identities": [
+        {
+          "backend": "cuda",
+          "name": "NVIDIA GeForce RTX 5090",
+          "pci": "0000:81:00.0",
+          "runtime_version": 13040,
+          "driver_api_version": 13040,
+          "warp_size": 32,
+          "clock_khz": 2407000,
+          "architecture": "sm_120"
+        }
+      ],
+      "results": [
+        {
+          "case": "D16",
+          "input": "one_over_three",
+          "x_bits": 1065353216,
+          "y_bits": 1077936128,
+          "fast_result_bits": 1051372203,
+          "ordinary_result_bits": 1051372203
+        },
+        {
+          "case": "D16",
+          "input": "huge_over_huge",
+          "x_bits": 2130706432,
+          "y_bits": 2130706432,
+          "fast_result_bits": 0,
+          "ordinary_result_bits": 1065353216
+        },
+        {
+          "case": "D16",
+          "input": "one_over_huge",
+          "x_bits": 1065353216,
+          "y_bits": 2130706432,
+          "fast_result_bits": 0,
+          "ordinary_result_bits": 4194304
+        },
+        {
+          "case": "D16",
+          "input": "infinity_over_huge",
+          "x_bits": 2139095040,
+          "y_bits": 2130706432,
+          "fast_result_bits": 2147483647,
+          "ordinary_result_bits": 2139095040
+        }
+      ],
+      "api_errors": []
+    }
+  ],
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09": "f796d6f3e11390c934aeadc90ea7f346350394faa40ce7f07f4ef651dfd5687e",
+    "/usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4": "64e62bd2f763c575418bb7d660e8715c57d49ef66640a2385896324238896acd",
+    "/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09": "8e38b5cbac5075f965d04520a403c84f55ca4e07dfd970f169d71db193da0454",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  },
+  "binary_sha256": "3d55aad230fda861eccefc5e34425e714a4c192f5185f16afb38806b72da5a2c",
+  "end_utc": "2026-11-26T09:38:03.159412+00:00"
+}

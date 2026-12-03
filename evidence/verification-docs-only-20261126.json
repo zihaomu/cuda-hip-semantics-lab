@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-11-26T09:01:59.991707+00:00",
+  "scope": "Documentation and host arithmetic only; no GPU, runtime build, compilation, or remote GitHub mutation.",
+  "source_http_success": 19,
+  "source_short_excerpts_verified": 14,
+  "official_table_pair_extraction": 33,
+  "official_guide_qualifier_mapping": 1,
+  "mapping_rows": 34,
+  "relative_links_checked": 26,
+  "official_url_and_anchor_checks": 19,
+  "issues": [],
+  "arithmetic_illustrations": {
+    "kind": "host-only mathematical illustration; not HIP implementation qualification",
+    "current": 0,
+    "target": 4294967295,
+    "cuda_cyclic_formula": true,
+    "literal_hip_document_formula_unsigned": false,
+    "masked_eq_example": true
+  },
+  "files_sha256": {
+    "README.md": "2c5f7d368dc77bd7f75ec3b9595ade0fe6b13b92fb26494fb0b419dbc36f7e50",
+    "api_mapping.md": "f2115832705fad8ffbb59f85d033c2cd4385e29d483ec7e398b07c098b723268",
+    "api_pairs.csv": "285c03b094a9aaec545702defdbc4bbee6bb6afb730febb2d782840df34fa5c9",
+    "evidence/official-sources.json": "e7a397890c6baeea52bb3d8597d485fd53ce178147ba51ebd557ce96fe4cc0fc",
+    "memop_publication.md": "54218f9f34b53f4bb87d212e73e7d5004fa0a297e263c6a24c28ff4067f6d4e5",
+    "semantic_cases.md": "2a0b25bdb45b1e65413b86d80c20aac1dd7878ac65522c82849bec4cfc3eea78",
+    "sources.md": "fc1ea9cec287668795ecc82d6be988692d6732cdccacec834957b01cc3874ee3"
+  }
+}

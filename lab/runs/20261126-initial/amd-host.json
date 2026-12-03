@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-26T09:19:28.886802+00:00",
+  "host": "amd-G7466-M6",
+  "kernel": "7.0.0-42-generic",
+  "driver_module": {
+    "/sys/module/amdgpu/version": "7.1.9.31600000",
+    "/sys/module/amdgpu/srcversion": "8CF47837F896F00244D880B"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "archive": "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/doc/cuda-memop-5090-results.tar.gz",
+  "archive_sha256": "fb2b52fe335b3acc96ef903f53f99b13ca6f31cd5f00be792d1f236ac0048479",
+  "received_directory": "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-cuda-5090-20261027/received/results-20261027T050314.144422Z",
+  "source_sha256_verified": "3a90793a23a751ab5c36677f4578ba512f0d734ecd119ceb60191f7b6b090ac4",
+  "binary_sha256_verified": "700ef78e4cb772b82d5417824b94adc4e679b178fd7d3e563fcec0d7f37b0b51",
+  "runner_sha256": "645463b33fd411de92de85a7d5cbbe941875cfc544db6ba2d7407e655cb962ee",
+  "only_handoff_changes": [
+    "4090 -> 5090 device guard/messages",
+    "sm_89 -> sm_120 compile target"
+  ],
+  "protocol_unchanged": true,
+  "all_raw_results_match_manifest": true,
+  "all_command_exits_zero": true,
+  "total_cases": 6,
+  "total_iterations": 5000,
+  "rows": [
+    {
+      "width": 32,
+      "bytes": 4096,
+      "iterations": 250,
+      "checked": 250,
+      "bad_before_sync": 0,
+      "bad_after_sync": 0,
+      "exit_code": 0,
+      "timeout": false
+    },
+    {
+      "width": 32,
+      "bytes": 1048576,
+      "iterations": 2000,
+      "checked": 2000,
+      "bad_before_sync": 0,
+      "bad_after_sync": 0,
+      "exit_code": 0,
+      "timeout": false
+    },
+    {
+      "width": 32,
+      "bytes": 8388608,
+      "iterations": 250,
+      "checked": 250,
+      "bad_before_sync": 0,
+      "bad_after_sync": 0,
+      "exit_code": 0,
+      "timeout": false
+    },
+    {
+      "width": 64,
+      "bytes": 4096,
+      "iterations": 250,
+      "checked": 250,
+      "bad_before_sync": 0,
+      "bad_after_sync": 0,
+      "exit_code": 0,
+      "timeout": false
+    },
+    {
+      "width": 64,
+      "bytes": 1048576,
+      "iterations": 2000,
+      "checked": 2000,
+      "bad_before_sync": 0,
+      "bad_after_sync": 0,
+      "exit_code": 0,
+      "timeout": false
+    },
+    {
+      "width": 64,
+      "bytes": 8388608,
+      "iterations": 250,
+      "checked": 250,
+      "bad_before_sync": 0,
+      "bad_after_sync": 0,
+      "exit_code": 0,
+      "timeout": false
+    }
+  ],
+  "identity": "IDENTITY name=NVIDIA GeForce RTX 5090 pci=0000:E1:00.0 sm=120 header=13000 runtime=13000 driver=13040 can64=1 mapped=1 host_native_atomics=0 flags=0 blocks=256 threads=256",
+  "gpu_uuid": "GPU-17390cc0-bf3c-53e3-170c-21eb949de43b",
+  "cuda_dsos_reported_consistently": [
+    [
+      "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+      "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+    ],
+    [
+      "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+      "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+    ]
+  ],
+  "dso_hashes_independently_recomputed": false,
+  "dso_hash_limit": "DSO files are not in the submitted archive; hashes were recorded by the supplied runner on the test host. Their paths match raw process maps and values are identical across all cases.",
+  "embedded_elf_headers": [
+    {
+      "offset": 0,
+      "machine": 62,
+      "flags_hex": "0x0"
+    },
+    {
+      "offset": 30928,
+      "machine": 190,
+      "flags_hex": "0x5007802"
+    },
+    {
+      "offset": 32808,
+      "machine": 190,
+      "flags_hex": "0xa007802"
+    }
+  ],
+  "binary_executed_on_audit_host": false,
+  "scope": "native CUDA eager kernel-to-WRITE32/64 with mapped host payload and ready; no Graph or D2H validation"
+}

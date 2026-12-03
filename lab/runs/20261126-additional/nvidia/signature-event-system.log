@@ -1,0 +1,5 @@
+/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/source/signature_probe.cpp(8): error: identifier "cudaEventReleaseToSystem" is undefined
+    return cudaEventReleaseToSystem;
+           ^
+
+1 error detected in the compilation of "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/additional/source/signature_probe.cpp".

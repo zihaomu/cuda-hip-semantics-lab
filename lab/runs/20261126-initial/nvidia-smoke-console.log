@@ -1,0 +1,3 @@
+{"label": "compiler-version", "exit_code": 0, "seconds": 0.004, "results": []}
+{"label": "build", "exit_code": 2, "seconds": 0.666, "results": []}
+Build failed; inspect build.log

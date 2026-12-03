@@ -1,0 +1,965 @@
+[
+  {
+    "name": "controls-kernel-capture-default-64-1048576-1000",
+    "kind": "kernel",
+    "mode": "capture",
+    "event": "default",
+    "width": 64,
+    "payload_bytes": 1048576,
+    "rounds": 1000,
+    "classic": false,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-kernel-event",
+      "64",
+      "1000",
+      "1048576",
+      "capture",
+      "signal",
+      "default"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 1.7302994730416685,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "18fdfe597b5a839a20add4d442d6806769a288cc87ac0418da804b0618614b97",
+    "source_sha256": "12ae5d87065c798ec3a00df11bd6ae09118c67de7b7d580ef289a0e02de0a97d",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "width": 64,
+        "bytes": 1048576,
+        "iterations": 1000,
+        "checked": 1000,
+        "bad_before_sync": 0,
+        "bad_after_sync": 0,
+        "bad_words": 0,
+        "timeout": 0
+      }
+    ],
+    "graph": [
+      {
+        "nodes": "3",
+        "event_records": "1",
+        "writes": "1",
+        "reset_writes": "0"
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 10,
+      "mem_info_vram_used": 61386752,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": null
+    }
+  },
+  {
+    "name": "controls-kernel-capture-device-64-1048576-1000",
+    "kind": "kernel",
+    "mode": "capture",
+    "event": "device",
+    "width": 64,
+    "payload_bytes": 1048576,
+    "rounds": 1000,
+    "classic": false,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-kernel-event",
+      "64",
+      "1000",
+      "1048576",
+      "capture",
+      "signal",
+      "device"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 1.4711317770415917,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "18fdfe597b5a839a20add4d442d6806769a288cc87ac0418da804b0618614b97",
+    "source_sha256": "12ae5d87065c798ec3a00df11bd6ae09118c67de7b7d580ef289a0e02de0a97d",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "width": 64,
+        "bytes": 1048576,
+        "iterations": 1000,
+        "checked": 1000,
+        "bad_before_sync": 0,
+        "bad_after_sync": 0,
+        "bad_words": 0,
+        "timeout": 0
+      }
+    ],
+    "graph": [
+      {
+        "nodes": "3",
+        "event_records": "1",
+        "writes": "1",
+        "reset_writes": "0"
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 10,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 13,
+      "mem_info_vram_used": 61472768,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": null
+    }
+  },
+  {
+    "name": "controls-kernel-capture-system-64-1048576-1000-classic",
+    "kind": "kernel",
+    "mode": "capture",
+    "event": "system",
+    "width": 64,
+    "payload_bytes": 1048576,
+    "rounds": 1000,
+    "classic": true,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-kernel-event",
+      "64",
+      "1000",
+      "1048576",
+      "capture",
+      "signal",
+      "system"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 0.6608476319815964,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "18fdfe597b5a839a20add4d442d6806769a288cc87ac0418da804b0618614b97",
+    "source_sha256": "12ae5d87065c798ec3a00df11bd6ae09118c67de7b7d580ef289a0e02de0a97d",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "width": 64,
+        "bytes": 1048576,
+        "iterations": 1000,
+        "checked": 1000,
+        "bad_before_sync": 0,
+        "bad_after_sync": 0,
+        "bad_words": 0,
+        "timeout": 0
+      }
+    ],
+    "graph": [
+      {
+        "nodes": "3",
+        "event_records": "1",
+        "writes": "1",
+        "reset_writes": "0"
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 13,
+        "mem_info_vram_used": 61472768,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 22,
+      "mem_info_vram_used": 61460480,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": "1"
+    }
+  },
+  {
+    "name": "controls-d2h-capture-native-default-64-1048576-1000",
+    "kind": "d2h",
+    "mode": "capture-native",
+    "event": "default",
+    "width": 64,
+    "payload_bytes": 544,
+    "rounds": 1000,
+    "classic": false,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-d2h-event",
+      "capture-native",
+      "1",
+      "1000",
+      "coherent",
+      "default-event"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 0.3337028439855203,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "ba058ea6f0c3be0146dddc292bb0c7526765a5a28737b8be16396dd69b68ae54",
+    "source_sha256": "c8168ea814af1db8721a82bf87239ff6c148edec19e72985d1b411e1a2d6db84",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "stage": "result",
+        "mode": "capture-native",
+        "layers": 1,
+        "iterations": 1000,
+        "served": 1000,
+        "bad_cpu_inputs": 0,
+        "bad_gpu_outputs": 0,
+        "diagnostic_unlock": false,
+        "pass": true
+      }
+    ],
+    "graph": [
+      {
+        "stage": "graph",
+        "mode": "capture-native",
+        "nodes": 7,
+        "edges": 6,
+        "memcpy": 4,
+        "memops": 2,
+        "kernels": 0,
+        "event_records": 1
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 22,
+        "mem_info_vram_used": 61460480,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 38,
+      "mem_info_vram_used": 61485056,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": null
+    }
+  },
+  {
+    "name": "controls-d2h-capture-native-device-64-1048576-1000",
+    "kind": "d2h",
+    "mode": "capture-native",
+    "event": "device",
+    "width": 64,
+    "payload_bytes": 544,
+    "rounds": 1000,
+    "classic": false,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-d2h-event",
+      "capture-native",
+      "1",
+      "1000",
+      "coherent",
+      "device-event"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 0.34872409398667514,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "ba058ea6f0c3be0146dddc292bb0c7526765a5a28737b8be16396dd69b68ae54",
+    "source_sha256": "c8168ea814af1db8721a82bf87239ff6c148edec19e72985d1b411e1a2d6db84",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "stage": "result",
+        "mode": "capture-native",
+        "layers": 1,
+        "iterations": 1000,
+        "served": 1000,
+        "bad_cpu_inputs": 0,
+        "bad_gpu_outputs": 0,
+        "diagnostic_unlock": false,
+        "pass": true
+      }
+    ],
+    "graph": [
+      {
+        "stage": "graph",
+        "mode": "capture-native",
+        "nodes": 7,
+        "edges": 6,
+        "memcpy": 4,
+        "memops": 2,
+        "kernels": 0,
+        "event_records": 1
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 38,
+        "mem_info_vram_used": 61485056,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 39,
+      "mem_info_vram_used": 61480960,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": null
+    }
+  },
+  {
+    "name": "controls-d2h-capture-native-system-64-1048576-1000-classic",
+    "kind": "d2h",
+    "mode": "capture-native",
+    "event": "system",
+    "width": 64,
+    "payload_bytes": 544,
+    "rounds": 1000,
+    "classic": true,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-d2h-event",
+      "capture-native",
+      "1",
+      "1000",
+      "coherent",
+      "release-event"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 0.3061906090006232,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "ba058ea6f0c3be0146dddc292bb0c7526765a5a28737b8be16396dd69b68ae54",
+    "source_sha256": "c8168ea814af1db8721a82bf87239ff6c148edec19e72985d1b411e1a2d6db84",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "stage": "result",
+        "mode": "capture-native",
+        "layers": 1,
+        "iterations": 1000,
+        "served": 1000,
+        "bad_cpu_inputs": 0,
+        "bad_gpu_outputs": 0,
+        "diagnostic_unlock": false,
+        "pass": true
+      }
+    ],
+    "graph": [
+      {
+        "stage": "graph",
+        "mode": "capture-native",
+        "nodes": 7,
+        "edges": 6,
+        "memcpy": 4,
+        "memops": 2,
+        "kernels": 0,
+        "event_records": 1
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 39,
+        "mem_info_vram_used": 61480960,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 41,
+      "mem_info_vram_used": 61468672,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": "1"
+    }
+  },
+  {
+    "name": "controls-kernel-graph-system-64-1048576-1000-classic",
+    "kind": "kernel",
+    "mode": "graph",
+    "event": "system",
+    "width": 64,
+    "payload_bytes": 1048576,
+    "rounds": 1000,
+    "classic": true,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-kernel-event",
+      "64",
+      "1000",
+      "1048576",
+      "graph",
+      "signal",
+      "system"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 0.6284170330036432,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "18fdfe597b5a839a20add4d442d6806769a288cc87ac0418da804b0618614b97",
+    "source_sha256": "12ae5d87065c798ec3a00df11bd6ae09118c67de7b7d580ef289a0e02de0a97d",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "width": 64,
+        "bytes": 1048576,
+        "iterations": 1000,
+        "checked": 1000,
+        "bad_before_sync": 0,
+        "bad_after_sync": 0,
+        "bad_words": 0,
+        "timeout": 0
+      }
+    ],
+    "graph": [
+      {
+        "nodes": "3",
+        "event_records": "1",
+        "writes": "1",
+        "reset_writes": "0"
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 41,
+        "mem_info_vram_used": 61468672,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 21,
+      "mem_info_vram_used": 61468672,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": "1"
+    }
+  },
+  {
+    "name": "controls-d2h-explicit-system-64-1048576-1000-classic",
+    "kind": "d2h",
+    "mode": "explicit",
+    "event": "system",
+    "width": 64,
+    "payload_bytes": 544,
+    "rounds": 1000,
+    "classic": true,
+    "command": [
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-d2h-event",
+      "explicit",
+      "1",
+      "1000",
+      "coherent",
+      "release-event"
+    ],
+    "returncode": 0,
+    "process_timeout": false,
+    "elapsed_seconds": 0.3207233620341867,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "gpu": {
+      "physical": 6,
+      "pci": "0000:c3:00.0",
+      "render": "renderD133",
+      "uuid": "GPU-ba542171283f7073"
+    },
+    "binary_sha256": "ba058ea6f0c3be0146dddc292bb0c7526765a5a28737b8be16396dd69b68ae54",
+    "source_sha256": "c8168ea814af1db8721a82bf87239ff6c148edec19e72985d1b411e1a2d6db84",
+    "validation_script_sha256": "f9f94f3f694d914d72bc89c918f3ebacc13aaad5ac67e7ec4ef8d9380fee5759",
+    "hip_sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "hsa_sha256": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "loaded_libraries": {
+      "/etc/ld.so.cache": "b587cc42231a2a2ae1c18fab6344c19714706f97fb819717fede41905d6c25d2",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3": "6bf2f6fe6b243c5ac3621cd5745887933d3a41edd944a447c88c21ec77da5d5b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1": "6d4be9a3d53457b466f3e1fb1b07b897cd78be9b934a5326444b7b2070dabd61",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0": "a67764cf46d1d579eb27311576ba9c0b4dbfa5052ddd64a062131f716faa11b6",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git": "3e7b50e1f252792eba7380b8503c05c899bf8ae9deeb70faf3f9be5f995c8e0a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git": "18ef4cb8bd32366a68599fb6d723ed38814707a2ada1ff34b722dafc7856663b",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1": "b25742cda500eaa61e39b2b32492bb482235ad3e3df8a988d8f4130054d94cad",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "results": [
+      {
+        "stage": "result",
+        "mode": "explicit",
+        "layers": 1,
+        "iterations": 1000,
+        "served": 1000,
+        "bad_cpu_inputs": 0,
+        "bad_gpu_outputs": 0,
+        "diagnostic_unlock": false,
+        "pass": true
+      }
+    ],
+    "graph": [
+      {
+        "stage": "graph",
+        "mode": "explicit",
+        "nodes": 7,
+        "edges": 6,
+        "memcpy": 4,
+        "memops": 2,
+        "kernels": 0,
+        "event_records": 1
+      }
+    ],
+    "preflight": [
+      {
+        "gpu_busy_percent": 21,
+        "mem_info_vram_used": 61468672,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 1,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      },
+      {
+        "gpu_busy_percent": 0,
+        "mem_info_vram_used": 61386752,
+        "mem_info_vram_total": 34208743424
+      }
+    ],
+    "postflight": {
+      "gpu_busy_percent": 42,
+      "mem_info_vram_used": 61472768,
+      "mem_info_vram_total": 34208743424
+    },
+    "environment": {
+      "HIP_VISIBLE_DEVICES": "GPU-ba542171283f7073",
+      "ROCR_VISIBLE_DEVICES": null,
+      "LD_PRELOAD": null,
+      "LD_LIBRARY_PATH": "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+      "GPU_STREAMOPS_CP_WAIT": "0",
+      "GPU_ENABLE_PAL": "0",
+      "HIP_LAUNCH_BLOCKING": "0",
+      "HSA_ENABLE_SDMA": null,
+      "DEBUG_HIP_GRAPH_CLASSIC_PATH": "1"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+pci=0000:43:00.0 gpu=AMD Radeon AI PRO R9700 arch=gfx1201 warp=32
+D01/D04 eager WRITE64: 32 x 1 MiB at ready OK
+D02/D03 full-word EQ and CPU cyclic threshold OK
+D05/D09/D11 pinned staging, offset fill with guards, pools=1 OK
+D06/D07/D08/D12: 64 lanes, bounded log 7/64, FIFO rc=215, active blocks=32 OK
+D10/D13 retired pending=1, mapped output=71 OK
+D14/D15 accepted 512, rejected 2048 before dispatch; priority [-1,1] OK
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1

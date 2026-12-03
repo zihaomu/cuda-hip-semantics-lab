@@ -1,0 +1,6 @@
+{
+  "inputs": 56,
+  "identical_bits": 39,
+  "different_nan_bits": 17,
+  "mismatches": []
+}

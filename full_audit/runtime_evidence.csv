@@ -1,0 +1,557 @@
+row,family,cuda,hip,level,summary,evidence
+5,CUDA Runtime API,cudaDeviceGetCacheConfig,hipDeviceGetCacheConfig,historical_runtime,D08：本机 HIP 始终报告 None，CUDA 反映设置的偏好。,../lab/RESULTS.md
+17,CUDA Runtime API,cudaDeviceSetCacheConfig,hipDeviceSetCacheConfig,historical_runtime,D08：设置偏好后两端 getter 不同。,../lab/RESULTS.md
+49,CUDA Runtime API,cudaStreamDestroy,hipStreamDestroy,historical_runtime,D10：忙 stream 销毁时 HIP 等到完成，CUDA 在完成事件就绪前返回。,../lab/ADDITIONAL_RESULTS.md
+87,CUDA Runtime API,cudaFuncSetAttribute,hipFuncSetAttribute,historical_runtime,D14：设置动态共享内存上限 1024 后，请求 2048 的后续 launch 在两端接受状态不同。,../lab/ADDITIONAL_RESULTS.md
+116,CUDA Runtime API,cudaFree,hipFree,tested_match,D11：在安全的普通/池来源、null 三种对照中，观测到的主要等待行为相同。,../lab/ADDITIONAL_RESULTS.md
+160,CUDA Runtime API,cudaMemcpyAsync,hipMemcpyAsync,historical_runtime,D05：8 MiB pageable H2D 返回时 CUDA 尚未完成，HIP 已完成。,../lab/RESULTS.md
+169,CUDA Runtime API,cudaMemset,hipMemset,historical_runtime,D09：同一默认 stream 中，子指针偏移 1、16 时两端 host 返回状态不同。,../lab/ADDITIONAL_RESULTS.md
+174,CUDA Runtime API,cudaMemsetAsync,hipMemsetAsync,tested_match,D09：基址、偏移 1 与 16 提前返回且字节正确。,../lab/ADDITIONAL_RESULTS.md
+201,CUDA Runtime API,cudaPointerGetAttributes,hipPointerGetAttributes,historical_runtime,D13：普通 malloc 地址的 alias 字段有差异，未解引用。,../lab/ADDITIONAL_RESULTS.md
+677,CUDA Runtime API,cudaDevAttrAsyncEngineCount,hipDeviceAttributeAsyncEngineCount,device_property,"CUDA / HIP [返回码, 值] = [0, 2] / [0, 8]。",results/runtime-cuda.json;results/runtime-hip.json
+679,CUDA Runtime API,cudaDevAttrCanMapHostMemory,hipDeviceAttributeCanMapHostMemory,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+680,CUDA Runtime API,cudaDevAttrCanUseHostPointerForRegisteredMem,hipDeviceAttributeCanUseHostPointerForRegisteredMem,device_property,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+681,CUDA Runtime API,cudaDevAttrClockRate,hipDeviceAttributeClockRate,device_property,"CUDA / HIP [返回码, 值] = [0, 2407000] / [0, 2350000]。",results/runtime-cuda.json;results/runtime-hip.json
+683,CUDA Runtime API,cudaDevAttrComputeCapabilityMajor,hipDeviceAttributeComputeCapabilityMajor,tested_match,"CUDA / HIP [返回码, 值] = [0, 12] / [0, 12]。",results/runtime-cuda.json;results/runtime-hip.json
+684,CUDA Runtime API,cudaDevAttrComputeCapabilityMinor,hipDeviceAttributeComputeCapabilityMinor,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+685,CUDA Runtime API,cudaDevAttrComputeMode,hipDeviceAttributeComputeMode,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+686,CUDA Runtime API,cudaDevAttrComputePreemptionSupported,hipDeviceAttributeComputePreemptionSupported,device_property,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+687,CUDA Runtime API,cudaDevAttrConcurrentKernels,hipDeviceAttributeConcurrentKernels,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+688,CUDA Runtime API,cudaDevAttrConcurrentManagedAccess,hipDeviceAttributeConcurrentManagedAccess,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+689,CUDA Runtime API,cudaDevAttrCooperativeLaunch,hipDeviceAttributeCooperativeLaunch,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+690,CUDA Runtime API,cudaDevAttrCooperativeMultiDeviceLaunch,hipDeviceAttributeCooperativeMultiDeviceLaunch,one_sided_query,"CUDA / HIP [返回码, 值] = None / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+693,CUDA Runtime API,cudaDevAttrDirectManagedMemAccessFromHost,hipDeviceAttributeDirectManagedMemAccessFromHost,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+694,CUDA Runtime API,cudaDevAttrEccEnabled,hipDeviceAttributeEccEnabled,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+698,CUDA Runtime API,cudaDevAttrGlobalL1CacheSupported,hipDeviceAttributeGlobalL1CacheSupported,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+699,CUDA Runtime API,cudaDevAttrGlobalMemoryBusWidth,hipDeviceAttributeMemoryBusWidth,device_property,"CUDA / HIP [返回码, 值] = [0, 512] / [0, 256]。",results/runtime-cuda.json;results/runtime-hip.json
+700,CUDA Runtime API,cudaDevAttrGpuOverlap,hipDeviceAttributeAsyncEngineCount,device_property,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 8]。",results/runtime-cuda.json;results/runtime-hip.json
+704,CUDA Runtime API,cudaDevAttrHostNativeAtomicSupported,hipDeviceAttributeHostNativeAtomicSupported,device_property,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+705,CUDA Runtime API,cudaDevAttrHostNumaId,hipDeviceAttributeHostNumaId,device_property,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+709,CUDA Runtime API,cudaDevAttrHostRegisterSupported,hipDeviceAttributeHostRegisterSupported,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+710,CUDA Runtime API,cudaDevAttrIntegrated,hipDeviceAttributeIntegrated,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+712,CUDA Runtime API,cudaDevAttrIsMultiGpuBoard,hipDeviceAttributeIsMultiGpuBoard,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+713,CUDA Runtime API,cudaDevAttrKernelExecTimeout,hipDeviceAttributeKernelExecTimeout,device_property,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+714,CUDA Runtime API,cudaDevAttrL2CacheSize,hipDeviceAttributeL2CacheSize,device_property,"CUDA / HIP [返回码, 值] = [0, 100663296] / [0, 8388608]。",results/runtime-cuda.json;results/runtime-hip.json
+715,CUDA Runtime API,cudaDevAttrLocalL1CacheSupported,hipDeviceAttributeLocalL1CacheSupported,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+716,CUDA Runtime API,cudaDevAttrManagedMemory,hipDeviceAttributeManagedMemory,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+719,CUDA Runtime API,cudaDevAttrMaxBlockDimX,hipDeviceAttributeMaxBlockDimX,tested_match,"CUDA / HIP [返回码, 值] = [0, 1024] / [0, 1024]。",results/runtime-cuda.json;results/runtime-hip.json
+720,CUDA Runtime API,cudaDevAttrMaxBlockDimY,hipDeviceAttributeMaxBlockDimY,tested_match,"CUDA / HIP [返回码, 值] = [0, 1024] / [0, 1024]。",results/runtime-cuda.json;results/runtime-hip.json
+721,CUDA Runtime API,cudaDevAttrMaxBlockDimZ,hipDeviceAttributeMaxBlockDimZ,device_property,"CUDA / HIP [返回码, 值] = [0, 64] / [0, 1024]。",results/runtime-cuda.json;results/runtime-hip.json
+722,CUDA Runtime API,cudaDevAttrMaxBlocksPerMultiprocessor,hipDeviceAttributeMaxBlocksPerMultiprocessor,one_sided_query,"CUDA / HIP [返回码, 值] = [0, 24] / None。",results/runtime-cuda.json;results/runtime-hip.json
+723,CUDA Runtime API,cudaDevAttrMaxGridDimX,hipDeviceAttributeMaxGridDimX,tested_match,"CUDA / HIP [返回码, 值] = [0, 2147483647] / [0, 2147483647]。",results/runtime-cuda.json;results/runtime-hip.json
+724,CUDA Runtime API,cudaDevAttrMaxGridDimY,hipDeviceAttributeMaxGridDimY,tested_match,"CUDA / HIP [返回码, 值] = [0, 65535] / [0, 65535]。",results/runtime-cuda.json;results/runtime-hip.json
+725,CUDA Runtime API,cudaDevAttrMaxGridDimZ,hipDeviceAttributeMaxGridDimZ,tested_match,"CUDA / HIP [返回码, 值] = [0, 65535] / [0, 65535]。",results/runtime-cuda.json;results/runtime-hip.json
+727,CUDA Runtime API,cudaDevAttrMaxPitch,hipDeviceAttributeMaxPitch,tested_match,"CUDA / HIP [返回码, 值] = [0, 2147483647] / [0, 2147483647]。",results/runtime-cuda.json;results/runtime-hip.json
+728,CUDA Runtime API,cudaDevAttrMaxRegistersPerBlock,hipDeviceAttributeMaxRegistersPerBlock,device_property,"CUDA / HIP [返回码, 值] = [0, 65536] / [0, 196608]。",results/runtime-cuda.json;results/runtime-hip.json
+729,CUDA Runtime API,cudaDevAttrMaxRegistersPerMultiprocessor,hipDeviceAttributeMaxRegistersPerMultiprocessor,device_property,"CUDA / HIP [返回码, 值] = [0, 65536] / [0, 196608]。",results/runtime-cuda.json;results/runtime-hip.json
+730,CUDA Runtime API,cudaDevAttrMaxSharedMemoryPerBlock,hipDeviceAttributeMaxSharedMemoryPerBlock,device_property,"CUDA / HIP [返回码, 值] = [0, 49152] / [0, 65536]。",results/runtime-cuda.json;results/runtime-hip.json
+731,CUDA Runtime API,cudaDevAttrMaxSharedMemoryPerBlockOptin,hipDeviceAttributeSharedMemPerBlockOptin,device_property,"CUDA / HIP [返回码, 值] = [0, 101376] / [0, 65536]。",results/runtime-cuda.json;results/runtime-hip.json
+732,CUDA Runtime API,cudaDevAttrMaxSharedMemoryPerMultiprocessor,hipDeviceAttributeMaxSharedMemoryPerMultiprocessor,device_property,"CUDA / HIP [返回码, 值] = [0, 102400] / [0, 131072]。",results/runtime-cuda.json;results/runtime-hip.json
+734,CUDA Runtime API,cudaDevAttrMaxSurface1DLayeredWidth,hipDeviceAttributeMaxSurface1DLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+735,CUDA Runtime API,cudaDevAttrMaxSurface1DWidth,hipDeviceAttributeMaxSurface1D,device_property,"CUDA / HIP [返回码, 值] = [0, 32768] / [0, 16384]。",results/runtime-cuda.json;results/runtime-hip.json
+736,CUDA Runtime API,cudaDevAttrMaxSurface2DHeight,hipDeviceAttributeMaxSurface2D,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 65536] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+737,CUDA Runtime API,cudaDevAttrMaxSurface2DLayeredHeight,hipDeviceAttributeMaxSurface2DLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+739,CUDA Runtime API,cudaDevAttrMaxSurface2DLayeredWidth,hipDeviceAttributeMaxSurface2DLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+740,CUDA Runtime API,cudaDevAttrMaxSurface2DWidth,hipDeviceAttributeMaxSurface2D,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 131072] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+741,CUDA Runtime API,cudaDevAttrMaxSurface3DDepth,hipDeviceAttributeMaxSurface3D,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 16384] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+742,CUDA Runtime API,cudaDevAttrMaxSurface3DHeight,hipDeviceAttributeMaxSurface3D,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 16384] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+743,CUDA Runtime API,cudaDevAttrMaxSurface3DWidth,hipDeviceAttributeMaxSurface3D,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 16384] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+745,CUDA Runtime API,cudaDevAttrMaxSurfaceCubemapLayeredWidth,hipDeviceAttributeMaxSurfaceCubemapLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+746,CUDA Runtime API,cudaDevAttrMaxSurfaceCubemapWidth,hipDeviceAttributeMaxSurfaceCubemap,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+748,CUDA Runtime API,cudaDevAttrMaxTexture1DLayeredWidth,hipDeviceAttributeMaxTexture1DLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+749,CUDA Runtime API,cudaDevAttrMaxTexture1DLinearWidth,hipDeviceAttributeMaxTexture1DLinear,device_property,"CUDA / HIP [返回码, 值] = [0, 268435456] / [0, 2147483647]。",results/runtime-cuda.json;results/runtime-hip.json
+750,CUDA Runtime API,cudaDevAttrMaxTexture1DMipmappedWidth,hipDeviceAttributeMaxTexture1DMipmap,device_property,"CUDA / HIP [返回码, 值] = [0, 32768] / [0, 2147483647]。",results/runtime-cuda.json;results/runtime-hip.json
+751,CUDA Runtime API,cudaDevAttrMaxTexture1DWidth,hipDeviceAttributeMaxTexture1DWidth,device_property,"CUDA / HIP [返回码, 值] = [0, 131072] / [0, 16384]。",results/runtime-cuda.json;results/runtime-hip.json
+752,CUDA Runtime API,cudaDevAttrMaxTexture2DGatherHeight,hipDeviceAttributeMaxTexture2DGather,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+753,CUDA Runtime API,cudaDevAttrMaxTexture2DGatherWidth,hipDeviceAttributeMaxTexture2DGather,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+754,CUDA Runtime API,cudaDevAttrMaxTexture2DHeight,hipDeviceAttributeMaxTexture2DHeight,device_property,"CUDA / HIP [返回码, 值] = [0, 65536] / [0, 16384]。",results/runtime-cuda.json;results/runtime-hip.json
+755,CUDA Runtime API,cudaDevAttrMaxTexture2DLayeredHeight,hipDeviceAttributeMaxTexture2DLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+757,CUDA Runtime API,cudaDevAttrMaxTexture2DLayeredWidth,hipDeviceAttributeMaxTexture2DLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+758,CUDA Runtime API,cudaDevAttrMaxTexture2DLinearHeight,hipDeviceAttributeMaxTexture2DLinear,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 65000] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+759,CUDA Runtime API,cudaDevAttrMaxTexture2DLinearPitch,hipDeviceAttributeMaxTexture2DLinear,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 2097120] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+760,CUDA Runtime API,cudaDevAttrMaxTexture2DLinearWidth,hipDeviceAttributeMaxTexture2DLinear,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 131072] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+761,CUDA Runtime API,cudaDevAttrMaxTexture2DMipmappedHeight,hipDeviceAttributeMaxTexture2DMipmap,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+762,CUDA Runtime API,cudaDevAttrMaxTexture2DMipmappedWidth,hipDeviceAttributeMaxTexture2DMipmap,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+763,CUDA Runtime API,cudaDevAttrMaxTexture2DWidth,hipDeviceAttributeMaxTexture2DWidth,device_property,"CUDA / HIP [返回码, 值] = [0, 131072] / [0, 16384]。",results/runtime-cuda.json;results/runtime-hip.json
+764,CUDA Runtime API,cudaDevAttrMaxTexture3DDepth,hipDeviceAttributeMaxTexture3DDepth,device_property,"CUDA / HIP [返回码, 值] = [0, 16384] / [0, 8192]。",results/runtime-cuda.json;results/runtime-hip.json
+765,CUDA Runtime API,cudaDevAttrMaxTexture3DDepthAlt,hipDeviceAttributeMaxTexture3DAlt,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+766,CUDA Runtime API,cudaDevAttrMaxTexture3DHeight,hipDeviceAttributeMaxTexture3DHeight,tested_match,"CUDA / HIP [返回码, 值] = [0, 16384] / [0, 16384]。",results/runtime-cuda.json;results/runtime-hip.json
+767,CUDA Runtime API,cudaDevAttrMaxTexture3DHeightAlt,hipDeviceAttributeMaxTexture3DAlt,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 8192] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+768,CUDA Runtime API,cudaDevAttrMaxTexture3DWidth,hipDeviceAttributeMaxTexture3DWidth,tested_match,"CUDA / HIP [返回码, 值] = [0, 16384] / [0, 16384]。",results/runtime-cuda.json;results/runtime-hip.json
+769,CUDA Runtime API,cudaDevAttrMaxTexture3DWidthAlt,hipDeviceAttributeMaxTexture3DAlt,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 8192] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+771,CUDA Runtime API,cudaDevAttrMaxTextureCubemapLayeredWidth,hipDeviceAttributeMaxTextureCubemapLayered,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 32768] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+772,CUDA Runtime API,cudaDevAttrMaxTextureCubemapWidth,hipDeviceAttributeMaxTextureCubemap,device_property,"CUDA / HIP [返回码, 值] = [0, 32768] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+773,CUDA Runtime API,cudaDevAttrMaxThreadsPerBlock,hipDeviceAttributeMaxThreadsPerBlock,tested_match,"CUDA / HIP [返回码, 值] = [0, 1024] / [0, 1024]。",results/runtime-cuda.json;results/runtime-hip.json
+774,CUDA Runtime API,cudaDevAttrMaxThreadsPerMultiProcessor,hipDeviceAttributeMaxThreadsPerMultiProcessor,device_property,"CUDA / HIP [返回码, 值] = [0, 1536] / [0, 2048]。",results/runtime-cuda.json;results/runtime-hip.json
+777,CUDA Runtime API,cudaDevAttrMemoryClockRate,hipDeviceAttributeMemoryClockRate,device_property,"CUDA / HIP [返回码, 值] = [0, 14001000] / [0, 1258000]。",results/runtime-cuda.json;results/runtime-hip.json
+779,CUDA Runtime API,cudaDevAttrMemoryPoolsSupported,hipDeviceAttributeMemoryPoolsSupported,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+781,CUDA Runtime API,cudaDevAttrMultiGpuBoardGroupID,hipDeviceAttributeMultiGpuBoardGroupID,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+782,CUDA Runtime API,cudaDevAttrMultiProcessorCount,hipDeviceAttributeMultiprocessorCount,device_property,"CUDA / HIP [返回码, 值] = [0, 170] / [0, 32]。",results/runtime-cuda.json;results/runtime-hip.json
+786,CUDA Runtime API,cudaDevAttrPageableMemoryAccess,hipDeviceAttributePageableMemoryAccess,device_property,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+787,CUDA Runtime API,cudaDevAttrPageableMemoryAccessUsesHostPageTables,hipDeviceAttributePageableMemoryAccessUsesHostPageTables,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+788,CUDA Runtime API,cudaDevAttrPciBusId,hipDeviceAttributePciBusId,device_property,"CUDA / HIP [返回码, 值] = [0, 129] / [0, 67]。",results/runtime-cuda.json;results/runtime-hip.json
+789,CUDA Runtime API,cudaDevAttrPciDeviceId,hipDeviceAttributePciDeviceId,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+790,CUDA Runtime API,cudaDevAttrPciDomainId,hipDeviceAttributePciDomainId,tested_match,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 0]。",results/runtime-cuda.json;results/runtime-hip.json
+802,CUDA Runtime API,cudaDevAttrReserved94,hipDeviceAttributeCanUseStreamWaitValue,device_property,"CUDA / HIP [返回码, 值] = [0, 0] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+803,CUDA Runtime API,cudaDevAttrReserved96,hipDeviceAttributeCooperativeMultiDeviceLaunch,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+805,CUDA Runtime API,cudaDevAttrSingleToDoublePrecisionPerfRatio,hipDeviceAttributeSingleToDoublePrecisionPerfRatio,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 64] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+807,CUDA Runtime API,cudaDevAttrStreamPrioritiesSupported,hipDeviceAttributeStreamPrioritiesSupported,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+808,CUDA Runtime API,cudaDevAttrSurfaceAlignment,hipDeviceAttributeSurfaceAlignment,device_property,"CUDA / HIP [返回码, 值] = [0, 512] / [0, 256]。",results/runtime-cuda.json;results/runtime-hip.json
+809,CUDA Runtime API,cudaDevAttrTccDriver,hipDeviceAttributeTccDriver,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 0] / [1, None]。",results/runtime-cuda.json;results/runtime-hip.json
+810,CUDA Runtime API,cudaDevAttrTextureAlignment,hipDeviceAttributeTextureAlignment,device_property,"CUDA / HIP [返回码, 值] = [0, 512] / [0, 256]。",results/runtime-cuda.json;results/runtime-hip.json
+811,CUDA Runtime API,cudaDevAttrTexturePitchAlignment,hipDeviceAttributeTexturePitchAlignment,device_property,"CUDA / HIP [返回码, 值] = [0, 32] / [0, 256]。",results/runtime-cuda.json;results/runtime-hip.json
+813,CUDA Runtime API,cudaDevAttrTotalConstantMemory,hipDeviceAttributeTotalConstantMemory,device_property,"CUDA / HIP [返回码, 值] = [0, 65536] / [0, 2147483647]。",results/runtime-cuda.json;results/runtime-hip.json
+814,CUDA Runtime API,cudaDevAttrUnifiedAddressing,hipDeviceAttributeUnifiedAddressing,tested_match,"CUDA / HIP [返回码, 值] = [0, 1] / [0, 1]。",results/runtime-cuda.json;results/runtime-hip.json
+816,CUDA Runtime API,cudaDevAttrWarpSize,hipDeviceAttributeWarpSize,tested_match,"CUDA / HIP [返回码, 值] = [0, 32] / [0, 32]。",results/runtime-cuda.json;results/runtime-hip.json
+1448,CUDA Runtime API,cudaLimitMallocHeapSize,hipLimitMallocHeapSize,tested_match,"CUDA / HIP [返回码, 值] = [0, 8388608] / [0, 8388608]。",results/runtime-cuda.json;results/runtime-hip.json
+1451,CUDA Runtime API,cudaLimitPrintfFifoSize,hipLimitPrintfFifoSize,query_acceptance,"CUDA / HIP [返回码, 值] = [0, 8355840] / [215, None]。",results/runtime-cuda.json;results/runtime-hip.json
+1452,CUDA Runtime API,cudaLimitStackSize,hipLimitStackSize,tested_match,"CUDA / HIP [返回码, 值] = [0, 1024] / [0, 1024]。",results/runtime-cuda.json;results/runtime-hip.json
+3706,CUDA Driver API,cuStreamWaitValue32,hipStreamWaitValue32,historical_runtime,D02/D03：全位 GTE 的序号跨零比较不同，亦测了 EQ mask。,../lab/RESULTS.md
+3708,CUDA Driver API,cuStreamWaitValue64,hipStreamWaitValue64,historical_runtime,D02/D03：全位 GTE 的序号跨零比较不同，亦测了 EQ mask。,../lab/RESULTS.md
+3710,CUDA Driver API,cuStreamWriteValue32,hipStreamWriteValue32,historical_runtime,D01：kernel→默认 WRITE 的 1 MiB 预同步快照，HIP 300/300 旧，CUDA 0/300。,../lab/RESULTS.md
+3712,CUDA Driver API,cuStreamWriteValue64,hipStreamWriteValue64,historical_runtime,D01：kernel→默认 WRITE 的 1 MiB 预同步快照，HIP 300/300 旧，CUDA 0/300。,../lab/RESULTS.md
+4011,CUComplex API,cuCabs,hipCabs,complex_numeric,复数 API，14 组输入：完整位型相同 11，仅 NaN 编码不同 0，其余不同 3。,complex_results.csv
+4012,CUComplex API,cuCabsf,hipCabsf,complex_numeric,复数 API，14 组输入：完整位型相同 9，仅 NaN 编码不同 2，其余不同 3。,complex_results.csv
+4013,CUComplex API,cuCadd,hipCadd,tested_match,复数 API，196 组输入：完整位型相同 196，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4014,CUComplex API,cuCaddf,hipCaddf,nan_encoding_only,复数 API，196 组输入：完整位型相同 140，仅 NaN 编码不同 56，其余不同 0。,complex_results.csv
+4015,CUComplex API,cuCdiv,hipCdiv,complex_numeric,复数 API，196 组输入：完整位型相同 121，仅 NaN 编码不同 33，其余不同 42。,complex_results.csv
+4016,CUComplex API,cuCdivf,hipCdivf,complex_numeric,复数 API，196 组输入：完整位型相同 24，仅 NaN 编码不同 144，其余不同 28。,complex_results.csv
+4017,CUComplex API,cuCfma,hipCfma,nan_encoding_only,复数 API，196 组输入：完整位型相同 180，仅 NaN 编码不同 16，其余不同 0。,complex_results.csv
+4018,CUComplex API,cuCfmaf,hipCfmaf,nan_encoding_only,复数 API，196 组输入：完整位型相同 76，仅 NaN 编码不同 120，其余不同 0。,complex_results.csv
+4019,CUComplex API,cuCimag,hipCimag,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4020,CUComplex API,cuCimagf,hipCimagf,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4021,CUComplex API,cuCmul,hipCmul,nan_encoding_only,复数 API，196 组输入：完整位型相同 171，仅 NaN 编码不同 25，其余不同 0。,complex_results.csv
+4022,CUComplex API,cuCmulf,hipCmulf,nan_encoding_only,复数 API，196 组输入：完整位型相同 92，仅 NaN 编码不同 104，其余不同 0。,complex_results.csv
+4023,CUComplex API,cuComplexDoubleToFloat,hipComplexDoubleToFloat,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4024,CUComplex API,cuComplexFloatToDouble,hipComplexFloatToDouble,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4025,CUComplex API,cuConj,hipConj,nan_encoding_only,复数 API，14 组输入：完整位型相同 13，仅 NaN 编码不同 1，其余不同 0。,complex_results.csv
+4026,CUComplex API,cuConjf,hipConjf,nan_encoding_only,复数 API，14 组输入：完整位型相同 13，仅 NaN 编码不同 1，其余不同 0。,complex_results.csv
+4027,CUComplex API,cuCreal,hipCreal,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4028,CUComplex API,cuCrealf,hipCrealf,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4029,CUComplex API,cuCsub,hipCsub,nan_encoding_only,复数 API，196 组输入：完整位型相同 170，仅 NaN 编码不同 26，其余不同 0。,complex_results.csv
+4030,CUComplex API,cuCsubf,hipCsubf,nan_encoding_only,复数 API，196 组输入：完整位型相同 137，仅 NaN 编码不同 59，其余不同 0。,complex_results.csv
+4031,CUComplex API,make_cuComplex,make_hipComplex,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4032,CUComplex API,make_cuDoubleComplex,make_hipDoubleComplex,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4033,CUComplex API,make_cuFloatComplex,make_hipFloatComplex,tested_match,复数 API，14 组输入：完整位型相同 14，仅 NaN 编码不同 0，其余不同 0。,complex_results.csv
+4035,CUDA Device API,__activemask,__activemask,historical_runtime,D06：HIP 返回宽度 8 字节，CUDA 为 4 字节。,../lab/RESULTS.md
+4043,CUDA Device API,__ballot_sync,__ballot_sync,historical_runtime,D06：HIP 返回宽度 8 字节，CUDA 为 4 字节。,../lab/RESULTS.md
+4047,CUDA Device API,__bfloat162float,__bfloat162float,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4081,CUDA Device API,__cosf,__cosf,math_numeric,36 个输入，位型相同 24，仅 NaN 编码不同 4，其余不同 8。,math_results.csv
+4083,CUDA Device API,__dadd_rn,__dadd_rn,nan_encoding_only,1296 个输入，位型相同 1294，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4087,CUDA Device API,__ddiv_rn,__ddiv_rn,tested_match,1296 个输入，位型相同 1296，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4091,CUDA Device API,__dmul_rn,__dmul_rn,nan_encoding_only,1296 个输入，位型相同 1294，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4094,CUDA Device API,__double2bfloat16,__double2bfloat16,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4095,CUDA Device API,__double2float_rd,__double2float_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4096,CUDA Device API,__double2float_rn,__double2float_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4097,CUDA Device API,__double2float_ru,__double2float_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4098,CUDA Device API,__double2float_rz,__double2float_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4101,CUDA Device API,__double2int_rd,__double2int_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4102,CUDA Device API,__double2int_rn,__double2int_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4103,CUDA Device API,__double2int_ru,__double2int_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4104,CUDA Device API,__double2int_rz,__double2int_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4105,CUDA Device API,__double2ll_rd,__double2ll_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4106,CUDA Device API,__double2ll_rn,__double2ll_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4107,CUDA Device API,__double2ll_ru,__double2ll_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4108,CUDA Device API,__double2ll_rz,__double2ll_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4110,CUDA Device API,__double2uint_rd,__double2uint_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4111,CUDA Device API,__double2uint_rn,__double2uint_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4112,CUDA Device API,__double2uint_ru,__double2uint_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4113,CUDA Device API,__double2uint_rz,__double2uint_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4114,CUDA Device API,__double2ull_rd,__double2ull_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4115,CUDA Device API,__double2ull_rn,__double2ull_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4116,CUDA Device API,__double2ull_ru,__double2ull_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4117,CUDA Device API,__double2ull_rz,__double2ull_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4120,CUDA Device API,__drcp_rn,__drcp_rn,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4124,CUDA Device API,__dsqrt_rn,__dsqrt_rn,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4128,CUDA Device API,__dsub_rn,__dsub_rn,nan_encoding_only,1296 个输入，位型相同 1228，仅 NaN 编码不同 68，其余不同 0。,math_results.csv
+4131,CUDA Device API,__exp10f,__exp10f,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 2，其余不同 6。,math_results.csv
+4132,CUDA Device API,__expf,__expf,math_numeric,36 个输入，位型相同 29，仅 NaN 编码不同 2，其余不同 5。,math_results.csv
+4134,CUDA Device API,__fadd_rn,__fadd_rn,nan_encoding_only,1296 个输入，位型相同 1154，仅 NaN 编码不同 142，其余不同 0。,math_results.csv
+4138,CUDA Device API,__fdiv_rn,__fdiv_rn,nan_encoding_only,1296 个输入，位型相同 1148，仅 NaN 编码不同 148，其余不同 0。,math_results.csv
+4141,CUDA Device API,__fdividef,__fdividef,math_numeric,1296 个输入，位型相同 1012，仅 NaN 编码不同 148，其余不同 136。,math_results.csv
+4149,CUDA Device API,__float2bfloat16,__float2bfloat16,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4155,CUDA Device API,__float2half,__float2half,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4157,CUDA Device API,__float2half_rd,__float2half_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4158,CUDA Device API,__float2half_rn,__float2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4159,CUDA Device API,__float2half_ru,__float2half_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4160,CUDA Device API,__float2half_rz,__float2half_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4161,CUDA Device API,__float2int_rd,__float2int_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4162,CUDA Device API,__float2int_rn,__float2int_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4163,CUDA Device API,__float2int_ru,__float2int_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4164,CUDA Device API,__float2int_rz,__float2int_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4165,CUDA Device API,__float2ll_rd,__float2ll_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4166,CUDA Device API,__float2ll_rn,__float2ll_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4167,CUDA Device API,__float2ll_ru,__float2ll_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4168,CUDA Device API,__float2ll_rz,__float2ll_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4169,CUDA Device API,__float2uint_rd,__float2uint_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4170,CUDA Device API,__float2uint_rn,__float2uint_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4171,CUDA Device API,__float2uint_ru,__float2uint_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4172,CUDA Device API,__float2uint_rz,__float2uint_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4173,CUDA Device API,__float2ull_rd,__float2ull_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4174,CUDA Device API,__float2ull_rn,__float2ull_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4175,CUDA Device API,__float2ull_ru,__float2ull_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4176,CUDA Device API,__float2ull_rz,__float2ull_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4182,CUDA Device API,__fma_rn,__fma_rn,nan_encoding_only,1296 个输入，位型相同 1294，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4186,CUDA Device API,__fmaf_rn,__fmaf_rn,nan_encoding_only,1296 个输入，位型相同 1076，仅 NaN 编码不同 220，其余不同 0。,math_results.csv
+4190,CUDA Device API,__fmul_rn,__fmul_rn,nan_encoding_only,1296 个输入，位型相同 1148，仅 NaN 编码不同 148，其余不同 0。,math_results.csv
+4194,CUDA Device API,__frcp_rn,__frcp_rn,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4197,CUDA Device API,__frsqrt_rn,__frsqrt_rn,math_numeric,36 个输入，位型相同 17，仅 NaN 编码不同 17，其余不同 2。,math_results.csv
+4199,CUDA Device API,__fsqrt_rn,__fsqrt_rn,math_numeric,36 个输入，位型相同 17，仅 NaN 编码不同 18，其余不同 1。,math_results.csv
+4203,CUDA Device API,__fsub_rn,__fsub_rn,nan_encoding_only,1296 个输入，位型相同 1154，仅 NaN 编码不同 142，其余不同 0。,math_results.csv
+4210,CUDA Device API,__h2div,__h2div,nan_encoding_only,1156 个输入，位型相同 1016，仅 NaN 编码不同 140，其余不同 0。,half_results.csv
+4211,CUDA Device API,__habs,__habs,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4212,CUDA Device API,__habs2,__habs2,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4213,CUDA Device API,__hadd,__hadd,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4214,CUDA Device API,__hadd2,__hadd2,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4215,CUDA Device API,__hadd2_rn,__hadd2_rn,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4216,CUDA Device API,__hadd2_sat,__hadd2_sat,math_numeric,1156 个输入，位型相同 1020，仅 NaN 编码不同 0，其余不同 136。,half_results.csv
+4217,CUDA Device API,__hadd_rn,__hadd_rn,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4218,CUDA Device API,__hadd_sat,__hadd_sat,math_numeric,1156 个输入，位型相同 1021，仅 NaN 编码不同 0，其余不同 135。,half_results.csv
+4221,CUDA Device API,__half2float,__half2float,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4221,CUDA Device API,__half2float,__half2float,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4223,CUDA Device API,__half2int_rd,__half2int_rd,conversion_numeric,27 个相同编码的源操作数，其中 7 个转换结果不同。,conversion_results.csv
+4223,CUDA Device API,__half2int_rd,__half2int_rd,conversion_numeric,全部 63488 个有限 half 位型：对独立舍入参考，CUDA 偏差 0，HIP 原生偏差 24576，HIP 经精确扩展为 float 再按模式转换偏差 0。,results/rounding-cuda/manifest.json;results/rounding-hip/manifest.json
+4224,CUDA Device API,__half2int_rn,__half2int_rn,conversion_numeric,27 个相同编码的源操作数，其中 4 个转换结果不同。,conversion_results.csv
+4224,CUDA Device API,__half2int_rn,__half2int_rn,conversion_numeric,全部 63488 个有限 half 位型：对独立舍入参考，CUDA 偏差 0，HIP 原生偏差 11264，HIP 经精确扩展为 float 再按模式转换偏差 0。,results/rounding-cuda/manifest.json;results/rounding-hip/manifest.json
+4225,CUDA Device API,__half2int_ru,__half2int_ru,conversion_numeric,27 个相同编码的源操作数，其中 8 个转换结果不同。,conversion_results.csv
+4225,CUDA Device API,__half2int_ru,__half2int_ru,conversion_numeric,全部 63488 个有限 half 位型：对独立舍入参考，CUDA 偏差 0，HIP 原生偏差 24576，HIP 经精确扩展为 float 再按模式转换偏差 0。,results/rounding-cuda/manifest.json;results/rounding-hip/manifest.json
+4226,CUDA Device API,__half2int_rz,__half2int_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4226,CUDA Device API,__half2int_rz,__half2int_rz,tested_match,全部 63488 个有限 half 位型：对独立舍入参考，CUDA 偏差 0，HIP 原生偏差 0，HIP 经精确扩展为 float 再按模式转换偏差 0。,results/rounding-cuda/manifest.json;results/rounding-hip/manifest.json
+4227,CUDA Device API,__half2ll_rd,__half2ll_rd,conversion_numeric,27 个相同编码的源操作数，其中 7 个转换结果不同。,conversion_results.csv
+4228,CUDA Device API,__half2ll_rn,__half2ll_rn,conversion_numeric,27 个相同编码的源操作数，其中 4 个转换结果不同。,conversion_results.csv
+4229,CUDA Device API,__half2ll_ru,__half2ll_ru,conversion_numeric,27 个相同编码的源操作数，其中 8 个转换结果不同。,conversion_results.csv
+4230,CUDA Device API,__half2ll_rz,__half2ll_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4231,CUDA Device API,__half2short_rd,__half2short_rd,conversion_numeric,27 个相同编码的源操作数，其中 7 个转换结果不同。,conversion_results.csv
+4232,CUDA Device API,__half2short_rn,__half2short_rn,conversion_numeric,27 个相同编码的源操作数，其中 4 个转换结果不同。,conversion_results.csv
+4233,CUDA Device API,__half2short_ru,__half2short_ru,conversion_numeric,27 个相同编码的源操作数，其中 8 个转换结果不同。,conversion_results.csv
+4234,CUDA Device API,__half2short_rz,__half2short_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4236,CUDA Device API,__half2uint_rd,__half2uint_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4237,CUDA Device API,__half2uint_rn,__half2uint_rn,conversion_numeric,27 个相同编码的源操作数，其中 4 个转换结果不同。,conversion_results.csv
+4238,CUDA Device API,__half2uint_ru,__half2uint_ru,conversion_numeric,27 个相同编码的源操作数，其中 15 个转换结果不同。,conversion_results.csv
+4239,CUDA Device API,__half2uint_rz,__half2uint_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4240,CUDA Device API,__half2ull_rd,__half2ull_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4241,CUDA Device API,__half2ull_rn,__half2ull_rn,conversion_numeric,27 个相同编码的源操作数，其中 4 个转换结果不同。,conversion_results.csv
+4242,CUDA Device API,__half2ull_ru,__half2ull_ru,conversion_numeric,27 个相同编码的源操作数，其中 15 个转换结果不同。,conversion_results.csv
+4243,CUDA Device API,__half2ull_rz,__half2ull_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4244,CUDA Device API,__half2ushort_rd,__half2ushort_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4245,CUDA Device API,__half2ushort_rn,__half2ushort_rn,conversion_numeric,27 个相同编码的源操作数，其中 4 个转换结果不同。,conversion_results.csv
+4246,CUDA Device API,__half2ushort_ru,__half2ushort_ru,conversion_numeric,27 个相同编码的源操作数，其中 15 个转换结果不同。,conversion_results.csv
+4247,CUDA Device API,__half2ushort_rz,__half2ushort_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4252,CUDA Device API,__hbeq2,__hbeq2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4253,CUDA Device API,__hbequ2,__hbequ2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4254,CUDA Device API,__hbge2,__hbge2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4255,CUDA Device API,__hbgeu2,__hbgeu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4256,CUDA Device API,__hbgt2,__hbgt2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4257,CUDA Device API,__hbgtu2,__hbgtu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4258,CUDA Device API,__hble2,__hble2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4259,CUDA Device API,__hbleu2,__hbleu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4260,CUDA Device API,__hblt2,__hblt2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4261,CUDA Device API,__hbltu2,__hbltu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4262,CUDA Device API,__hbne2,__hbne2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4263,CUDA Device API,__hbneu2,__hbneu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4265,CUDA Device API,__hdiv,__hdiv,nan_encoding_only,1156 个输入，位型相同 1016，仅 NaN 编码不同 140，其余不同 0。,half_results.csv
+4266,CUDA Device API,__heq,__heq,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4267,CUDA Device API,__heq2,__heq2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4269,CUDA Device API,__hequ,__hequ,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4270,CUDA Device API,__hequ2,__hequ2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4272,CUDA Device API,__hfma,__hfma,nan_encoding_only,1156 个输入，位型相同 952，仅 NaN 编码不同 204，其余不同 0。,half_results.csv
+4273,CUDA Device API,__hfma2,__hfma2,nan_encoding_only,1156 个输入，位型相同 948，仅 NaN 编码不同 208，其余不同 0。,half_results.csv
+4275,CUDA Device API,__hfma2_sat,__hfma2_sat,math_numeric,1156 个输入，位型相同 940，仅 NaN 编码不同 0，其余不同 216。,half_results.csv
+4277,CUDA Device API,__hfma_sat,__hfma_sat,math_numeric,1156 个输入，位型相同 948，仅 NaN 编码不同 0，其余不同 208。,half_results.csv
+4278,CUDA Device API,__hge,__hge,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4279,CUDA Device API,__hge2,__hge2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4281,CUDA Device API,__hgeu,__hgeu,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4282,CUDA Device API,__hgeu2,__hgeu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4284,CUDA Device API,__hgt,__hgt,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4285,CUDA Device API,__hgt2,__hgt2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4287,CUDA Device API,__hgtu,__hgtu,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4288,CUDA Device API,__hgtu2,__hgtu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4298,CUDA Device API,__hisinf,__hisinf,math_numeric,65536 个输入，位型相同 65535，仅 NaN 编码不同 0，其余不同 1。,half_results.csv
+4299,CUDA Device API,__hisnan,__hisnan,tested_match,65536 个输入，位型相同 65536，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4300,CUDA Device API,__hisnan2,__hisnan2,tested_match,65536 个输入，位型相同 65536，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4301,CUDA Device API,__hle,__hle,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4302,CUDA Device API,__hle2,__hle2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4304,CUDA Device API,__hleu,__hleu,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4305,CUDA Device API,__hleu2,__hleu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4307,CUDA Device API,__hlt,__hlt,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4308,CUDA Device API,__hlt2,__hlt2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4310,CUDA Device API,__hltu,__hltu,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4311,CUDA Device API,__hltu2,__hltu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4313,CUDA Device API,__hmax,__hmax,math_numeric,1156 个输入，位型相同 1155，仅 NaN 编码不同 0，其余不同 1。,half_results.csv
+4314,CUDA Device API,__hmax2,__hmax2,compile_difference,CUDA 原生可编译；HIP 当前 half 头文件中原生调用编译失败。按 lane 改写并修正有符号零后另行对照。,results/half-hip-native-attempt/build.log;results/recipe-check.json
+4316,CUDA Device API,__hmax_nan,__hmax_nan,math_numeric,1156 个输入，位型相同 1023，仅 NaN 编码不同 132，其余不同 1。,half_results.csv
+4317,CUDA Device API,__hmin,__hmin,math_numeric,1156 个输入，位型相同 1155，仅 NaN 编码不同 0，其余不同 1。,half_results.csv
+4318,CUDA Device API,__hmin2,__hmin2,compile_difference,CUDA 原生可编译；HIP 当前 half 头文件中原生调用编译失败。按 lane 改写并修正有符号零后另行对照。,results/half-hip-native-attempt/build.log;results/recipe-check.json
+4320,CUDA Device API,__hmin_nan,__hmin_nan,math_numeric,1156 个输入，位型相同 1023，仅 NaN 编码不同 132，其余不同 1。,half_results.csv
+4321,CUDA Device API,__hmul,__hmul,nan_encoding_only,1156 个输入，位型相同 1016，仅 NaN 编码不同 140，其余不同 0。,half_results.csv
+4322,CUDA Device API,__hmul2,__hmul2,nan_encoding_only,1156 个输入，位型相同 1016，仅 NaN 编码不同 140，其余不同 0。,half_results.csv
+4323,CUDA Device API,__hmul2_rn,__hmul2_rn,nan_encoding_only,1156 个输入，位型相同 1016，仅 NaN 编码不同 140，其余不同 0。,half_results.csv
+4324,CUDA Device API,__hmul2_sat,__hmul2_sat,math_numeric,1156 个输入，位型相同 928，仅 NaN 编码不同 0，其余不同 228。,half_results.csv
+4325,CUDA Device API,__hmul_rn,__hmul_rn,nan_encoding_only,1156 个输入，位型相同 1016，仅 NaN 编码不同 140，其余不同 0。,half_results.csv
+4326,CUDA Device API,__hmul_sat,__hmul_sat,math_numeric,1156 个输入，位型相同 928，仅 NaN 编码不同 0，其余不同 228。,half_results.csv
+4327,CUDA Device API,__hne,__hne,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4328,CUDA Device API,__hne2,__hne2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4330,CUDA Device API,__hneg,__hneg,nan_encoding_only,65536 个输入，位型相同 63491，仅 NaN 编码不同 2045，其余不同 0。,half_results.csv
+4331,CUDA Device API,__hneg2,__hneg2,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4332,CUDA Device API,__hneu,__hneu,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4333,CUDA Device API,__hneu2,__hneu2,tested_match,1156 个输入，位型相同 1156，仅 NaN 编码不同 0，其余不同 0。,half_results.csv
+4335,CUDA Device API,__hsub,__hsub,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4336,CUDA Device API,__hsub2,__hsub2,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4337,CUDA Device API,__hsub2_rn,__hsub2_rn,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4338,CUDA Device API,__hsub2_sat,__hsub2_sat,math_numeric,1156 个输入，位型相同 1020，仅 NaN 编码不同 0，其余不同 136。,half_results.csv
+4339,CUDA Device API,__hsub_rn,__hsub_rn,nan_encoding_only,1156 个输入，位型相同 1022，仅 NaN 编码不同 134，其余不同 0。,half_results.csv
+4340,CUDA Device API,__hsub_sat,__hsub_sat,math_numeric,1156 个输入，位型相同 1021，仅 NaN 编码不同 0，其余不同 135。,half_results.csv
+4342,CUDA Device API,__int2bfloat16_rn,__int2bfloat16_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4345,CUDA Device API,__int2double_rn,__int2double_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4346,CUDA Device API,__int2float_rd,__int2float_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4347,CUDA Device API,__int2float_rn,__int2float_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4348,CUDA Device API,__int2float_ru,__int2float_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4349,CUDA Device API,__int2float_rz,__int2float_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4350,CUDA Device API,__int2half_rd,__int2half_rd,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4351,CUDA Device API,__int2half_rn,__int2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4352,CUDA Device API,__int2half_ru,__int2half_ru,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4353,CUDA Device API,__int2half_rz,__int2half_rz,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4371,CUDA Device API,__ll2double_rd,__ll2double_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4372,CUDA Device API,__ll2double_rn,__ll2double_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4373,CUDA Device API,__ll2double_ru,__ll2double_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4374,CUDA Device API,__ll2double_rz,__ll2double_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4375,CUDA Device API,__ll2float_rd,__ll2float_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4376,CUDA Device API,__ll2float_rn,__ll2float_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4377,CUDA Device API,__ll2float_ru,__ll2float_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4378,CUDA Device API,__ll2float_rz,__ll2float_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4379,CUDA Device API,__ll2half_rd,__ll2half_rd,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4380,CUDA Device API,__ll2half_rn,__ll2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4381,CUDA Device API,__ll2half_ru,__ll2half_ru,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4382,CUDA Device API,__ll2half_rz,__ll2half_rz,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4383,CUDA Device API,__log10f,__log10f,math_numeric,36 个输入，位型相同 10，仅 NaN 编码不同 18，其余不同 8。,math_results.csv
+4384,CUDA Device API,__log2f,__log2f,math_numeric,36 个输入，位型相同 10，仅 NaN 编码不同 17，其余不同 9。,math_results.csv
+4385,CUDA Device API,__logf,__logf,math_numeric,36 个输入，位型相同 11，仅 NaN 编码不同 18，其余不同 7。,math_results.csv
+4493,CUDA Device API,__powf,__powf,math_numeric,1296 个输入，位型相同 455，仅 NaN 编码不同 374，其余不同 467。,math_results.csv
+4500,CUDA Device API,__saturatef,__saturatef,math_numeric,36 个输入，位型相同 33，仅 NaN 编码不同 0，其余不同 3。,math_results.csv
+4504,CUDA Device API,__shfl_sync,__shfl_sync,tested_match,D06：wave32 实机的默认分组和显式 width=32 相同。,../lab/RESULTS.md
+4513,CUDA Device API,__short2half_rd,__short2half_rd,conversion_numeric,27 个相同编码的源操作数，其中 1 个转换结果不同。,conversion_results.csv
+4514,CUDA Device API,__short2half_rn,__short2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4515,CUDA Device API,__short2half_ru,__short2half_ru,conversion_numeric,27 个相同编码的源操作数，其中 1 个转换结果不同。,conversion_results.csv
+4516,CUDA Device API,__short2half_rz,__short2half_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4523,CUDA Device API,__sinf,__sinf,math_numeric,36 个输入，位型相同 9，仅 NaN 编码不同 4，其余不同 23。,math_results.csv
+4532,CUDA Device API,__tanf,__tanf,math_numeric,36 个输入，位型相同 11，仅 NaN 编码不同 4，其余不同 21。,math_results.csv
+4542,CUDA Device API,__uint2double_rn,__uint2double_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4543,CUDA Device API,__uint2float_rd,__uint2float_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4544,CUDA Device API,__uint2float_rn,__uint2float_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4545,CUDA Device API,__uint2float_ru,__uint2float_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4546,CUDA Device API,__uint2float_rz,__uint2float_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4547,CUDA Device API,__uint2half_rd,__uint2half_rd,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4548,CUDA Device API,__uint2half_rn,__uint2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4549,CUDA Device API,__uint2half_ru,__uint2half_ru,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4550,CUDA Device API,__uint2half_rz,__uint2half_rz,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4556,CUDA Device API,__ull2double_rd,__ull2double_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4557,CUDA Device API,__ull2double_rn,__ull2double_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4558,CUDA Device API,__ull2double_ru,__ull2double_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4559,CUDA Device API,__ull2double_rz,__ull2double_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4560,CUDA Device API,__ull2float_rd,__ull2float_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4561,CUDA Device API,__ull2float_rn,__ull2float_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4562,CUDA Device API,__ull2float_ru,__ull2float_ru,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4563,CUDA Device API,__ull2float_rz,__ull2float_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4564,CUDA Device API,__ull2half_rd,__ull2half_rd,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4565,CUDA Device API,__ull2half_rn,__ull2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4566,CUDA Device API,__ull2half_ru,__ull2half_ru,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4567,CUDA Device API,__ull2half_rz,__ull2half_rz,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4577,CUDA Device API,__ushort2half_rd,__ushort2half_rd,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4578,CUDA Device API,__ushort2half_rn,__ushort2half_rn,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4579,CUDA Device API,__ushort2half_ru,__ushort2half_ru,conversion_numeric,27 个相同编码的源操作数，其中 2 个转换结果不同。,conversion_results.csv
+4580,CUDA Device API,__ushort2half_rz,__ushort2half_rz,tested_match,27 个相同编码的源操作数，其中 0 个转换结果不同。,conversion_results.csv
+4666,CUDA Device API,acos,acos,math_numeric,36 个输入，位型相同 15，仅 NaN 编码不同 20，其余不同 1。,math_results.csv
+4667,CUDA Device API,acosf,acosf,math_numeric,36 个输入，位型相同 13，仅 NaN 编码不同 20，其余不同 3。,math_results.csv
+4668,CUDA Device API,acosh,acosh,math_numeric,36 个输入，位型相同 8，仅 NaN 编码不同 24，其余不同 4。,math_results.csv
+4669,CUDA Device API,acoshf,acoshf,math_numeric,36 个输入，位型相同 7，仅 NaN 编码不同 26，其余不同 3。,math_results.csv
+4670,CUDA Device API,asin,asin,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4671,CUDA Device API,asinf,asinf,math_numeric,36 个输入，位型相同 14，仅 NaN 编码不同 20，其余不同 2。,math_results.csv
+4672,CUDA Device API,asinh,asinh,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 0，其余不同 8。,math_results.csv
+4673,CUDA Device API,asinhf,asinhf,math_numeric,36 个输入，位型相同 26，仅 NaN 编码不同 2，其余不同 8。,math_results.csv
+4674,CUDA Device API,atan,atan,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 0，其余不同 8。,math_results.csv
+4675,CUDA Device API,atan2,atan2,math_numeric,1296 个输入，位型相同 1142，仅 NaN 编码不同 140，其余不同 14。,math_results.csv
+4676,CUDA Device API,atan2f,atan2f,math_numeric,1296 个输入，位型相同 1012，仅 NaN 编码不同 140，其余不同 144。,math_results.csv
+4677,CUDA Device API,atanf,atanf,math_numeric,36 个输入，位型相同 26，仅 NaN 编码不同 2，其余不同 8。,math_results.csv
+4678,CUDA Device API,atanh,atanh,math_numeric,36 个输入，位型相同 34，仅 NaN 编码不同 0，其余不同 2。,math_results.csv
+4679,CUDA Device API,atanhf,atanhf,nan_encoding_only,36 个输入，位型相同 16，仅 NaN 编码不同 20，其余不同 0。,math_results.csv
+4700,CUDA Device API,cbrt,cbrt,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4701,CUDA Device API,cbrtf,cbrtf,math_numeric,36 个输入，位型相同 32，仅 NaN 编码不同 2，其余不同 2。,math_results.csv
+4702,CUDA Device API,ceil,ceil,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4703,CUDA Device API,ceilf,ceilf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4706,CUDA Device API,copysign,copysign,tested_match,1296 个输入，位型相同 1296，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4707,CUDA Device API,copysignf,copysignf,tested_match,1296 个输入，位型相同 1296，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4708,CUDA Device API,cos,cos,math_numeric,36 个输入，位型相同 33，仅 NaN 编码不同 1，其余不同 2。,math_results.csv
+4709,CUDA Device API,cosf,cosf,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 4，其余不同 4。,math_results.csv
+4710,CUDA Device API,cosh,cosh,math_numeric,36 个输入，位型相同 33，仅 NaN 编码不同 1，其余不同 2。,math_results.csv
+4711,CUDA Device API,coshf,coshf,math_numeric,36 个输入，位型相同 26，仅 NaN 编码不同 2，其余不同 8。,math_results.csv
+4712,CUDA Device API,cospi,cospi,math_numeric,36 个输入，位型相同 31，仅 NaN 编码不同 3，其余不同 2。,math_results.csv
+4713,CUDA Device API,cospif,cospif,nan_encoding_only,36 个输入，位型相同 32，仅 NaN 编码不同 4，其余不同 0。,math_results.csv
+4714,CUDA Device API,cyl_bessel_i0,cyl_bessel_i0,math_numeric,36 个输入，位型相同 33，仅 NaN 编码不同 1，其余不同 2。,math_results.csv
+4715,CUDA Device API,cyl_bessel_i0f,cyl_bessel_i0f,math_numeric,36 个输入，位型相同 32，仅 NaN 编码不同 2，其余不同 2。,math_results.csv
+4716,CUDA Device API,cyl_bessel_i1,cyl_bessel_i1,math_numeric,36 个输入，位型相同 30，仅 NaN 编码不同 0，其余不同 6。,math_results.csv
+4717,CUDA Device API,cyl_bessel_i1f,cyl_bessel_i1f,math_numeric,36 个输入，位型相同 30，仅 NaN 编码不同 2，其余不同 4。,math_results.csv
+4718,CUDA Device API,erf,erf,math_numeric,36 个输入，位型相同 30，仅 NaN 编码不同 2，其余不同 4。,math_results.csv
+4719,CUDA Device API,erfc,erfc,math_numeric,36 个输入，位型相同 30，仅 NaN 编码不同 0，其余不同 6。,math_results.csv
+4720,CUDA Device API,erfcf,erfcf,math_numeric,36 个输入，位型相同 29，仅 NaN 编码不同 2，其余不同 5。,math_results.csv
+4721,CUDA Device API,erfcinv,erfcinv,math_numeric,36 个输入，位型相同 6，仅 NaN 编码不同 24，其余不同 6。,math_results.csv
+4722,CUDA Device API,erfcinvf,erfcinvf,math_numeric,36 个输入，位型相同 8，仅 NaN 编码不同 24，其余不同 4。,math_results.csv
+4723,CUDA Device API,erfcx,erfcx,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 1，其余不同 7。,math_results.csv
+4724,CUDA Device API,erfcxf,erfcxf,math_numeric,36 个输入，位型相同 26，仅 NaN 编码不同 2，其余不同 8。,math_results.csv
+4725,CUDA Device API,erff,erff,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 2，其余不同 6。,math_results.csv
+4726,CUDA Device API,erfinv,erfinv,math_numeric,36 个输入，位型相同 19，仅 NaN 编码不同 9，其余不同 8。,math_results.csv
+4727,CUDA Device API,erfinvf,erfinvf,math_numeric,36 个输入，位型相同 12，仅 NaN 编码不同 20，其余不同 4。,math_results.csv
+4728,CUDA Device API,exp,exp,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4729,CUDA Device API,exp10,exp10,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4730,CUDA Device API,exp10f,exp10f,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 2，其余不同 6。,math_results.csv
+4731,CUDA Device API,exp2,exp2,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4732,CUDA Device API,exp2f,exp2f,math_numeric,36 个输入，位型相同 29，仅 NaN 编码不同 2，其余不同 5。,math_results.csv
+4733,CUDA Device API,expf,expf,math_numeric,36 个输入，位型相同 25，仅 NaN 编码不同 2，其余不同 9。,math_results.csv
+4734,CUDA Device API,expm1,expm1,math_numeric,36 个输入，位型相同 35，仅 NaN 编码不同 0，其余不同 1。,math_results.csv
+4735,CUDA Device API,expm1f,expm1f,math_numeric,36 个输入，位型相同 31，仅 NaN 编码不同 2，其余不同 3。,math_results.csv
+4736,CUDA Device API,fabs,fabs,nan_encoding_only,36 个输入，位型相同 35，仅 NaN 编码不同 1，其余不同 0。,math_results.csv
+4737,CUDA Device API,fabsf,fabsf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4738,CUDA Device API,fdim,fdim,nan_encoding_only,1296 个输入，位型相同 1228，仅 NaN 编码不同 68，其余不同 0。,math_results.csv
+4739,CUDA Device API,fdimf,fdimf,nan_encoding_only,1296 个输入，位型相同 1156，仅 NaN 编码不同 140，其余不同 0。,math_results.csv
+4741,CUDA Device API,fdividef,fdividef,nan_encoding_only,1296 个输入，位型相同 1148，仅 NaN 编码不同 148，其余不同 0。,math_results.csv
+4745,CUDA Device API,floor,floor,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4746,CUDA Device API,floorf,floorf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4747,CUDA Device API,fma,fma,nan_encoding_only,1296 个输入，位型相同 1294，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4748,CUDA Device API,fmaf,fmaf,nan_encoding_only,1296 个输入，位型相同 1076，仅 NaN 编码不同 220，其余不同 0。,math_results.csv
+4749,CUDA Device API,fmax,fmax,tested_match,1296 个输入，位型相同 1296，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4750,CUDA Device API,fmaxf,fmaxf,nan_encoding_only,1296 个输入，位型相同 1292，仅 NaN 编码不同 4，其余不同 0。,math_results.csv
+4751,CUDA Device API,fmin,fmin,tested_match,1296 个输入，位型相同 1296，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4752,CUDA Device API,fminf,fminf,nan_encoding_only,1296 个输入，位型相同 1292，仅 NaN 编码不同 4，其余不同 0。,math_results.csv
+4753,CUDA Device API,fmod,fmod,nan_encoding_only,1296 个输入，位型相同 1024，仅 NaN 编码不同 272，其余不同 0。,math_results.csv
+4754,CUDA Device API,fmodf,fmodf,nan_encoding_only,1296 个输入，位型相同 1024，仅 NaN 编码不同 272，其余不同 0。,math_results.csv
+4757,CUDA Device API,h2ceil,h2ceil,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4758,CUDA Device API,h2cos,h2cos,math_numeric,65536 个输入，位型相同 58890，仅 NaN 编码不同 2044，其余不同 4602。,half_results.csv
+4759,CUDA Device API,h2exp,h2exp,math_numeric,65536 个输入，位型相同 63486，仅 NaN 编码不同 2046，其余不同 4。,half_results.csv
+4760,CUDA Device API,h2exp10,h2exp10,math_numeric,65536 个输入，位型相同 63488，仅 NaN 编码不同 2046，其余不同 2。,half_results.csv
+4761,CUDA Device API,h2exp2,h2exp2,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4762,CUDA Device API,h2floor,h2floor,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4763,CUDA Device API,h2log,h2log,math_numeric,65536 个输入，位型相同 2，仅 NaN 编码不同 65528，其余不同 6。,half_results.csv
+4764,CUDA Device API,h2log10,h2log10,math_numeric,65536 个输入，位型相同 2，仅 NaN 编码不同 65530，其余不同 4。,half_results.csv
+4765,CUDA Device API,h2log2,h2log2,nan_encoding_only,65536 个输入，位型相同 2，仅 NaN 编码不同 65534，其余不同 0。,half_results.csv
+4766,CUDA Device API,h2rcp,h2rcp,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4767,CUDA Device API,h2rint,h2rint,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4768,CUDA Device API,h2rsqrt,h2rsqrt,nan_encoding_only,65536 个输入，位型相同 2，仅 NaN 编码不同 65534，其余不同 0。,half_results.csv
+4769,CUDA Device API,h2sin,h2sin,math_numeric,65536 个输入，位型相同 59016，仅 NaN 编码不同 2048，其余不同 4472。,half_results.csv
+4770,CUDA Device API,h2sqrt,h2sqrt,nan_encoding_only,65536 个输入，位型相同 2，仅 NaN 编码不同 65534，其余不同 0。,half_results.csv
+4773,CUDA Device API,h2trunc,h2trunc,nan_encoding_only,65536 个输入，位型相同 63490，仅 NaN 编码不同 2046，其余不同 0。,half_results.csv
+4774,CUDA Device API,hceil,hceil,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4775,CUDA Device API,hcos,hcos,math_numeric,65536 个输入，位型相同 58890，仅 NaN 编码不同 2044，其余不同 4602。,half_results.csv
+4776,CUDA Device API,hexp,hexp,math_numeric,65536 个输入，位型相同 63490，仅 NaN 编码不同 2044，其余不同 2。,half_results.csv
+4777,CUDA Device API,hexp10,hexp10,math_numeric,65536 个输入，位型相同 63491，仅 NaN 编码不同 2044，其余不同 1。,half_results.csv
+4778,CUDA Device API,hexp2,hexp2,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4779,CUDA Device API,hfloor,hfloor,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4780,CUDA Device API,hlog,hlog,math_numeric,65536 个输入，位型相同 31745，仅 NaN 编码不同 33788，其余不同 3。,half_results.csv
+4781,CUDA Device API,hlog10,hlog10,math_numeric,65536 个输入，位型相同 31746，仅 NaN 编码不同 33788，其余不同 2。,half_results.csv
+4782,CUDA Device API,hlog2,hlog2,nan_encoding_only,65536 个输入，位型相同 31748，仅 NaN 编码不同 33788，其余不同 0。,half_results.csv
+4783,CUDA Device API,hrcp,hrcp,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4784,CUDA Device API,hrint,hrint,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4785,CUDA Device API,hrsqrt,hrsqrt,nan_encoding_only,65536 个输入，位型相同 31748，仅 NaN 编码不同 33788，其余不同 0。,half_results.csv
+4786,CUDA Device API,hsin,hsin,math_numeric,65536 个输入，位型相同 59018，仅 NaN 编码不同 2046，其余不同 4472。,half_results.csv
+4787,CUDA Device API,hsqrt,hsqrt,nan_encoding_only,65536 个输入，位型相同 31748，仅 NaN 编码不同 33788，其余不同 0。,half_results.csv
+4790,CUDA Device API,htrunc,htrunc,nan_encoding_only,65536 个输入，位型相同 63492，仅 NaN 编码不同 2044，其余不同 0。,half_results.csv
+4791,CUDA Device API,hypot,hypot,math_numeric,1296 个输入，位型相同 1037，仅 NaN 编码不同 67，其余不同 192。,math_results.csv
+4792,CUDA Device API,hypotf,hypotf,math_numeric,1296 个输入，位型相同 1160，仅 NaN 编码不同 132，其余不同 4。,math_results.csv
+4800,CUDA Device API,j0,j0,math_numeric,36 个输入，位型相同 6，仅 NaN 编码不同 2，其余不同 28。,math_results.csv
+4801,CUDA Device API,j0f,j0f,math_numeric,36 个输入，位型相同 10，仅 NaN 编码不同 2，其余不同 24。,math_results.csv
+4802,CUDA Device API,j1,j1,math_numeric,36 个输入，位型相同 21，仅 NaN 编码不同 2，其余不同 13。,math_results.csv
+4803,CUDA Device API,j1f,j1f,math_numeric,36 个输入，位型相同 19，仅 NaN 编码不同 2，其余不同 15。,math_results.csv
+4809,CUDA Device API,lgamma,lgamma,math_numeric,36 个输入，位型相同 33，仅 NaN 编码不同 1，其余不同 2。,math_results.csv
+4810,CUDA Device API,lgammaf,lgammaf,math_numeric,36 个输入，位型相同 28，仅 NaN 编码不同 2，其余不同 6。,math_results.csv
+4818,CUDA Device API,log,log,nan_encoding_only,36 个输入，位型相同 20，仅 NaN 编码不同 16，其余不同 0。,math_results.csv
+4819,CUDA Device API,log10,log10,math_numeric,36 个输入，位型相同 17，仅 NaN 编码不同 16，其余不同 3。,math_results.csv
+4820,CUDA Device API,log10f,log10f,math_numeric,36 个输入，位型相同 12，仅 NaN 编码不同 18，其余不同 6。,math_results.csv
+4821,CUDA Device API,log1p,log1p,math_numeric,36 个输入，位型相同 23，仅 NaN 编码不同 9，其余不同 4。,math_results.csv
+4822,CUDA Device API,log1pf,log1pf,math_numeric,36 个输入，位型相同 22，仅 NaN 编码不同 11，其余不同 3。,math_results.csv
+4823,CUDA Device API,log2,log2,math_numeric,36 个输入，位型相同 18，仅 NaN 编码不同 16，其余不同 2。,math_results.csv
+4824,CUDA Device API,log2f,log2f,math_numeric,36 个输入，位型相同 15，仅 NaN 编码不同 18，其余不同 3。,math_results.csv
+4825,CUDA Device API,logb,logb,nan_encoding_only,36 个输入，位型相同 35，仅 NaN 编码不同 1，其余不同 0。,math_results.csv
+4826,CUDA Device API,logbf,logbf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4827,CUDA Device API,logf,logf,math_numeric,36 个输入，位型相同 14，仅 NaN 编码不同 18，其余不同 4。,math_results.csv
+4901,CUDA Device API,nearbyint,nearbyint,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4902,CUDA Device API,nearbyintf,nearbyintf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4903,CUDA Device API,nextafter,nextafter,nan_encoding_only,1296 个输入，位型相同 1156，仅 NaN 编码不同 140，其余不同 0。,math_results.csv
+4904,CUDA Device API,nextafterf,nextafterf,nan_encoding_only,1296 个输入，位型相同 1156，仅 NaN 编码不同 140，其余不同 0。,math_results.csv
+4906,CUDA Device API,norm3d,norm3d,math_numeric,1296 个输入，位型相同 1036，仅 NaN 编码不同 184，其余不同 76。,math_results.csv
+4907,CUDA Device API,norm3df,norm3df,math_numeric,1296 个输入，位型相同 1072，仅 NaN 编码不同 184，其余不同 40。,math_results.csv
+4910,CUDA Device API,normcdf,normcdf,math_numeric,36 个输入，位型相同 31，仅 NaN 编码不同 0，其余不同 5。,math_results.csv
+4911,CUDA Device API,normcdff,normcdff,math_numeric,36 个输入，位型相同 32，仅 NaN 编码不同 2，其余不同 2。,math_results.csv
+4912,CUDA Device API,normcdfinv,normcdfinv,math_numeric,36 个输入，位型相同 3，仅 NaN 编码不同 27，其余不同 6。,math_results.csv
+4913,CUDA Device API,normcdfinvf,normcdfinvf,math_numeric,36 个输入，位型相同 4，仅 NaN 编码不同 27，其余不同 5。,math_results.csv
+4915,CUDA Device API,pow,pow,nan_encoding_only,1296 个输入，位型相同 922，仅 NaN 编码不同 374，其余不同 0。,math_results.csv
+4916,CUDA Device API,powf,powf,math_numeric,1296 个输入，位型相同 890，仅 NaN 编码不同 374，其余不同 32。,math_results.csv
+4917,CUDA Device API,rcbrt,rcbrt,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4918,CUDA Device API,rcbrtf,rcbrtf,math_numeric,36 个输入，位型相同 32，仅 NaN 编码不同 2，其余不同 2。,math_results.csv
+4919,CUDA Device API,remainder,remainder,nan_encoding_only,1296 个输入，位型相同 1024，仅 NaN 编码不同 272，其余不同 0。,math_results.csv
+4920,CUDA Device API,remainderf,remainderf,nan_encoding_only,1296 个输入，位型相同 1024，仅 NaN 编码不同 272，其余不同 0。,math_results.csv
+4923,CUDA Device API,rhypot,rhypot,math_numeric,1296 个输入，位型相同 1080，仅 NaN 编码不同 132，其余不同 84。,math_results.csv
+4924,CUDA Device API,rhypotf,rhypotf,math_numeric,1296 个输入，位型相同 988，仅 NaN 编码不同 132，其余不同 176。,math_results.csv
+4925,CUDA Device API,rint,rint,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4926,CUDA Device API,rintf,rintf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4928,CUDA Device API,rnorm3d,rnorm3d,math_numeric,1296 个输入，位型相同 1072，仅 NaN 编码不同 184，其余不同 40。,math_results.csv
+4929,CUDA Device API,rnorm3df,rnorm3df,math_numeric,1296 个输入，位型相同 940，仅 NaN 编码不同 184，其余不同 172。,math_results.csv
+4933,CUDA Device API,round,round,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4934,CUDA Device API,roundf,roundf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4935,CUDA Device API,rsqrt,rsqrt,math_numeric,36 个输入，位型相同 34，仅 NaN 编码不同 0，其余不同 2。,math_results.csv
+4936,CUDA Device API,rsqrtf,rsqrtf,math_numeric,36 个输入，位型相同 12，仅 NaN 编码不同 18，其余不同 6。,math_results.csv
+4943,CUDA Device API,sin,sin,math_numeric,36 个输入，位型相同 30，仅 NaN 编码不同 2，其余不同 4。,math_results.csv
+4948,CUDA Device API,sinf,sinf,math_numeric,36 个输入，位型相同 26，仅 NaN 编码不同 4，其余不同 6。,math_results.csv
+4949,CUDA Device API,sinh,sinh,math_numeric,36 个输入，位型相同 34，仅 NaN 编码不同 0，其余不同 2。,math_results.csv
+4950,CUDA Device API,sinhf,sinhf,math_numeric,36 个输入，位型相同 30，仅 NaN 编码不同 2，其余不同 4。,math_results.csv
+4951,CUDA Device API,sinpi,sinpi,math_numeric,36 个输入，位型相同 32，仅 NaN 编码不同 2，其余不同 2。,math_results.csv
+4952,CUDA Device API,sinpif,sinpif,nan_encoding_only,36 个输入，位型相同 32，仅 NaN 编码不同 4，其余不同 0。,math_results.csv
+4953,CUDA Device API,sqrt,sqrt,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4954,CUDA Device API,sqrtf,sqrtf,nan_encoding_only,36 个输入，位型相同 18，仅 NaN 编码不同 18，其余不同 0。,math_results.csv
+4955,CUDA Device API,tan,tan,math_numeric,36 个输入，位型相同 22，仅 NaN 编码不同 2，其余不同 12。,math_results.csv
+4956,CUDA Device API,tanf,tanf,math_numeric,36 个输入，位型相同 26，仅 NaN 编码不同 4，其余不同 6。,math_results.csv
+4957,CUDA Device API,tanh,tanh,math_numeric,36 个输入，位型相同 34，仅 NaN 编码不同 0，其余不同 2。,math_results.csv
+4958,CUDA Device API,tanhf,tanhf,math_numeric,36 个输入，位型相同 32，仅 NaN 编码不同 2，其余不同 2。,math_results.csv
+4959,CUDA Device API,tgamma,tgamma,math_numeric,36 个输入，位型相同 25，仅 NaN 编码不同 10，其余不同 1。,math_results.csv
+4960,CUDA Device API,tgammaf,tgammaf,math_numeric,36 个输入，位型相同 24，仅 NaN 编码不同 10，其余不同 2。,math_results.csv
+4961,CUDA Device API,trunc,trunc,tested_match,36 个输入，位型相同 36，仅 NaN 编码不同 0，其余不同 0。,math_results.csv
+4962,CUDA Device API,truncf,truncf,nan_encoding_only,36 个输入，位型相同 34，仅 NaN 编码不同 2，其余不同 0。,math_results.csv
+4970,CUDA Device API,y0,y0,math_numeric,36 个输入，位型相同 7，仅 NaN 编码不同 18，其余不同 11。,math_results.csv
+4971,CUDA Device API,y0f,y0f,math_numeric,36 个输入，位型相同 7，仅 NaN 编码不同 18，其余不同 11。,math_results.csv
+4972,CUDA Device API,y1,y1,math_numeric,36 个输入，位型相同 8，仅 NaN 编码不同 18，其余不同 10。,math_results.csv
+4973,CUDA Device API,y1f,y1f,math_numeric,36 个输入，位型相同 11，仅 NaN 编码不同 18，其余不同 7。,math_results.csv
+5119,CUDA RTC API,nvrtcGetCUBIN,hiprtcGetBitcode,runtime_format,同一 kernel 源码；CUDA ELF，HIP LLVM-BC。编译目标和选项见原始记录。,results/runtime-cuda.json;results/runtime-hip.json
+5133,CUDA RTC API,nvrtcGetPTX,hiprtcGetCode,runtime_format,同一 kernel 源码；CUDA PTX，HIP ELF。编译目标和选项见原始记录。,results/runtime-cuda.json;results/runtime-hip.json
+6469,CUBLAS API,cublasGetAtomicsMode,hipblasGetAtomicsMode,tested_match,新 handle 的默认值在两端均为 NOT_ALLOWED；显式设置两档后皆可读回。,results/runtime-cuda.json;results/runtime-hip.json
+6569,CUBLAS API,cublasDasum_v2,hipblasDasum,tested_match,6 组输入；数值/索引不同 []，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6581,CUBLAS API,cublasDdot_v2,hipblasDdot,tested_match,6 组输入；数值/索引不同 []，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6585,CUBLAS API,cublasDnrm2_v2,hipblasDnrm2,tested_match,6 组输入；数值/索引不同 []，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6625,CUBLAS API,cublasIdamax_v2,hipblasIdamax,blas_behavior,6 组输入；数值/索引不同 ['nan_first']，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6629,CUBLAS API,cublasIdamin_v2,hipblasIdamin,blas_behavior,6 组输入；数值/索引不同 ['nan_first']，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6633,CUBLAS API,cublasIsamax_v2,hipblasIsamax,blas_behavior,6 组输入；数值/索引不同 ['nan_first']，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6637,CUBLAS API,cublasIsamin_v2,hipblasIsamin,blas_behavior,6 组输入；数值/索引不同 ['nan_first']，仅 NaN 编码不同 []。,results/blas-cuda.json;results/blas-hip.json
+6651,CUBLAS API,cublasSasum_v2,hipblasSasum,nan_encoding_only,"6 组输入；数值/索引不同 []，仅 NaN 编码不同 ['nan_first', 'nan_last']。",results/blas-cuda.json;results/blas-hip.json
+6671,CUBLAS API,cublasSdot_v2,hipblasSdot,nan_encoding_only,"6 组输入；数值/索引不同 []，仅 NaN 编码不同 ['nan_first', 'nan_last']。",results/blas-cuda.json;results/blas-hip.json
+6675,CUBLAS API,cublasSnrm2_v2,hipblasSnrm2,blas_behavior,"6 组输入；数值/索引不同 ['ties']，仅 NaN 编码不同 ['nan_first', 'nan_last']。",results/blas-cuda.json;results/blas-hip.json
+8125,CUSPARSE API,cusparseAxpby,hipsparseAxpby,tested_match,FP32 向量分别采用有序、无序且唯一的索引。两端结果逐元素等于独立参考。,results/transform-cuda.json;results/transform-hip.json
+8184,CUSPARSE API,cusparseGather,hipsparseGather,tested_match,FP32 向量分别采用有序、无序且唯一的索引。两端结果逐元素等于独立参考。,results/transform-cuda.json;results/transform-hip.json
+8189,CUSPARSE API,cusparseScatter,hipsparseScatter,tested_match,FP32 向量分别采用有序、无序且唯一的索引。两端结果逐元素等于独立参考。,results/transform-cuda.json;results/transform-hip.json
+8849,CUSOLVER API,cusolverRfSetNumericProperties,hipsolverRfSetNumericProperties,library_acceptance,新建有效 Rf handle，CUDA 调用成功；rocSOLVER 后端返回 HIPSOLVER_STATUS_NOT_SUPPORTED (7)。,results/library-cuda.json;results/library-hip.json
+8850,CUSOLVER API,cusolverRfSetResetValuesFastMode,hipsolverRfSetResetValuesFastMode,library_acceptance,新建有效 Rf handle，CUDA 调用成功；rocSOLVER 后端返回 HIPSOLVER_STATUS_NOT_SUPPORTED (7)。,results/library-cuda.json;results/library-hip.json
+9049,CURAND API,CURAND_RNG_PSEUDO_MRG32K3A,HIPRAND_RNG_PSEUDO_MRG32K3A,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1024 个不同。,results/library-cuda.json;results/library-hip.json
+9050,CURAND API,CURAND_RNG_PSEUDO_MT19937,HIPRAND_RNG_PSEUDO_MT19937,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1016 个不同。,results/library-cuda.json;results/library-hip.json
+9051,CURAND API,CURAND_RNG_PSEUDO_MTGP32,HIPRAND_RNG_PSEUDO_MTGP32,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1024 个不同。,results/library-cuda.json;results/library-hip.json
+9052,CURAND API,CURAND_RNG_PSEUDO_PHILOX4_32_10,HIPRAND_RNG_PSEUDO_PHILOX4_32_10,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1020 个不同。,results/library-cuda.json;results/library-hip.json
+9053,CURAND API,CURAND_RNG_PSEUDO_XORWOW,HIPRAND_RNG_PSEUDO_XORWOW,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1024 个不同。,results/library-cuda.json;results/library-hip.json
+9055,CURAND API,CURAND_RNG_QUASI_SCRAMBLED_SOBOL32,HIPRAND_RNG_QUASI_SCRAMBLED_SOBOL32,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1024 个不同。,results/library-cuda.json;results/library-hip.json
+9056,CURAND API,CURAND_RNG_QUASI_SCRAMBLED_SOBOL64,HIPRAND_RNG_QUASI_SCRAMBLED_SOBOL64,rng_sequence,生成器端到端：两端各自重复一致；1024 个原始字中 1024 个不同。,results/library-cuda.json;results/library-hip.json
+9057,CURAND API,CURAND_RNG_QUASI_SOBOL32,HIPRAND_RNG_QUASI_SOBOL32,tested_match,生成器端到端：两端各自重复一致；1024 个原始字中 0 个不同。,results/library-cuda.json;results/library-hip.json
+9058,CURAND API,CURAND_RNG_QUASI_SOBOL64,HIPRAND_RNG_QUASI_SOBOL64,tested_match,生成器端到端：两端各自重复一致；1024 个原始字中 0 个不同。,results/library-cuda.json;results/library-hip.json
+9126,CURAND API,curandGenerate,hiprandGenerate,rng_sequence,XORWOW/IMPLICIT: 1024/1024 不同；XORWOW/LEGACY: 1024/1024 不同；PHILOX4_32_10/IMPLICIT: 1020/1024 不同；PHILOX4_32_10/LEGACY: 1020/1024 不同,results/runtime-cuda.json;results/runtime-hip.json
+9334,CUFFT API,cufftDestroy,hipfftDestroy,tested_match,长度 7、8、17，六种变换类型，两端完成计划创建、数值校验和销毁。,results/transform-cuda.json;results/transform-hip.json
+9352,CUFFT API,cufftExecC2C,hipfftExecC2C,fft_numeric,6 组 1D 变换，两端均通过独立 DFT 数值对照，6 组输出缓冲区位型不同。,results/transform-cuda.json;results/transform-hip.json
+9353,CUFFT API,cufftExecC2R,hipfftExecC2R,fft_numeric,3 组 1D 变换，两端均通过独立 DFT 数值对照，3 组输出缓冲区位型不同。,results/transform-cuda.json;results/transform-hip.json
+9354,CUFFT API,cufftExecD2Z,hipfftExecD2Z,fft_numeric,3 组 1D 变换，两端均通过独立 DFT 数值对照，3 组输出缓冲区位型不同。,results/transform-cuda.json;results/transform-hip.json
+9355,CUFFT API,cufftExecR2C,hipfftExecR2C,fft_numeric,3 组 1D 变换，两端均通过独立 DFT 数值对照，3 组输出缓冲区位型不同。,results/transform-cuda.json;results/transform-hip.json
+9356,CUFFT API,cufftExecZ2D,hipfftExecZ2D,fft_numeric,3 组 1D 变换，两端均通过独立 DFT 数值对照，3 组输出缓冲区位型不同。,results/transform-cuda.json;results/transform-hip.json
+9357,CUFFT API,cufftExecZ2Z,hipfftExecZ2Z,fft_numeric,6 组 1D 变换，两端均通过独立 DFT 数值对照，6 组输出缓冲区位型不同。,results/transform-cuda.json;results/transform-hip.json
+9372,CUFFT API,cufftPlan1d,hipfftPlan1d,tested_match,长度 7、8、17，六种变换类型，两端完成计划创建、数值校验和销毁。,results/transform-cuda.json;results/transform-hip.json
+9770,CUB API,CUB_PTX_ARCH,HIPCUB_ARCH,device_property,设备编译目标宏取值 CUDA / HIP = 1200 / 1。,results/cub-cuda/manifest.json;results/cub-hip/manifest.json
+9776,CUB API,CUB_PTX_WARP_THREADS,HIPCUB_WARP_THREADS,compile_difference,HIP 宏展开引用当前 rocPRIM 未声明的 warp_size()；设备代码改用 warpSize 得到 32，本机 CUDA 原生宏为 32。,results/cub-hip/build.log;results/cub-cuda/manifest.json;results/cub-hip/manifest.json

@@ -1,0 +1,273 @@
+{
+  "side": "hip",
+  "pci": "0000:43:00.0",
+  "rc": 0,
+  "command": [
+    "/opt/venv/bin/hipcc",
+    "-DAMD",
+    "-x",
+    "hip",
+    "--offload-arch=gfx1201",
+    "--rocm-path=/opt/rocm/core-10.1",
+    "--hip-path=/opt/rocm/core-10.1",
+    "--rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode",
+    "-std=c++17",
+    "-O2",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/complex-hip/complex.cu",
+    "-o",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/complex-hip/complex.bin"
+  ],
+  "ops": [
+    {
+      "row": 4011,
+      "cuda": "cuCabs",
+      "hip": "hipCabs",
+      "arity": 1,
+      "scalar": true,
+      "bits": 64
+    },
+    {
+      "row": 4012,
+      "cuda": "cuCabsf",
+      "hip": "hipCabsf",
+      "arity": 1,
+      "scalar": true,
+      "bits": 32
+    },
+    {
+      "row": 4013,
+      "cuda": "cuCadd",
+      "hip": "hipCadd",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4014,
+      "cuda": "cuCaddf",
+      "hip": "hipCaddf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4015,
+      "cuda": "cuCdiv",
+      "hip": "hipCdiv",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4016,
+      "cuda": "cuCdivf",
+      "hip": "hipCdivf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4017,
+      "cuda": "cuCfma",
+      "hip": "hipCfma",
+      "arity": 3,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4018,
+      "cuda": "cuCfmaf",
+      "hip": "hipCfmaf",
+      "arity": 3,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4019,
+      "cuda": "cuCimag",
+      "hip": "hipCimag",
+      "arity": 1,
+      "scalar": true,
+      "bits": 64
+    },
+    {
+      "row": 4020,
+      "cuda": "cuCimagf",
+      "hip": "hipCimagf",
+      "arity": 1,
+      "scalar": true,
+      "bits": 32
+    },
+    {
+      "row": 4021,
+      "cuda": "cuCmul",
+      "hip": "hipCmul",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4022,
+      "cuda": "cuCmulf",
+      "hip": "hipCmulf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4023,
+      "cuda": "cuComplexDoubleToFloat",
+      "hip": "hipComplexDoubleToFloat",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4024,
+      "cuda": "cuComplexFloatToDouble",
+      "hip": "hipComplexFloatToDouble",
+      "arity": 1,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4025,
+      "cuda": "cuConj",
+      "hip": "hipConj",
+      "arity": 1,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4026,
+      "cuda": "cuConjf",
+      "hip": "hipConjf",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4027,
+      "cuda": "cuCreal",
+      "hip": "hipCreal",
+      "arity": 1,
+      "scalar": true,
+      "bits": 64
+    },
+    {
+      "row": 4028,
+      "cuda": "cuCrealf",
+      "hip": "hipCrealf",
+      "arity": 1,
+      "scalar": true,
+      "bits": 32
+    },
+    {
+      "row": 4029,
+      "cuda": "cuCsub",
+      "hip": "hipCsub",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4030,
+      "cuda": "cuCsubf",
+      "hip": "hipCsubf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4031,
+      "cuda": "make_cuComplex",
+      "hip": "make_hipComplex",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4032,
+      "cuda": "make_cuDoubleComplex",
+      "hip": "make_hipDoubleComplex",
+      "arity": 1,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4033,
+      "cuda": "make_cuFloatComplex",
+      "hip": "make_hipFloatComplex",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    }
+  ],
+  "inputs": [
+    [
+      0,
+      0
+    ],
+    [
+      9223372036854775808,
+      0
+    ],
+    [
+      0,
+      9223372036854775808
+    ],
+    [
+      4607182418800017408,
+      4611686018427387904
+    ],
+    [
+      13837309855095848960,
+      4616189618054758400
+    ],
+    [
+      5057542381537067008,
+      5053038781909696512
+    ],
+    [
+      4156822456062967808,
+      13375690893290373120
+    ],
+    [
+      8660422083433463808,
+      8655918483806093312
+    ],
+    [
+      553942754166571008,
+      549439154539200512
+    ],
+    [
+      4607182419336888320,
+      13830554455654793216
+    ],
+    [
+      9218868437227405312,
+      4611686018427387904
+    ],
+    [
+      18442240474082181120,
+      9218868437227405312
+    ],
+    [
+      9221120237041090560,
+      4611686018427387904
+    ],
+    [
+      13830554455654793216,
+      9221120237041090560
+    ]
+  ],
+  "generator_sha256": "4f2b92a6f6a2ce53cf9c2888d50c1af198d8290ee30f7bc4b1ad12e2fb90c8e3",
+  "template_sha256": "89c4e874f1aeb5479b25ded08798be390e8e1cab28ca0e83dde1ab95c882dbe1",
+  "source_sha256": "b11faad025390648850e3aaa6287745f9a89866e11a45473b210d9a1f72cea87",
+  "binary_sha256": "b38392ddc741c18a1f639bb64c1b7da92006ebf13cd322bf390d5016f941fcbf",
+  "pairs_sha256": "fb44b8707a619fc3bc33d23859623a2dae72e4d5eb95d30c5404026be33567b9",
+  "loaded_libraries": {
+    "/opt/rocm/core-10.1/lib/libamdhip64.so.7.16.26385-0000000": "5ad5a94ea0c3a4152b83925330c6c9a59739d4239b3c5e048aa89e1dad609a0a",
+    "/opt/rocm/core-10.1/lib/libhsa-runtime64.so.1.21.0": "676299ffa5f6b00180b8147ff65643d37b30bb39936282850ed55d9d23b7985e"
+  }
+}

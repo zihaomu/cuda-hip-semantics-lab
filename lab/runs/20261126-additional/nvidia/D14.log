@@ -1,0 +1,14 @@
+IDENTITY {"backend":"cuda","name":"NVIDIA GeForce RTX 5090","pci":"0000:81:00.0","runtime_version":13040,"driver_api_version":13040,"warp_size":32,"clock_khz":2407000,"architecture":"sm_120"}
+DSO /usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09
+DSO /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92
+RESULT {"case":"D14","kind":"attribute","requested_max_bytes":1024,"before_max_bytes":49152,"set_code":0,"after_max_bytes":1024}
+RESULT {"case":"D14","kind":"launch","shared_bytes":512,"launch_code":0,"launch_text":"no error","sync_code":0,"value":46,"expected_when_executed":46}
+RESULT {"case":"D14","kind":"launch","shared_bytes":2048,"launch_code":1,"launch_text":"invalid argument","sync_code":-1,"value":0,"expected_when_executed":46}
+DSO /usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.615.71.09
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+DSO /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.615.71.09
+DSO /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92

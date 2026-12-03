@@ -1,0 +1,6 @@
+{
+  "observed_utc": "2026-11-26T09:17:42.187947+00:00",
+  "host": "supermicro",
+  "kernel": "7.0.0-31-generic",
+  "gpu_inventory": "0, NVIDIA GeForce RTX 5090, GPU-5864d26e-25e9-041f-2901-2745fccf5e30, 00000000:81:00.0, 0 %, 16 MiB, 32607 MiB, 615.71.09\n1, NVIDIA GeForce RTX 5090, GPU-17390cc0-bf3c-53e3-170c-21eb949de43b, 00000000:E1:00.0, 0 %, 16 MiB, 32607 MiB, 615.71.09\n"
+}

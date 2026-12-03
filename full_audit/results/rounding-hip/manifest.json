@@ -1,0 +1,96 @@
+{
+  "side": "hip",
+  "pci": "0000:43:00.0",
+  "rc": 0,
+  "command": [
+    "/opt/venv/bin/hipcc",
+    "-DAMD",
+    "-x",
+    "hip",
+    "--offload-arch=gfx1201",
+    "--rocm-path=/opt/rocm/core-10.1",
+    "--hip-path=/opt/rocm/core-10.1",
+    "--rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode",
+    "-std=c++17",
+    "-O2",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/rounding-hip/rounding.cu",
+    "-o",
+    "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/rounding-hip/rounding.bin"
+  ],
+  "results": {
+    "__half2int_rd": {
+      "tested": 63488,
+      "different": 24576,
+      "first": {
+        "bits": "0x8001",
+        "x": -5.960464477539063e-08,
+        "actual": 0,
+        "reference": -1
+      }
+    },
+    "__half2int_rn": {
+      "tested": 63488,
+      "different": 11264,
+      "first": {
+        "bits": "0x3801",
+        "x": 0.50048828125,
+        "actual": 0,
+        "reference": 1
+      }
+    },
+    "__half2int_ru": {
+      "tested": 63488,
+      "different": 24576,
+      "first": {
+        "bits": "0x1",
+        "x": 5.960464477539063e-08,
+        "actual": 0,
+        "reference": 1
+      }
+    },
+    "__half2int_rz": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "widen_rd": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "widen_rn": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "widen_ru": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "widen_rz": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    }
+  },
+  "expressions": {
+    "__half2int_rd": "__half2int_rd(xh)",
+    "__half2int_rn": "__half2int_rn(xh)",
+    "__half2int_ru": "__half2int_ru(xh)",
+    "__half2int_rz": "__half2int_rz(xh)",
+    "widen_rd": "__float2int_rd(__half2float(xh))",
+    "widen_rn": "__float2int_rn(__half2float(xh))",
+    "widen_ru": "__float2int_ru(__half2float(xh))",
+    "widen_rz": "__float2int_rz(__half2float(xh))"
+  },
+  "generator_sha256": "85c647a50c12c13ee4b94c732ee74d52db9783f601caf11389c92e3acf0539d2",
+  "template_sha256": "77655eabe38ebba2036fd052fa6511f997f41b56ef9d4c7e0e205c1ec383d83a",
+  "binary_sha256": "e2296968805576ec781ad269c863c168c1772329cdfeab3f4a4056b50e5a85a4",
+  "source_sha256": "c4b58fa7c2876d965c2d368acb838b4aed00bff9d7a49fd200f4facf6db34245",
+  "raw_compressed_sha256": "4b7f0b6c0a3d6c913a8bc35eb74561d2761737275d6001e7ef56f244194619c9",
+  "loaded_libraries": {
+    "/opt/rocm/core-10.1/lib/libamdhip64.so.7.16.26385-0000000": "5ad5a94ea0c3a4152b83925330c6c9a59739d4239b3c5e048aa89e1dad609a0a",
+    "/opt/rocm/core-10.1/lib/libhsa-runtime64.so.1.21.0": "676299ffa5f6b00180b8147ff65643d37b30bb39936282850ed55d9d23b7985e"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "side": "cuda",
+  "pci": "0000:81:00.0",
+  "rc": 0,
+  "source_sha256": "4f40863856e7fd6234e489322c1e2a9ba1a68d65503bd89bfbab77f49c8f7c51",
+  "sdk_sha256": "67f1b4b685f3a3a86cb8715043d9dcdc94541a900f3caa11c99b8d45b18ff5de",
+  "fft": {
+    "C2C": {
+      "n7/s-1": {
+        "max_abs_error": 4.908610353737686e-07,
+        "output_hex": "000000c1000000009d44e53ff65407c1c840e6bfe68005c1034904c1dc2a7fc10692c840dc2a0f41c0f94dbe2c07ac3f50a272c0b6a7ba3f",
+        "count": 14
+      },
+      "n7/s1": {
+        "max_abs_error": 4.908610264919844e-07,
+        "output_hex": "000000c10000000050a272c0b6a7ba3fc0f94dbe2c07ac3f0692c840dc2a0f41034904c1dc2a7fc1c840e6bfe68005c19d44e53ff65407c1",
+        "count": 14
+      },
+      "n8/s-1": {
+        "max_abs_error": 2.8682504815691345e-07,
+        "output_hex": "000000c1000040c07a82da403d411dc1000080400000e0c0f20435407982bac00000a0c1000010411af6953f867d85c000000034000040c0f20435c0e0b02fbe",
+        "count": 16
+      },
+      "n8/s1": {
+        "max_abs_error": 7.636622214590716e-07,
+        "output_hex": "000000c1000040c0f30435c0d0b02fbe00000034000040c01cf6953f877d85c00000a0c100001041f30435407a82bac0000080400000e0c07982da403c411dc1",
+        "count": 16
+      },
+      "n17/s-1": {
+        "max_abs_error": 1.2686556338792343e-06,
+        "output_hex": "000040c0000000006a33a6c0035ca540b53c76418cc19ec026bb22c112afcdc042e3884068ea493ec44ff3c01e8d7cc168c609c01c239e3f82b46f40a6f3c7c129b1d4c1d9347a4147f0dfc1e0f2eebec84e5541272d0bc176ac2740821f2dc1961bcf40c0b236c0c237f140b0d64ac040526f3fc8b3e5be2c7b0e40b0f820417ac3fac0498d95c0",
+        "count": 34
+      },
+      "n17/s1": {
+        "max_abs_error": 1.268655669406371e-06,
+        "output_hex": "000040c0000000007ac3fac0498d95c02c7b0e40b0f8204140526f3fc8b3e5bec237f140b0d64ac0961bcf40c0b236c076ac2740821f2dc1c84e5541272d0bc147f0dfc1e0f2eebe29b1d4c1d9347a4182b46f40a6f3c7c168c609c01c239e3fc44ff3c01e8d7cc142e3884068ea493e26bb22c112afcdc0b53c76418cc19ec06a33a6c0035ca540",
+        "count": 34
+      }
+    },
+    "Z2Z": {
+      "n7/s-1": {
+        "max_abs_error": 1.6764367671839864e-14,
+        "output_hex": "00000000000020c000000000000000009117c61894a8fc3f0005b2c79eea20c0f6bdf13319c8fcbfd17678c01cb020c0990efe57208920c00a3a9f725be52fc0321dfcaf401219400a3a9f725be521405410726036bfc9bf88b6c303e680f53fc80b630c4a540ec0fc27903df654f73f",
+        "count": 14
+      },
+      "n7/s1": {
+        "max_abs_error": 1.9095836023552692e-14,
+        "output_hex": "00000000000020c00000000000000000c80b630c4a540ec0fc27903df654f73f5410726036bfc9bf88b6c303e680f53f321dfcaf401219400a3a9f725be52140990efe57208920c00a3a9f725be52fc0f6bdf13319c8fcbfd17678c01cb020c09117c61894a8fc3f0005b2c79eea20c0",
+        "count": 14
+      },
+      "n8/s-1": {
+        "max_abs_error": 1.2878587085651816e-14,
+        "output_hex": "00000000000020c000000000000008c0e69d3f334f501b40f3ce9f9927a823c000000000000010400000000000001cc0cd3b7f669ea00640e69d3f334f5017c000000000000034c0000000000000224066880133c3bef23f1a62c0ccb0af10c0000000000000000000000000000008c0cd3b7f669ea006c030430c9819f6c5bf",
+        "count": 16
+      },
+      "n8/s1": {
+        "max_abs_error": 1.5987211554602254e-14,
+        "output_hex": "00000000000020c000000000000008c0cd3b7f669ea006c030430c9819f6c5bf000000000000000000000000000008c066880133c3bef23f1a62c0ccb0af10c000000000000034c00000000000002240cd3b7f669ea00640e69d3f334f5017c000000000000010400000000000001cc0e69d3f334f501b40f3ce9f9927a823c0",
+        "count": 16
+      },
+      "n17/s-1": {
+        "max_abs_error": 1.1457501614131615e-13,
+        "output_hex": "00000000000008c000000000000000007d29ff556dc614c03f70b06d80ab1440deef04ba96c72e40ca738e8831d813c0e2555dae645724c0517b8258e2b519c0eee418f8671c11400842ff184e3dc93f2a830fa9f8691ec05cd421bda3912fc0dc119deecc3801c0886e096a64c4f33f84da2a7e90f60d40e27b84c674fe38c01410c32e25963ac062aa2b299b462f40a8d548f508fe3bc0b03dc25258deddbfb32bdffbd8a92a401ba01ae7a46521c040ebc1c48ef50440296d833af0a325c02639519b72e3194088e9402458d606c01e249717f8261e40f8b5730ed65a09c0b8e0d2ea47eaed3f90184fe878b6dcbf7038e2b865cf014001834df1151f244033dcc32e6f581fc0ad193f48a9b112c0",
+        "count": 34
+      },
+      "n17/s1": {
+        "max_abs_error": 5.950795411990839e-14,
+        "output_hex": "00000000000008c0000000000000000033dcc32e6f581fc0ad193f48a9b112c07038e2b865cf014001834df1151f2440b8e0d2ea47eaed3f90184fe878b6dcbf1e249717f8261e40f8b5730ed65a09c02639519b72e3194088e9402458d606c040ebc1c48ef50440296d833af0a325c0b32bdffbd8a92a401ba01ae7a46521c0a8d548f508fe3bc0b03dc25258deddbf1410c32e25963ac062aa2b299b462f4084da2a7e90f60d40e27b84c674fe38c0dc119deecc3801c0886e096a64c4f33f2a830fa9f8691ec05cd421bda3912fc0eee418f8671c11400842ff184e3dc93fe2555dae645724c0517b8258e2b519c0deef04ba96c72e40ca738e8831d813c07d29ff556dc614c03f70b06d80ab1440",
+        "count": 34
+      }
+    },
+    "R2C": {
+      "n7/s-1": {
+        "max_abs_error": 4.908610273801628e-07,
+        "output_hex": "000000c100000000010080bfeda99ec0000080bfcb019bc0000080bfdc2a47c1",
+        "count": 8
+      },
+      "n8/s-1": {
+        "max_abs_error": 2.868250446041998e-07,
+        "output_hex": "000000c100000000000000407a829ac000000040ffffffbf00000040c81354bf0000a0c100000000",
+        "count": 10
+      },
+      "n17/s-1": {
+        "max_abs_error": 1.074268670464562e-06,
+        "output_hex": "000040c000000000727bd0c0a6749d40c0ed0c417659f0c002c693c0d6533fc0820dbd405775d73fbcd010bf6ee0cec068306f3ee6e3c040f49d0841135d02c1b850dac138d60041",
+        "count": 18
+      }
+    },
+    "D2Z": {
+      "n7/s-1": {
+        "max_abs_error": 6.106226635438361e-15,
+        "output_hex": "00000000000020c00000000000000000feffffffffffefbfff09648f3dd513c0000000000000f0bfa2edf080396013c0ffffffffffffefbf0a3a9f725be528c0",
+        "count": 8
+      },
+      "n8/s-1": {
+        "max_abs_error": 8.08266887437253e-15,
+        "output_hex": "00000000000020c000000000000000000000000000000040e69d3f334f5013c0000000000000004001000000000000c0000000000000004034effc997982eabf00000000000034c00000000000000000",
+        "count": 10
+      },
+      "n17/s-1": {
+        "max_abs_error": 3.907985046680551e-14,
+        "output_hex": "00000000000008c00000000000000000d88261426e0f1ac0f6c4f7da94ae1340fdbe1e14b89d2140e6bc94b52e0b1ec0d627b02fc07812c0c889fdc97aea07c08604d807b0a1174019aa03f0aaeefa3f1228f936181ae2bffa9911b40ddc19c028cb26b10ee6cd3ffa9ac4c77c1c18402af1b48dbe132140d52bf752a24b20c0def20512174a3bc028dee0f5c61a2040",
+        "count": 18
+      }
+    },
+    "C2R": {
+      "n7/s1": {
+        "max_abs_error": 4.956742856165874e-07,
+        "output_hex": "00000040bc4eb0c05056b340f5abacc0e46b95c1b899614014878e40",
+        "count": 7
+      },
+      "n8/s1": {
+        "max_abs_error": 1.9001211803981732e-07,
+        "output_hex": "000000c01af695bfffffffbf000000410000b0c17a82dac0ffffff3f00000041",
+        "count": 8
+      },
+      "n17/s1": {
+        "max_abs_error": 1.387696407562089e-06,
+        "output_hex": "000080c0a00a9fc0dce6e04093d648c19c6d0d41241d9ec0610c7e4078653f41c0082ec12adb30c202e94dc081956940300a33c1932d844113cd70c165e3e2412f7e54c0",
+        "count": 17
+      }
+    },
+    "Z2D": {
+      "n7/s1": {
+        "max_abs_error": 1.687538997430238e-14,
+        "output_hex": "00000000000000406ac8c07ad70916c00a38d705ca6a1640501f87ac7e9515c05d18af777cad32c0bccc890c37330c40c42ae879e2d01140",
+        "count": 7
+      },
+      "n8/s1": {
+        "max_abs_error": 1.2434497875801753e-14,
+        "output_hex": "00000000000000c066880133c3bef2bf01000000000000c0000000000000204000000000000036c0e69d3f334f501bc001000000000000400000000000002040",
+        "count": 8
+      },
+      "n17/s1": {
+        "max_abs_error": 8.526512829121202e-14,
+        "output_hex": "00000000000010c02bf3ac0554e113c01e1228acdb1c1c40b18aa178d21a29c02b2dda7ab3ad21402573d594a4c313c04c54dfc68bc10f40a56b8a2aafec27403ac76fd117c125c0eca9733f651b46c0e456bcc220bd09c0e421d4e7af320d40b6ec8407466126c018953556b28530400be6fe34a2192ec0b062d1ad6c5c3c40fe667db3c58f0ac0",
+        "count": 17
+      }
+    }
+  },
+  "sparse": {
+    "Gather": [
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "expected": [
+          10.0,
+          30.0,
+          50.0
+        ],
+        "actual": [
+          10.0,
+          30.0,
+          50.0
+        ]
+      },
+      {
+        "indices": [
+          4,
+          0,
+          2
+        ],
+        "expected": [
+          50.0,
+          10.0,
+          30.0
+        ],
+        "actual": [
+          50.0,
+          10.0,
+          30.0
+        ]
+      }
+    ],
+    "Scatter": [
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "expected": [
+          2.0,
+          20.0,
+          -1.0,
+          40.0,
+          4.0
+        ],
+        "actual": [
+          2.0,
+          20.0,
+          -1.0,
+          40.0,
+          4.0
+        ]
+      },
+      {
+        "indices": [
+          4,
+          0,
+          2
+        ],
+        "expected": [
+          -1.0,
+          20.0,
+          4.0,
+          40.0,
+          2.0
+        ],
+        "actual": [
+          -1.0,
+          20.0,
+          4.0,
+          40.0,
+          2.0
+        ]
+      }
+    ],
+    "Axpby": [
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "expected": [
+          -6.0,
+          -20.0,
+          -32.0,
+          -40.0,
+          -42.0
+        ],
+        "actual": [
+          -6.0,
+          -20.0,
+          -32.0,
+          -40.0,
+          -42.0
+        ]
+      },
+      {
+        "indices": [
+          4,
+          0,
+          2
+        ],
+        "expected": [
+          -12.0,
+          -20.0,
+          -22.0,
+          -40.0,
+          -46.0
+        ],
+        "actual": [
+          -12.0,
+          -20.0,
+          -22.0,
+          -40.0,
+          -46.0
+        ]
+      }
+    ]
+  },
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcufft.so.12.4.0.43": "4bedea83377d8b44c071921b79d3526a6de5f718644fe6a0c67c81ee791c2856",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcusparse.so.12.8.6.72": "276b1e81f858ceebb10c9bb2a7b9993803c6b99fba0c1544f7a3f91b68881614"
+  }
+}

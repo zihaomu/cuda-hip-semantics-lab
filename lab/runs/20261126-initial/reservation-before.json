@@ -1,0 +1,10 @@
+{
+  "owner": "h3-s11-sol-s11-te-cpu-reuse-20261109-gpu0-v2",
+  "status": "released",
+  "physical_gpus": [
+    0
+  ],
+  "purpose": "S11 TE-only A/B/A; no Standard E2E score",
+  "evidence": "/home/zihaomu/zihaomu_workspace/minimax_h3/minimax_h3_multi_gpu/results/sol-s11-te-cpu-reuse-20261109-gpu0-v2",
+  "updated_unix_ns": 1794233701202791127
+}

@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-11-26T09:44:50.106579+00:00",
+  "scope": "Byte identity and observation accounting; not proof of universal API guarantees.",
+  "manifest_files": [
+    "amd-formal/manifest-all.json",
+    "amd-gte-confirm/manifest-D03.json",
+    "nvidia-remote/formal/manifest-all.json",
+    "nvidia-remote/gte-confirm/manifest-D03.json"
+  ],
+  "commands_checked": 126,
+  "runtime_processes": 102,
+  "canonical_result_rows": 122,
+  "coverage": {
+    "hip": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ],
+    "cuda": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ]
+  },
+  "gte_formula_checks": 24,
+  "formal_process_timeouts": 0,
+  "issues": [],
+  "passed": true,
+  "summarizer_sha256": "7145f39a764dfc5650c820edabf67fb92865bc23415fab6acd429c44c51a58ef",
+  "comparison_json_sha256": "70e46b7fb6e0ae8cd06d3dc2cb5d079c1801d3b2507583b3ac07b3c41b72f3ec",
+  "comparison_csv_sha256": "4758dd19177928ed040ce7a8467f57302f6dff818f071679f6b0b5804f274f20"
+}

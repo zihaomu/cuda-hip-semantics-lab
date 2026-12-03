@@ -1,0 +1,4 @@
+{"profile": "rocm10-foundation-r9700-v1", "passed": true, "image_id": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03", "output": "/workspaces/deepinfer_workspace/artifacts/amd/rocm10/foundation-environment-reports/f41dc0c3c5144500b35ac396785c9f20.json"}
+{"label": "compiler-version", "exit_code": 0, "seconds": 0.115, "results": []}
+{"label": "build", "exit_code": 127, "seconds": 0.065, "results": []}
+Build failed; inspect build.log

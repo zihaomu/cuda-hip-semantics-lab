@@ -1,0 +1,5 @@
+/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/formal/source/signature_probe.cpp(18): error: too many arguments in function call
+                        CU_STREAM_WAIT_VALUE_EQ, 0xffu);
+                                                 ^
+
+1 error detected in the compilation of "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/formal/source/signature_probe.cpp".

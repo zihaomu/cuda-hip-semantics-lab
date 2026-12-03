@@ -1,0 +1,13 @@
+{
+  "number": 764,
+  "html_url": "https://github.com/FlashML-org/FreeToken/pull/764",
+  "title": "fix(moe): publish rocm cpu expert inputs before notification",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-11-03T05:29:43Z",
+  "updated_at": "2026-11-03T05:29:43Z",
+  "merge_commit_sha": "9cacd0896c9beb67d88c22a38be54236023b4605",
+  "head_sha": "5e1f3b3fd998f1cb78bfe0609c651e0f652f1224",
+  "base_ref": "main",
+  "observed_utc": "2026-11-04T07:59:52.120044+00:00"
+}

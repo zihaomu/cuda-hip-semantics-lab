@@ -1,0 +1,17 @@
+/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/cub-hip/cub.cu:70:17: error: no member named 'warp_size' in namespace 'rocprim'; did you mean 'warpSize'?
+   70 |  value=unsigned(HIPCUB_WARP_THREADS);
+      |                 ^~~~~~~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hipcub/config.hpp:105:33: note: expanded from macro 'HIPCUB_WARP_THREADS'
+  105 |     #define HIPCUB_WARP_THREADS ::rocprim::warp_size()
+      |                                 ^          ~~~~~~~~~
+/opt/rocm/core-10.1/include/hip/amd_detail/amd_warp_functions.h:117:3: note: 'warpSize' declared here
+  117 | } warpSize{};
+      |   ^
+/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/cub-hip/cub.cu:70:17: error: type 'const struct (unnamed at /opt/rocm/core-10.1/include/hip/amd_detail/amd_warp_functions.h:111:25)' does not provide a call operator
+   70 |  value=unsigned(HIPCUB_WARP_THREADS);
+      |                 ^~~~~~~~~~~~~~~~~~~
+/opt/rocm/core-10.1/include/hipcub/config.hpp:105:44: note: expanded from macro 'HIPCUB_WARP_THREADS'
+  105 |     #define HIPCUB_WARP_THREADS ::rocprim::warp_size()
+      |                                            ^~~~~~~~~
+2 errors generated when compiling for gfx1201.
+failed to execute:/opt/rocm/core-10.1/lib/llvm/bin/clang++  --offload-arch=gfx1201 --driver-mode=g++ --hip-link  -DAMD -x hip --rocm-path=/opt/rocm/core-10.1 --hip-path=/opt/rocm/core-10.1 --rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode -std=c++17 -O2 /workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/cub-hip/cub.cu -o "/workspaces/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit/results/cub-hip/cub.bin"

@@ -1,0 +1,38 @@
+{
+  "observed_utc": "2026-11-26T09:17:24.753301+00:00",
+  "profile": "rocm10-foundation-r9700-v1",
+  "profile_sha256": "fb881333973883a85131463d4c6040c961b1d1bafdecd285cf75b9e2517fbd38",
+  "image_id": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+  "base_image": "sha256:e619c98961727bd50028136689fa7ff6b65e6ab8de9b73128a63e55ef04fefdc",
+  "rocm_release": "10.1.0",
+  "python": "3.13.13",
+  "dependencies": {
+    "torch": "2.14.0+rocm10.1.0",
+    "triton": "3.8.0+git669b31ac.rocm10.1.0"
+  },
+  "torch_runtime": "2.14.0+rocm10.1.0",
+  "hip_build": "7.16.26385",
+  "hip_runtime_api_version": 71626385,
+  "kernel": "7.0.0-42-generic",
+  "driver_module": "7.1.9.31600000",
+  "compiler": "HIP version: 7.16.26385-0000000\nAMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/bin\nConfiguration file: /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/bin/clang++.cfg",
+  "visible_physical_ids": [
+    "4"
+  ],
+  "devices": [
+    {
+      "ordinal": 0,
+      "architecture": "gfx1201",
+      "name": "AMD Radeon AI PRO R9700",
+      "total_memory": 34208743424
+    }
+  ],
+  "native": null,
+  "runtime_libraries": {
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/librccl.so.1": "77d5f37cc04837d93094a1c93487ec1c2ddbb294f8c94e3392a8e469af08b0cb",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36"
+  },
+  "passed": true,
+  "errors": []
+}

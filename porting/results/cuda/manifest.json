@@ -1,0 +1,38 @@
+{
+  "source_sha256": {
+    "divide_probe.cu": "7ea57d0d92d85dc4e75041290c5d11026593a83827aa057d251ec7ca9311bc07"
+  },
+  "runner_sha256": "0568eb9c5ca3e41a8a4123adaaf7e399cfb9133c21eeeccf987e7e461e4ce787",
+  "commands": [
+    {
+      "command": "/usr/local/cuda-13.4/bin/nvcc --version",
+      "rc": 0,
+      "log": "version.log",
+      "log_sha256": "d5e3a195eebabdcebf990838dda4ca273b10cf09c7e01080333f03d60cc1db56"
+    },
+    {
+      "command": "/usr/local/cuda-13.4/bin/nvcc -std=c++17 -O2 -arch=sm_120 -cudart=shared /home/zihaomu/hip-cuda-api-semantics-lab-20261126/porting-20261203/divide_probe.cu -o /tmp/tmpfx7wamc7/divide_probe",
+      "rc": 0,
+      "log": "build-divide_probe.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/tmp/tmpfx7wamc7/divide_probe 0000:81:00.0",
+      "rc": 0,
+      "log": "divide_probe.log",
+      "log_sha256": "6d2588b350416eaa7f23fabde7db24fc62c54af845477f5a4e282b3591a15f46"
+    }
+  ],
+  "libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  },
+  "backend": "cuda",
+  "arch": "sm_120",
+  "pci": "0000:81:00.0",
+  "image": null,
+  "visibility": "GPU-5864d26e-25e9-041f-2901-2745fccf5e30",
+  "binary_sha256": {
+    "divide_probe": "305936d82f09faf94072173579d6956d3a0bec917597eddc73d0640dc1c08a37"
+  }
+}

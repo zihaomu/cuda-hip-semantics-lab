@@ -1,0 +1,10 @@
+IDENTITY {"backend":"hip","name":"AMD Radeon AI PRO R9700","pci":"0000:e3:00.0","runtime_version":71626385,"driver_api_version":71626385,"warp_size":32,"clock_khz":2350000,"architecture":"gfx1201"}
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+RESULT {"case":"D08","preference":"none","enum_value":0,"get_before_code":0,"set_code":0,"set_text":"no error","get_after_code":0,"reported_value":0,"bad_words":0,"status":"completed_correct"}
+RESULT {"case":"D08","preference":"shared","enum_value":1,"get_before_code":0,"set_code":0,"set_text":"no error","get_after_code":0,"reported_value":0,"bad_words":0,"status":"completed_correct"}
+RESULT {"case":"D08","preference":"l1","enum_value":2,"get_before_code":0,"set_code":0,"set_text":"no error","get_after_code":0,"reported_value":0,"bad_words":0,"status":"completed_correct"}
+RESULT {"case":"D08","preference":"equal","enum_value":3,"get_before_code":0,"set_code":0,"set_text":"no error","get_after_code":0,"reported_value":0,"bad_words":0,"status":"completed_correct"}
+RESTORE {"case":"D08","code":0}
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1

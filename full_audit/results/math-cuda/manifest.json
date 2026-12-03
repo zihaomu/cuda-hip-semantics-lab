@@ -1,0 +1,1179 @@
+{
+  "side": "cuda",
+  "pci": "0000:81:00.0",
+  "ops": [
+    {
+      "row": 4081,
+      "symbol": "__cosf",
+      "cuda": "__cosf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4083,
+      "symbol": "__dadd_rn",
+      "cuda": "__dadd_rn",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4087,
+      "symbol": "__ddiv_rn",
+      "cuda": "__ddiv_rn",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4091,
+      "symbol": "__dmul_rn",
+      "cuda": "__dmul_rn",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4120,
+      "symbol": "__drcp_rn",
+      "cuda": "__drcp_rn",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4124,
+      "symbol": "__dsqrt_rn",
+      "cuda": "__dsqrt_rn",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4128,
+      "symbol": "__dsub_rn",
+      "cuda": "__dsub_rn",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4131,
+      "symbol": "__exp10f",
+      "cuda": "__exp10f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4132,
+      "symbol": "__expf",
+      "cuda": "__expf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4134,
+      "symbol": "__fadd_rn",
+      "cuda": "__fadd_rn",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4138,
+      "symbol": "__fdiv_rn",
+      "cuda": "__fdiv_rn",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4141,
+      "symbol": "__fdividef",
+      "cuda": "__fdividef",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4182,
+      "symbol": "__fma_rn",
+      "cuda": "__fma_rn",
+      "bits": 64,
+      "arity": 3
+    },
+    {
+      "row": 4186,
+      "symbol": "__fmaf_rn",
+      "cuda": "__fmaf_rn",
+      "bits": 32,
+      "arity": 3
+    },
+    {
+      "row": 4190,
+      "symbol": "__fmul_rn",
+      "cuda": "__fmul_rn",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4194,
+      "symbol": "__frcp_rn",
+      "cuda": "__frcp_rn",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4197,
+      "symbol": "__frsqrt_rn",
+      "cuda": "__frsqrt_rn",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4199,
+      "symbol": "__fsqrt_rn",
+      "cuda": "__fsqrt_rn",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4203,
+      "symbol": "__fsub_rn",
+      "cuda": "__fsub_rn",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4383,
+      "symbol": "__log10f",
+      "cuda": "__log10f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4384,
+      "symbol": "__log2f",
+      "cuda": "__log2f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4385,
+      "symbol": "__logf",
+      "cuda": "__logf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4493,
+      "symbol": "__powf",
+      "cuda": "__powf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4500,
+      "symbol": "__saturatef",
+      "cuda": "__saturatef",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4523,
+      "symbol": "__sinf",
+      "cuda": "__sinf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4532,
+      "symbol": "__tanf",
+      "cuda": "__tanf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4666,
+      "symbol": "acos",
+      "cuda": "acos",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4667,
+      "symbol": "acosf",
+      "cuda": "acosf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4668,
+      "symbol": "acosh",
+      "cuda": "acosh",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4669,
+      "symbol": "acoshf",
+      "cuda": "acoshf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4670,
+      "symbol": "asin",
+      "cuda": "asin",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4671,
+      "symbol": "asinf",
+      "cuda": "asinf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4672,
+      "symbol": "asinh",
+      "cuda": "asinh",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4673,
+      "symbol": "asinhf",
+      "cuda": "asinhf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4674,
+      "symbol": "atan",
+      "cuda": "atan",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4675,
+      "symbol": "atan2",
+      "cuda": "atan2",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4676,
+      "symbol": "atan2f",
+      "cuda": "atan2f",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4677,
+      "symbol": "atanf",
+      "cuda": "atanf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4678,
+      "symbol": "atanh",
+      "cuda": "atanh",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4679,
+      "symbol": "atanhf",
+      "cuda": "atanhf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4700,
+      "symbol": "cbrt",
+      "cuda": "cbrt",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4701,
+      "symbol": "cbrtf",
+      "cuda": "cbrtf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4702,
+      "symbol": "ceil",
+      "cuda": "ceil",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4703,
+      "symbol": "ceilf",
+      "cuda": "ceilf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4706,
+      "symbol": "copysign",
+      "cuda": "copysign",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4707,
+      "symbol": "copysignf",
+      "cuda": "copysignf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4708,
+      "symbol": "cos",
+      "cuda": "cos",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4709,
+      "symbol": "cosf",
+      "cuda": "cosf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4710,
+      "symbol": "cosh",
+      "cuda": "cosh",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4711,
+      "symbol": "coshf",
+      "cuda": "coshf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4712,
+      "symbol": "cospi",
+      "cuda": "cospi",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4713,
+      "symbol": "cospif",
+      "cuda": "cospif",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4714,
+      "symbol": "cyl_bessel_i0",
+      "cuda": "cyl_bessel_i0",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4715,
+      "symbol": "cyl_bessel_i0f",
+      "cuda": "cyl_bessel_i0f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4716,
+      "symbol": "cyl_bessel_i1",
+      "cuda": "cyl_bessel_i1",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4717,
+      "symbol": "cyl_bessel_i1f",
+      "cuda": "cyl_bessel_i1f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4718,
+      "symbol": "erf",
+      "cuda": "erf",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4719,
+      "symbol": "erfc",
+      "cuda": "erfc",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4720,
+      "symbol": "erfcf",
+      "cuda": "erfcf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4721,
+      "symbol": "erfcinv",
+      "cuda": "erfcinv",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4722,
+      "symbol": "erfcinvf",
+      "cuda": "erfcinvf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4723,
+      "symbol": "erfcx",
+      "cuda": "erfcx",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4724,
+      "symbol": "erfcxf",
+      "cuda": "erfcxf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4725,
+      "symbol": "erff",
+      "cuda": "erff",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4726,
+      "symbol": "erfinv",
+      "cuda": "erfinv",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4727,
+      "symbol": "erfinvf",
+      "cuda": "erfinvf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4728,
+      "symbol": "exp",
+      "cuda": "exp",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4729,
+      "symbol": "exp10",
+      "cuda": "exp10",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4730,
+      "symbol": "exp10f",
+      "cuda": "exp10f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4731,
+      "symbol": "exp2",
+      "cuda": "exp2",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4732,
+      "symbol": "exp2f",
+      "cuda": "exp2f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4733,
+      "symbol": "expf",
+      "cuda": "expf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4734,
+      "symbol": "expm1",
+      "cuda": "expm1",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4735,
+      "symbol": "expm1f",
+      "cuda": "expm1f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4736,
+      "symbol": "fabs",
+      "cuda": "fabs",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4737,
+      "symbol": "fabsf",
+      "cuda": "fabsf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4738,
+      "symbol": "fdim",
+      "cuda": "fdim",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4739,
+      "symbol": "fdimf",
+      "cuda": "fdimf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4741,
+      "symbol": "fdividef",
+      "cuda": "fdividef",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4745,
+      "symbol": "floor",
+      "cuda": "floor",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4746,
+      "symbol": "floorf",
+      "cuda": "floorf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4747,
+      "symbol": "fma",
+      "cuda": "fma",
+      "bits": 64,
+      "arity": 3
+    },
+    {
+      "row": 4748,
+      "symbol": "fmaf",
+      "cuda": "fmaf",
+      "bits": 32,
+      "arity": 3
+    },
+    {
+      "row": 4749,
+      "symbol": "fmax",
+      "cuda": "fmax",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4750,
+      "symbol": "fmaxf",
+      "cuda": "fmaxf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4751,
+      "symbol": "fmin",
+      "cuda": "fmin",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4752,
+      "symbol": "fminf",
+      "cuda": "fminf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4753,
+      "symbol": "fmod",
+      "cuda": "fmod",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4754,
+      "symbol": "fmodf",
+      "cuda": "fmodf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4791,
+      "symbol": "hypot",
+      "cuda": "hypot",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4792,
+      "symbol": "hypotf",
+      "cuda": "hypotf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4800,
+      "symbol": "j0",
+      "cuda": "j0",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4801,
+      "symbol": "j0f",
+      "cuda": "j0f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4802,
+      "symbol": "j1",
+      "cuda": "j1",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4803,
+      "symbol": "j1f",
+      "cuda": "j1f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4809,
+      "symbol": "lgamma",
+      "cuda": "lgamma",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4810,
+      "symbol": "lgammaf",
+      "cuda": "lgammaf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4818,
+      "symbol": "log",
+      "cuda": "log",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4819,
+      "symbol": "log10",
+      "cuda": "log10",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4820,
+      "symbol": "log10f",
+      "cuda": "log10f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4821,
+      "symbol": "log1p",
+      "cuda": "log1p",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4822,
+      "symbol": "log1pf",
+      "cuda": "log1pf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4823,
+      "symbol": "log2",
+      "cuda": "log2",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4824,
+      "symbol": "log2f",
+      "cuda": "log2f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4825,
+      "symbol": "logb",
+      "cuda": "logb",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4826,
+      "symbol": "logbf",
+      "cuda": "logbf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4827,
+      "symbol": "logf",
+      "cuda": "logf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4901,
+      "symbol": "nearbyint",
+      "cuda": "nearbyint",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4902,
+      "symbol": "nearbyintf",
+      "cuda": "nearbyintf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4903,
+      "symbol": "nextafter",
+      "cuda": "nextafter",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4904,
+      "symbol": "nextafterf",
+      "cuda": "nextafterf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4906,
+      "symbol": "norm3d",
+      "cuda": "norm3d",
+      "bits": 64,
+      "arity": 3
+    },
+    {
+      "row": 4907,
+      "symbol": "norm3df",
+      "cuda": "norm3df",
+      "bits": 32,
+      "arity": 3
+    },
+    {
+      "row": 4910,
+      "symbol": "normcdf",
+      "cuda": "normcdf",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4911,
+      "symbol": "normcdff",
+      "cuda": "normcdff",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4912,
+      "symbol": "normcdfinv",
+      "cuda": "normcdfinv",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4913,
+      "symbol": "normcdfinvf",
+      "cuda": "normcdfinvf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4915,
+      "symbol": "pow",
+      "cuda": "pow",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4916,
+      "symbol": "powf",
+      "cuda": "powf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4917,
+      "symbol": "rcbrt",
+      "cuda": "rcbrt",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4918,
+      "symbol": "rcbrtf",
+      "cuda": "rcbrtf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4919,
+      "symbol": "remainder",
+      "cuda": "remainder",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4920,
+      "symbol": "remainderf",
+      "cuda": "remainderf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4923,
+      "symbol": "rhypot",
+      "cuda": "rhypot",
+      "bits": 64,
+      "arity": 2
+    },
+    {
+      "row": 4924,
+      "symbol": "rhypotf",
+      "cuda": "rhypotf",
+      "bits": 32,
+      "arity": 2
+    },
+    {
+      "row": 4925,
+      "symbol": "rint",
+      "cuda": "rint",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4926,
+      "symbol": "rintf",
+      "cuda": "rintf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4928,
+      "symbol": "rnorm3d",
+      "cuda": "rnorm3d",
+      "bits": 64,
+      "arity": 3
+    },
+    {
+      "row": 4929,
+      "symbol": "rnorm3df",
+      "cuda": "rnorm3df",
+      "bits": 32,
+      "arity": 3
+    },
+    {
+      "row": 4933,
+      "symbol": "round",
+      "cuda": "round",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4934,
+      "symbol": "roundf",
+      "cuda": "roundf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4935,
+      "symbol": "rsqrt",
+      "cuda": "rsqrt",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4936,
+      "symbol": "rsqrtf",
+      "cuda": "rsqrtf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4943,
+      "symbol": "sin",
+      "cuda": "sin",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4948,
+      "symbol": "sinf",
+      "cuda": "sinf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4949,
+      "symbol": "sinh",
+      "cuda": "sinh",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4950,
+      "symbol": "sinhf",
+      "cuda": "sinhf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4951,
+      "symbol": "sinpi",
+      "cuda": "sinpi",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4952,
+      "symbol": "sinpif",
+      "cuda": "sinpif",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4953,
+      "symbol": "sqrt",
+      "cuda": "sqrt",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4954,
+      "symbol": "sqrtf",
+      "cuda": "sqrtf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4955,
+      "symbol": "tan",
+      "cuda": "tan",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4956,
+      "symbol": "tanf",
+      "cuda": "tanf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4957,
+      "symbol": "tanh",
+      "cuda": "tanh",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4958,
+      "symbol": "tanhf",
+      "cuda": "tanhf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4959,
+      "symbol": "tgamma",
+      "cuda": "tgamma",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4960,
+      "symbol": "tgammaf",
+      "cuda": "tgammaf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4961,
+      "symbol": "trunc",
+      "cuda": "trunc",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4962,
+      "symbol": "truncf",
+      "cuda": "truncf",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4970,
+      "symbol": "y0",
+      "cuda": "y0",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4971,
+      "symbol": "y0f",
+      "cuda": "y0f",
+      "bits": 32,
+      "arity": 1
+    },
+    {
+      "row": 4972,
+      "symbol": "y1",
+      "cuda": "y1",
+      "bits": 64,
+      "arity": 1
+    },
+    {
+      "row": 4973,
+      "symbol": "y1f",
+      "cuda": "y1f",
+      "bits": 32,
+      "arity": 1
+    }
+  ],
+  "inputs": {
+    "32": [
+      0,
+      1,
+      8388608,
+      864026624,
+      1048576000,
+      1056964608,
+      1065353215,
+      1065353216,
+      1065353217,
+      1069547520,
+      1073741824,
+      1077936128,
+      1092616192,
+      2122317824,
+      2130706432,
+      2139095039,
+      2139095040,
+      2143289345,
+      2147483648,
+      2147483649,
+      2155872256,
+      3011510272,
+      3196059648,
+      3204448256,
+      3212836863,
+      3212836864,
+      3212836865,
+      3217031168,
+      3221225472,
+      3225419776,
+      3240099840,
+      4269801472,
+      4278190080,
+      4286578687,
+      4286578688,
+      4290772993
+    ],
+    "64": [
+      0,
+      1,
+      4503599627370496,
+      4499096027743125504,
+      4598175219545276416,
+      4602678819172646912,
+      4607182418800017407,
+      4607182418800017408,
+      4607182418800017409,
+      4609434218613702656,
+      4611686018427387904,
+      4613937818241073152,
+      4621819117588971520,
+      9209861237972664320,
+      9214364837600034816,
+      9218868437227405311,
+      9218868437227405312,
+      9221120237041090561,
+      9223372036854775808,
+      9223372036854775809,
+      9227875636482146304,
+      13722468064597901312,
+      13821547256400052224,
+      13826050856027422720,
+      13830554455654793215,
+      13830554455654793216,
+      13830554455654793217,
+      13832806255468478464,
+      13835058055282163712,
+      13837309855095848960,
+      13845191154443747328,
+      18433233274827440128,
+      18437736874454810624,
+      18442240474082181119,
+      18442240474082181120,
+      18444492273895866369
+    ]
+  },
+  "command": [
+    "/usr/local/cuda-13.4/bin/nvcc",
+    "-std=c++17",
+    "-O2",
+    "-arch=sm_120",
+    "-cudart=shared",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/math-cuda/math.cu",
+    "-o",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/math-cuda/math.bin"
+  ],
+  "run": [
+    "/home/zihaomu/hip-cuda-full-audit-20261203/math-cuda/math.bin",
+    "0000:81:00.0",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/math-cuda/words.bin"
+  ],
+  "rc": 0,
+  "generator_sha256": "204e317d89f5172ba29a724cb04ed062d03c9312e07661490df81834d4f3a389",
+  "source_sha256": "157110f81f0fa43a7aefcd9491359c8f5bba10b606c48a3236901b789fe6347d",
+  "binary_sha256": "23498b058715717f83eba755e63a518e787df5b9992974f225b709033c8c2bf5",
+  "words_sha256": "fb4d8f3e460ad02f461bbd62e3dfb17895fc470c514b2702fa4be674fe4c14bf",
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  }
+}

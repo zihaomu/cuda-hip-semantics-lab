@@ -1,0 +1,40 @@
+{
+  "side": "cuda",
+  "pci": "0000:81:00.0",
+  "rc": 0,
+  "command": [
+    "/usr/local/cuda-13.4/bin/nvcc",
+    "-arch=sm_120",
+    "-cudart=shared",
+    "-I/usr/local/cuda-13.4/targets/x86_64-linux/include/cccl",
+    "-std=c++17",
+    "-O2",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/results/cub-cuda/cub.cu",
+    "-o",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/results/cub-cuda/cub.bin"
+  ],
+  "native_compile_exit": 0,
+  "replacements": {},
+  "results": {
+    "CUB_MAX": null,
+    "CUB_MIN": null,
+    "CUB_NAMESPACE_BEGIN": 1,
+    "CUB_NAMESPACE_END": 1,
+    "CUB_PTX_ARCH": 1200,
+    "CUB_PTX_WARP_THREADS": 32,
+    "CUB_RUNTIME_FUNCTION": 1,
+    "CUB_STDERR": null,
+    "CubDebug": 1,
+    "_CubLog": 1,
+    "__CUB_ALIGN_BYTES": 1
+  },
+  "generator_sha256": "a4dbcc917a76e64f2bee9d30f7152e4fd425af0a1ec3134d71415931c175a014",
+  "template_sha256": "77655eabe38ebba2036fd052fa6511f997f41b56ef9d4c7e0e205c1ec383d83a",
+  "source_sha256": "ae526ef656c7f776a413d558c8d1dd2afdc89e48bb528b2bacf58474d54d52b9",
+  "binary_sha256": "954b9f9196e73e3e09ec56aa4ef8e7b5d37a072375afbf321e1913ae0eba3170",
+  "words_sha256": "2e571939717b0c75ef5e7cee72df156b7e215a44a2f6c600e3ac89b2f5b984b8",
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  }
+}

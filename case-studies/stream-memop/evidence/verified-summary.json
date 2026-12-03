@@ -1,0 +1,127 @@
+{
+  "offline_audit_passed": true,
+  "new_gpu_execution": false,
+  "preserved_source_hashes_verified": true,
+  "cuda_cases": 6,
+  "cuda_checked": 5000,
+  "cuda_bad_before_sync": 0,
+  "hip_formal_processes": 60,
+  "binaries_or_dsos_included": false,
+  "dsos_rehashed_by_this_audit": false,
+  "dso_scope": "Historical runners recorded loaded DSO hashes; this audit checks consistency only.",
+  "counting_unit": "One CPU snapshot per epoch, or one complete D2H round trip; not individual words.",
+  "hip_main_matrix": [
+    {
+      "kind": "kernel",
+      "mode": "eager",
+      "event": "none",
+      "processes": 6,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 4991
+    },
+    {
+      "kind": "kernel",
+      "mode": "eager",
+      "event": "system",
+      "processes": 6,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "capture",
+      "event": "none",
+      "processes": 6,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 5000
+    },
+    {
+      "kind": "kernel",
+      "mode": "capture",
+      "event": "system",
+      "processes": 6,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "graph",
+      "event": "none",
+      "processes": 6,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 5000
+    },
+    {
+      "kind": "kernel",
+      "mode": "graph",
+      "event": "system",
+      "processes": 6,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "eager",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 1789
+    },
+    {
+      "kind": "d2h",
+      "mode": "eager",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-native",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 5000
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-native",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-explicit",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 5000
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-explicit",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "explicit",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 5000
+    },
+    {
+      "kind": "d2h",
+      "mode": "explicit",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_snapshots_or_tasks": 0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-11-26T09:13:38.885117+00:00",
+  "reason": "Stop this lab smoke runner: negative WAIT must arm a CPU unlock responder before queueing any potentially synchronizing runtime call. No results from the timed-out cases are counted as semantic evidence.",
+  "processes": [
+    {
+      "pid": 847625,
+      "argv": [
+        "python3",
+        "-u",
+        "scripts/run_suite.py",
+        "--backend",
+        "cuda",
+        "--compiler",
+        "/usr/local/cuda-13.4/bin/nvcc",
+        "--arch",
+        "sm_120",
+        "--pci",
+        "0000:81:00.0",
+        "--out",
+        "runs/r1",
+        "--only",
+        "smoke"
+      ],
+      "signal": "SIGTERM"
+    }
+  ]
+}

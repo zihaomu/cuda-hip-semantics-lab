@@ -1,0 +1,43 @@
+{
+  "cases": {
+    "__hisinf": {
+      "tested": 65536,
+      "different_bits": 0
+    },
+    "__hmax2": {
+      "tested": 1156,
+      "different_bits": 0
+    },
+    "__hmin2": {
+      "tested": 1156,
+      "different_bits": 0
+    },
+    "__saturatef": {
+      "tested": 36,
+      "different_bits": 0
+    }
+  },
+  "command": [
+    "/opt/venv/bin/hipcc",
+    "-DAMD",
+    "-std=c++17",
+    "-O2",
+    "-I/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/full_audit",
+    "--offload-arch=gfx1201",
+    "--rocm-path=/opt/rocm/core-10.1",
+    "--hip-path=/opt/rocm/core-10.1",
+    "--rocm-device-lib-path=/opt/rocm/core-10.1/lib/llvm/amdgcn/bitcode",
+    "/tmp/tmpj9chvwcv/recipes.hip",
+    "-o",
+    "/tmp/tmpj9chvwcv/recipes"
+  ],
+  "exit_code": 0,
+  "target_pci": "0000:43:00.0",
+  "binary_sha256": "9fd8c355dce1180a97437998771879f48a1539b03dbdd78b9bcb42fd5e51cc28",
+  "source_sha256": "e9463e97fddd268b709475596ee35fae2746e2b0d1003e489f1dc137b88413c9",
+  "header_sha256": "b51485209390bc627d5622ea97c5f598f4a0183a5f2ed0da506e1f25515c2f68",
+  "loaded_libraries": {
+    "/opt/rocm/core-10.1/lib/libamdhip64.so.7.16.26385-0000000": "5ad5a94ea0c3a4152b83925330c6c9a59739d4239b3c5e048aa89e1dad609a0a",
+    "/opt/rocm/core-10.1/lib/libhsa-runtime64.so.1.21.0": "676299ffa5f6b00180b8147ff65643d37b30bb39936282850ed55d9d23b7985e"
+  }
+}

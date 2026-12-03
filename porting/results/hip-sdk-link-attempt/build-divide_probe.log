@@ -1,0 +1,4 @@
+ld.lld: error: cannot open /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so: No such file or directory
+/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/bin/clang-linker-wrapper: error: 'ld.lld' failed
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+failed to execute:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/bin/clang++  --offload-arch=gfx1201 --driver-mode=g++ --hip-link  -std=c++17 -O2 -x hip -pthread --rocm-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core --hip-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core --rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode -L/tmp/tmp5_jwf4u0 /home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/porting/divide_probe.cu -o "/tmp/tmp5_jwf4u0/divide_probe"

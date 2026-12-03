@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://github.com/ROCm/rocm-systems/pull/13877#pullrequestreview-5594743248",
+    "author": "copilot-pull-request-reviewer[bot]",
+    "created_at": "2026-10-21T03:49:02Z",
+    "state": "COMMENTED",
+    "body_sha256": "a4670e72edc8e6fcd729c8f04c28801f4c999580e316c4ed058f6095bd255847"
+  },
+  {
+    "url": "https://github.com/ROCm/rocm-systems/pull/13877#pullrequestreview-5595395235",
+    "author": "mangupta",
+    "created_at": "2026-10-21T05:39:03Z",
+    "state": "COMMENTED",
+    "body_sha256": "831bec0445d606571cdd4f62138e8c9a3ef9d23b09a9f7d57800b86edd64643a"
+  },
+  {
+    "url": "https://github.com/ROCm/rocm-systems/pull/13877#pullrequestreview-5620495089",
+    "author": "AlexXAmd",
+    "created_at": "2026-10-22T20:33:55Z",
+    "state": "CHANGES_REQUESTED",
+    "body_sha256": "c075685fa37f32b5c1364883a0a363a2dc41afa08abe05764a67a577a40fc40b"
+  },
+  {
+    "url": "https://github.com/ROCm/rocm-systems/pull/13877#pullrequestreview-5655659788",
+    "author": "AlexXAmd",
+    "created_at": "2026-10-26T16:42:05Z",
+    "state": "COMMENTED",
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "url": "https://github.com/ROCm/rocm-systems/pull/13877#pullrequestreview-5658134308",
+    "author": "AlexXAmd",
+    "created_at": "2026-10-26T19:55:17Z",
+    "state": "COMMENTED",
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "url": "https://github.com/ROCm/rocm-systems/pull/13877#pullrequestreview-5658139780",
+    "author": "AlexXAmd",
+    "created_at": "2026-10-26T19:55:47Z",
+    "state": "COMMENTED",
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

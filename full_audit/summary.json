@@ -1,0 +1,257 @@
+{
+  "total": 9795,
+  "mapped": 5858,
+  "legacy_rows_joined": 46,
+  "official_families": 13,
+  "families": [
+    {
+      "family": "CUDA Runtime API",
+      "rows": 1704,
+      "mapped": 1095,
+      "paired_declarations": 928,
+      "paired_doc_links": 282,
+      "runtime_difference": 7,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html"
+    },
+    {
+      "family": "CUDA Driver API",
+      "rows": 2303,
+      "mapped": 1325,
+      "paired_declarations": 1264,
+      "paired_doc_links": 352,
+      "runtime_difference": 4,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Driver_API_functions_supported_by_HIP.html"
+    },
+    {
+      "family": "CUComplex API",
+      "rows": 26,
+      "mapped": 26,
+      "paired_declarations": 26,
+      "paired_doc_links": 0,
+      "runtime_difference": 4,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/cuComplex_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUDA Device API",
+      "rows": 1060,
+      "mapped": 731,
+      "paired_declarations": 110,
+      "paired_doc_links": 223,
+      "runtime_difference": 151,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Device_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUDA RTC API",
+      "rows": 49,
+      "mapped": 28,
+      "paired_declarations": 28,
+      "paired_doc_links": 11,
+      "runtime_difference": 2,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_RTC_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUFile API*",
+      "rows": 220,
+      "mapped": 169,
+      "paired_declarations": 163,
+      "paired_doc_links": 21,
+      "runtime_difference": 0,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/cuFile_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUBLAS API",
+      "rows": 2013,
+      "mapped": 949,
+      "paired_declarations": 942,
+      "paired_doc_links": 135,
+      "runtime_difference": 5,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUBLAS_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUSPARSE API",
+      "rows": 872,
+      "mapped": 690,
+      "paired_declarations": 537,
+      "paired_doc_links": 241,
+      "runtime_difference": 0,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUSPARSE_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUSOLVER API",
+      "rows": 778,
+      "mapped": 346,
+      "paired_declarations": 346,
+      "paired_doc_links": 66,
+      "runtime_difference": 2,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUSOLVER_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CURAND API",
+      "rows": 151,
+      "mapped": 117,
+      "paired_declarations": 74,
+      "paired_doc_links": 45,
+      "runtime_difference": 8,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CURAND_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUFFT API",
+      "rows": 291,
+      "mapped": 197,
+      "paired_declarations": 195,
+      "paired_doc_links": 51,
+      "runtime_difference": 6,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUFFT_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUTENSOR API",
+      "rows": 258,
+      "mapped": 174,
+      "paired_declarations": 0,
+      "paired_doc_links": 98,
+      "runtime_difference": 0,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUTENSOR_API_supported_by_HIP.html"
+    },
+    {
+      "family": "CUB API",
+      "rows": 70,
+      "mapped": 11,
+      "paired_declarations": 0,
+      "paired_doc_links": 0,
+      "runtime_difference": 0,
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUB_API_supported_by_HIP.html"
+    }
+  ],
+  "primary_counts": {
+    "declarations_compared": 2521,
+    "no_mapping_name": 3937,
+    "execution_difference": 189,
+    "documented_finding": 71,
+    "declaration_difference": 1857,
+    "docs_located": 230,
+    "mapping_or_one_sided_evidence": 280,
+    "header_names_located": 349,
+    "match_in_test": 203,
+    "device_property": 35,
+    "one_sided_query": 2,
+    "query_acceptance": 27,
+    "nan_encoding_only": 91,
+    "compile_difference": 3
+  },
+  "evidence_levels": {
+    "historical_runtime": 13,
+    "tested_match": 206,
+    "device_property": 35,
+    "one_sided_query": 2,
+    "query_acceptance": 27,
+    "complex_numeric": 4,
+    "nan_encoding_only": 91,
+    "math_numeric": 119,
+    "conversion_numeric": 33,
+    "compile_difference": 3,
+    "runtime_format": 2,
+    "blas_behavior": 5,
+    "library_acceptance": 2,
+    "rng_sequence": 8,
+    "fft_numeric": 6
+  },
+  "header_differences": {
+    "arity": 36,
+    "prototype_shape": 1651,
+    "size_or_align": 56,
+    "constant_value": 325,
+    "opaque_vs_complete": 4
+  },
+  "runtime_evidence_rows": 551,
+  "official_rows_with_paired_declarations": 4613,
+  "reviewed_contract_rows": 103,
+  "paired_doc_links": 1525,
+  "doc_topic_review_queue": 1002,
+  "rng": {
+    "XORWOW/IMPLICIT": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    },
+    "XORWOW/LEGACY": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    },
+    "PHILOX4_32_10/IMPLICIT": {
+      "samples": 1024,
+      "different": 1020,
+      "first_mismatch": 4
+    },
+    "PHILOX4_32_10/LEGACY": {
+      "samples": 1024,
+      "different": 1020,
+      "first_mismatch": 4
+    },
+    "PSEUDO_XORWOW": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    },
+    "PSEUDO_MRG32K3A": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    },
+    "PSEUDO_MTGP32": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    },
+    "PSEUDO_PHILOX4_32_10": {
+      "samples": 1024,
+      "different": 1020,
+      "first_mismatch": 4
+    },
+    "PSEUDO_MT19937": {
+      "samples": 1024,
+      "different": 1016,
+      "first_mismatch": 8
+    },
+    "QUASI_SOBOL32": {
+      "samples": 1024,
+      "different": 0,
+      "first_mismatch": null
+    },
+    "QUASI_SCRAMBLED_SOBOL32": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    },
+    "QUASI_SOBOL64": {
+      "samples": 1024,
+      "different": 0,
+      "first_mismatch": null
+    },
+    "QUASI_SCRAMBLED_SOBOL64": {
+      "samples": 1024,
+      "different": 1024,
+      "first_mismatch": 0
+    }
+  },
+  "difference_index_rows": 2316,
+  "number_sources": 391,
+  "runtime_untested_mapped": 5312,
+  "mapped_without_direct_semantic_finding_or_bilateral_runtime": 5242,
+  "paired_function_declarations": 2386,
+  "behavior_and_contract_rows": 260,
+  "paired_function_without_direct_bilateral_runtime_or_reviewed_contract": 2257,
+  "runtime_docs_union": 416,
+  "mapped_header_comments": {
+    "different_wording": 1216,
+    "hip_only": 1005,
+    "cuda_only": 644,
+    "not_located": 2827,
+    "same_after_name_normalization": 166
+  },
+  "paired_manual_wording": {
+    "different_wording": 1493,
+    "same_after_name_normalization": 32
+  },
+  "mapped_with_paired_comparable_descriptions": 2273
+}

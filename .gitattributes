@@ -1,0 +1,5 @@
+# The experiment manifests identify the exact bytes of sources, logs, and results.
+* -text
+*.bin binary
+*.o binary
+*.gz binary

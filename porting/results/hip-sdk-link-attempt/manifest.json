@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "divide_probe.cu": "7ea57d0d92d85dc4e75041290c5d11026593a83827aa057d251ec7ca9311bc07",
+    "divide.hpp": "eae263d41dbf151faa842e9a12d8800f81a7f397dcea77638591cef7d40cc08e",
+    "recipes.hpp": "6767ce6b68fbb94019640eac5584814d7e76dbd4ea999e7ce77aaa30371563f7",
+    "examples.hip": "a3127edd237346aaebb21ea2126582afb94859d580de392a2504faa37c27d2f6"
+  },
+  "runner_sha256": "4c14ccdfa05f9db9327a4fc29cac5a0ac684d5e0cdc985ee4c8c2956da731cd9",
+  "commands": [
+    {
+      "command": "/opt/venv/bin/hipcc --version",
+      "rc": 0,
+      "log": "version.log",
+      "log_sha256": "ddb18f67d6247cf6746252d04edfa1cc236c709cd7c8e9038619066fb99b97fd"
+    },
+    {
+      "command": "/opt/venv/bin/hipcc -std=c++17 -O2 -x hip --offload-arch=gfx1201 -pthread --rocm-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core --hip-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core --rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode -L/tmp/tmp5_jwf4u0 /home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/porting/divide_probe.cu -o /tmp/tmp5_jwf4u0/divide_probe",
+      "rc": 1,
+      "log": "build-divide_probe.log",
+      "log_sha256": "e6229958f057c7c3bc3478e340dda7ae295884266f9dca4157c62ac79afc04af"
+    }
+  ],
+  "libraries": {},
+  "backend": "hip",
+  "arch": "gfx1201",
+  "pci": "0000:43:00.0",
+  "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+  "visibility": "1"
+}

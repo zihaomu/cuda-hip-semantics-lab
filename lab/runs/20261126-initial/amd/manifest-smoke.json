@@ -1,0 +1,68 @@
+{
+  "start_utc": "2026-11-26T09:13:32.955415+00:00",
+  "backend": "hip",
+  "host": "bc8745bacc97",
+  "kernel": "7.0.0-42-generic",
+  "expected_pci": "0000:e3:00.0",
+  "arch": "gfx1201",
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "4",
+    "CUDA_VISIBLE_DEVICES": null,
+    "ROCR_VISIBLE_DEVICES": null,
+    "DEEPINFER_IMAGE_ID": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "DEEPINFER_ROCM_RELEASE": "10.1.0",
+    "DEEPINFER_ENVIRONMENT_REPORT": "/workspaces/deepinfer_workspace/artifacts/amd/rocm10/foundation-environment-reports/f73dc9862284477f97f6cd4e2e7a85f6.json",
+    "LD_LIBRARY_PATH": "/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+    "GPU_STREAMOPS_CP_WAIT": null
+  },
+  "source_sha256": {
+    "src/api.hh": "ef6b1792d100c7ddd98a89542a1364f9ad7988712b2c78c15bba1da644de62c9",
+    "src/bounds_kernels.hh": "16fdfc864ff0f5167834e742d806da9c68d7e876e8ec16da7f4bcddc64bad55a",
+    "src/bounds_unit.cpp": "00fbf45fda2731412d53f7f15c333788cbee59142c51f72bbeff28f44add5055",
+    "src/memop_lab.cpp": "ea607e752149a52d99673afa2cb9ca0feb904f3f940e772ebd1b3be4759143fa",
+    "src/signature_probe.cpp": "2457654b0771466eeb99849d9484a7be06e07f9a4b2cd2e7fb83aa44f34fdac1"
+  },
+  "runner_sha256": "97247784948237234530a86fa56d387c18be53b5254abc6e42f080549efa1e9f",
+  "commands": [
+    {
+      "label": "compiler-version",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "--version"
+      ],
+      "start_utc": "2026-11-26T09:13:32.955894+00:00",
+      "elapsed_seconds": 0.11431854497641325,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "compiler-version.log",
+      "log_sha256": "ddb18f67d6247cf6746252d04edfa1cc236c709cd7c8e9038619066fb99b97fd",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "build",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "-std=c++17",
+        "-O2",
+        "-DLAB_HIP",
+        "--offload-arch=gfx1201",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/src/memop_lab.cpp",
+        "-o",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd/memop_lab",
+        "-pthread"
+      ],
+      "start_utc": "2026-11-26T09:13:33.070498+00:00",
+      "elapsed_seconds": 0.11445977399125695,
+      "exit_code": 1,
+      "process_timeout": false,
+      "log": "build.log",
+      "log_sha256": "30b69b68895f27586df0c08fe12e186508a2a8f4ed1c9222b1fe29ee1f0e7bb8",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    }
+  ],
+  "loaded_libraries": {}
+}

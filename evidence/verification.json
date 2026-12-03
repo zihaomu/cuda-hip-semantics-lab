@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-26T09:44:50.208638+00:00",
+  "scope": "Documentation, API mapping counts, and both bounded GPU experiment artifact audits.",
+  "relative_links_checked": 71,
+  "api_mapping_rows": 47,
+  "round1_audit_passed": true,
+  "round2_audit_passed": true,
+  "issues": [],
+  "files_sha256": {
+    "README.md": "0690b75572b52b4507ecfcc9bd8e2995ee29cc469aaef21d3be51597aafb03ba",
+    "api_mapping.md": "25c7f3df37ab19a8a41b1b8946e006d4cca688f153c2958807e217067857fdfc",
+    "memop_publication.md": "829ebf5e53bb233f430cff9da5b56bb729f459bf67b081054e57d51c95aacbdd",
+    "semantic_cases.md": "3fd0152da1e60bd66e071feaf15955ef631d6c0bb9fab2329d34a96e9afc6168",
+    "sources.md": "22a74a6f5d795b0f8fdea397d97f2acc325819a691acaa758133f0ef7b43682a",
+    "api_pairs.csv": "d0a81cdc316d06a22659311a44a882057a61fd8570a2bdd98434a3c35b3e2ecb"
+  }
+}

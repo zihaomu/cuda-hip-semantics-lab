@@ -1,0 +1,10 @@
+IDENTITY {"backend":"hip","name":"AMD Radeon AI PRO R9700","pci":"0000:e3:00.0","runtime_version":71626385,"driver_api_version":71626385,"warp_size":32,"clock_khz":2350000,"architecture":"gfx1201"}
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+RESULT {"case":"D13","memory":"null","query_code":0,"type_numeric":0,"host_alias_equals_input":true,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"unregistered_host","query_code":0,"type_numeric":0,"host_alias_equals_input":false,"device_alias_equals_input":false,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"mapped_pinned_host","query_code":0,"type_numeric":1,"host_alias_equals_input":true,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"device_base","query_code":0,"type_numeric":2,"host_alias_equals_input":false,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+RESULT {"case":"D13","memory":"device_offset16","query_code":0,"type_numeric":2,"host_alias_equals_input":false,"device_alias_equals_input":true,"alias_fields_not_a_contract_for_unregistered":true}
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+DSO /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1

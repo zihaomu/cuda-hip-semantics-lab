@@ -1,0 +1,15 @@
+{"label": "compiler-version", "exit_code": 0, "seconds": 0.004, "results": []}
+{"label": "build", "exit_code": 0, "seconds": 2.721, "results": []}
+{"label": "signature-wait-mask", "exit_code": 2, "seconds": 0.266, "results": []}
+{"label": "signature-event-system", "exit_code": 2, "seconds": 0.265, "results": []}
+{"label": "bounds-ptx", "exit_code": 0, "seconds": 0.315, "results": []}
+{"label": "identity-smoke", "exit_code": 0, "seconds": 0.516, "results": []}
+{"label": "smoke-D01-kernel-32", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D01", "producer": "kernel", "event": "none", "width": 32, "bytes": 1048576, "iterations": 10, "completed": 10, "stale_snapshots": 0, "stale_words": 0, "bad_after_sync": 0, "timeout": false, "status": "completed_correct"}]}
+{"label": "smoke-D01-d2h-32", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D01", "producer": "d2h", "event": "none", "width": 32, "bytes": 1048576, "iterations": 10, "completed": 10, "stale_snapshots": 0, "stale_words": 0, "bad_after_sync": 0, "timeout": false, "status": "completed_correct"}]}
+{"label": "smoke-D01-kernel-64", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D01", "producer": "kernel", "event": "none", "width": 64, "bytes": 1048576, "iterations": 10, "completed": 10, "stale_snapshots": 0, "stale_words": 0, "bad_after_sync": 0, "timeout": false, "status": "completed_correct"}]}
+{"label": "smoke-D01-d2h-64", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D01", "producer": "d2h", "event": "none", "width": 64, "bytes": 1048576, "iterations": 10, "completed": 10, "stale_snapshots": 0, "stale_words": 0, "bad_after_sync": 0, "timeout": false, "status": "completed_correct"}]}
+{"label": "smoke-WAIT-eq-full-32", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D02", "variant": "eq-full", "width": 32, "initial": 7, "target": 7, "mask_argument": 4294967295, "native_mask_parameter": false, "natural_completion": true, "diagnostic_unlock": false, "completed_after_observation": true, "observation_ms": 0.003, "status": "completed_correct"}]}
+{"label": "smoke-WAIT-eq-mask-32", "exit_code": 124, "seconds": 30.166, "results": []}
+{"label": "smoke-WAIT-wrap-32", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D03", "variant": "wrap", "width": 32, "initial": 0, "target": 4294967295, "mask_argument": 4294967295, "native_mask_parameter": false, "natural_completion": true, "diagnostic_unlock": false, "completed_after_observation": true, "observation_ms": 0.0, "status": "completed_correct"}]}
+{"label": "smoke-WAIT-inverse-wrap-32", "exit_code": 124, "seconds": 30.166, "results": []}
+{"label": "smoke-WAIT-eq-full-64", "exit_code": 0, "seconds": 0.366, "results": [{"case": "D02", "variant": "eq-full", "width": 64, "initial": 7, "target": 7, "mask_argument": 18446744073709551615, "native_mask_parameter": false, "natural_completion": true, "diagnostic_unlock": false, "completed_after_observation": true, "observation_ms": 0.003, "status": "completed_correct"}]}

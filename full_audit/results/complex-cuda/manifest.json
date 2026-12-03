@@ -1,0 +1,268 @@
+{
+  "side": "cuda",
+  "pci": "0000:81:00.0",
+  "rc": 0,
+  "command": [
+    "/usr/local/cuda-13.4/bin/nvcc",
+    "-arch=sm_120",
+    "-cudart=shared",
+    "-std=c++17",
+    "-O2",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/results/complex-cuda/complex.cu",
+    "-o",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/results/complex-cuda/complex.bin"
+  ],
+  "ops": [
+    {
+      "row": 4011,
+      "cuda": "cuCabs",
+      "hip": "hipCabs",
+      "arity": 1,
+      "scalar": true,
+      "bits": 64
+    },
+    {
+      "row": 4012,
+      "cuda": "cuCabsf",
+      "hip": "hipCabsf",
+      "arity": 1,
+      "scalar": true,
+      "bits": 32
+    },
+    {
+      "row": 4013,
+      "cuda": "cuCadd",
+      "hip": "hipCadd",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4014,
+      "cuda": "cuCaddf",
+      "hip": "hipCaddf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4015,
+      "cuda": "cuCdiv",
+      "hip": "hipCdiv",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4016,
+      "cuda": "cuCdivf",
+      "hip": "hipCdivf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4017,
+      "cuda": "cuCfma",
+      "hip": "hipCfma",
+      "arity": 3,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4018,
+      "cuda": "cuCfmaf",
+      "hip": "hipCfmaf",
+      "arity": 3,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4019,
+      "cuda": "cuCimag",
+      "hip": "hipCimag",
+      "arity": 1,
+      "scalar": true,
+      "bits": 64
+    },
+    {
+      "row": 4020,
+      "cuda": "cuCimagf",
+      "hip": "hipCimagf",
+      "arity": 1,
+      "scalar": true,
+      "bits": 32
+    },
+    {
+      "row": 4021,
+      "cuda": "cuCmul",
+      "hip": "hipCmul",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4022,
+      "cuda": "cuCmulf",
+      "hip": "hipCmulf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4023,
+      "cuda": "cuComplexDoubleToFloat",
+      "hip": "hipComplexDoubleToFloat",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4024,
+      "cuda": "cuComplexFloatToDouble",
+      "hip": "hipComplexFloatToDouble",
+      "arity": 1,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4025,
+      "cuda": "cuConj",
+      "hip": "hipConj",
+      "arity": 1,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4026,
+      "cuda": "cuConjf",
+      "hip": "hipConjf",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4027,
+      "cuda": "cuCreal",
+      "hip": "hipCreal",
+      "arity": 1,
+      "scalar": true,
+      "bits": 64
+    },
+    {
+      "row": 4028,
+      "cuda": "cuCrealf",
+      "hip": "hipCrealf",
+      "arity": 1,
+      "scalar": true,
+      "bits": 32
+    },
+    {
+      "row": 4029,
+      "cuda": "cuCsub",
+      "hip": "hipCsub",
+      "arity": 2,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4030,
+      "cuda": "cuCsubf",
+      "hip": "hipCsubf",
+      "arity": 2,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4031,
+      "cuda": "make_cuComplex",
+      "hip": "make_hipComplex",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    },
+    {
+      "row": 4032,
+      "cuda": "make_cuDoubleComplex",
+      "hip": "make_hipDoubleComplex",
+      "arity": 1,
+      "scalar": false,
+      "bits": 64
+    },
+    {
+      "row": 4033,
+      "cuda": "make_cuFloatComplex",
+      "hip": "make_hipFloatComplex",
+      "arity": 1,
+      "scalar": false,
+      "bits": 32
+    }
+  ],
+  "inputs": [
+    [
+      0,
+      0
+    ],
+    [
+      9223372036854775808,
+      0
+    ],
+    [
+      0,
+      9223372036854775808
+    ],
+    [
+      4607182418800017408,
+      4611686018427387904
+    ],
+    [
+      13837309855095848960,
+      4616189618054758400
+    ],
+    [
+      5057542381537067008,
+      5053038781909696512
+    ],
+    [
+      4156822456062967808,
+      13375690893290373120
+    ],
+    [
+      8660422083433463808,
+      8655918483806093312
+    ],
+    [
+      553942754166571008,
+      549439154539200512
+    ],
+    [
+      4607182419336888320,
+      13830554455654793216
+    ],
+    [
+      9218868437227405312,
+      4611686018427387904
+    ],
+    [
+      18442240474082181120,
+      9218868437227405312
+    ],
+    [
+      9221120237041090560,
+      4611686018427387904
+    ],
+    [
+      13830554455654793216,
+      9221120237041090560
+    ]
+  ],
+  "generator_sha256": "4f2b92a6f6a2ce53cf9c2888d50c1af198d8290ee30f7bc4b1ad12e2fb90c8e3",
+  "template_sha256": "89c4e874f1aeb5479b25ded08798be390e8e1cab28ca0e83dde1ab95c882dbe1",
+  "source_sha256": "614c916d8110b96f7c2d5244807ad96d9d26a2c005de00bb38d623bcadc5eaf4",
+  "binary_sha256": "67272ee81aa9c62c40f3958ce6eaae0739c2cae12ce2a01466b7b422b89ca8ec",
+  "pairs_sha256": "0aa94524a0873b498c4cbe1eb124cd3b68bc712e0b357399a064c53980b96f27",
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  }
+}

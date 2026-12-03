@@ -1,0 +1,164 @@
+{"stage":"configuration","host_policy":"coherent","host_flags":1073741827,"event_kind":"none"}
+{"stage":"identity","runtime":71626385,"driver":71626385,"device_count":1,"name":"AMD Radeon AI PRO R9700","arch":"gfx1201","pci":"0000:c3:00.0","can_wait":1,"hip_library":"/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"}
+MAP 7f99dc725000-7f99dc760000 r--p 00000000 00:99 174991363                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1
+MAP 7f99dc760000-7f99dc7e3000 r-xp 0003a000 00:99 174991363                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1
+MAP 7f99dc7e3000-7f99dc7e8000 r--p 000bc000 00:99 174991363                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1
+MAP 7f99dc7e8000-7f99dc7ea000 rw-p 000c0000 00:99 174991363                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1
+MAP 7f99dc7eb000-7f99dc7fe000 rw-p 000fa000 00:99 174991363                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1
+MAP 7f99ddd78000-7f99ddd7a000 r--p 00000000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd7a000-7f99ddd8d000 r-xp 00002000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd8d000-7f99ddd8f000 r--p 00015000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd8f000-7f99ddd90000 r--p 00016000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd90000-7f99ddd91000 rw-p 00017000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd91000-7f99ddd92000 rw-p 0001a000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd92000-7f99ddd93000 rw-p 0001b000 00:99 174994066                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+MAP 7f99ddd93000-7f99ddd97000 r--p 00000000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99ddd97000-7f99dddb5000 r-xp 00004000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99dddb5000-7f99dddc2000 r--p 00022000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99dddc2000-7f99dddc3000 r--p 0002e000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99dddc3000-7f99dddc4000 rw-p 0002f000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99dddc4000-7f99dddc6000 rw-p 00036000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99dddc6000-7f99dddc8000 rw-p 00038000 00:99 174994076                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+MAP 7f99dddc8000-7f99dddcc000 r--p 00000000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99dddcc000-7f99dddd2000 r-xp 00004000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99dddd2000-7f99dddd5000 r--p 0000a000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99dddd5000-7f99dddd6000 r--p 0000c000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99dddd6000-7f99dddd7000 rw-p 0000d000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99dddd7000-7f99dddd9000 rw-p 00036000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99dddd9000-7f99ddddb000 rw-p 00038000 00:99 174994088                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+MAP 7f99ddddd000-7f99ddde4000 r--p 00000000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99ddde4000-7f99ddde9000 r-xp 00007000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99ddde9000-7f99ddded000 r--p 0000c000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99ddded000-7f99dddf1000 r--p 0000f000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99dddf1000-7f99dddf2000 rw-p 00013000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99dddf2000-7f99dddf4000 rw-p 0003e000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99dddf4000-7f99dddf6000 rw-p 00040000 00:99 174994069                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+MAP 7f99dddf6000-7f99dddfb000 r--p 00000000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dddfb000-7f99dde05000 r-xp 00005000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dde05000-7f99dde09000 r--p 0000f000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dde09000-7f99dde0a000 r--p 00013000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dde0a000-7f99dde0b000 rw-p 00014000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dde0b000-7f99dde0e000 rw-p 00058000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dde0e000-7f99dde10000 rw-p 0005b000 00:99 174994068                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+MAP 7f99dde10000-7f99dde14000 r--p 00000000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde14000-7f99dde25000 r-xp 00004000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde25000-7f99dde2a000 r--p 00015000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde2a000-7f99dde2b000 r--p 00019000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde2b000-7f99dde2c000 rw-p 0001a000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde2c000-7f99dde2e000 rw-p 00125000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde2e000-7f99dde30000 rw-p 00127000 00:99 174994071                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+MAP 7f99dde30000-7f99de3f0000 r--p 00000000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99de3f0000-7f99e2320000 r-xp 005c0000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99e2320000-7f99e4ab6000 r--p 044f0000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99e4ab6000-7f99e4b54000 r--p 06c86000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99e4b54000-7f99e4b58000 rw-p 06d24000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99e4bee000-7f99e4f30000 rw-p 07c27000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99e4f30000-7f99e5223000 rw-p 07f69000 00:99 174993858                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.24.0git
+MAP 7f99e5223000-7f99e5226000 r--p 00000000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e5226000-7f99e5239000 r-xp 00003000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e5239000-7f99e523f000 r--p 00016000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e523f000-7f99e5240000 r--p 0001c000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e5240000-7f99e5241000 rw-p 0001d000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e5241000-7f99e5243000 rw-p 00020000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e5243000-7f99e5244000 rw-p 00022000 00:99 174994094                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+MAP 7f99e5246000-7f99e5b51000 r--p 00000000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99e5b51000-7f99e8da2000 r-xp 0090b000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99e8da2000-7f99e9852000 r--p 03b5c000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99e9852000-7f99e9a1e000 r--p 0460c000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99e9a1e000-7f99e9a2d000 rw-p 047d8000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99e9a3f000-7f99e9e68000 rw-p 0562c000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99e9e68000-7f99ea240000 rw-p 05a55000 00:99 174993864                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.24.0git
+MAP 7f99ea240000-7f99ea244000 r--p 00000000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea244000-7f99ea2fd000 r-xp 00004000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea2fd000-7f99ea30d000 r--p 000bd000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea30d000-7f99ea30e000 r--p 000cc000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea30e000-7f99ea30f000 rw-p 000cd000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea30f000-7f99ea312000 rw-p 000d7000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea312000-7f99ea314000 rw-p 000da000 00:99 174994095                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+MAP 7f99ea314000-7f99ea315000 r--p 00000000 00:99 181086076                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+MAP 7f99ea315000-7f99ea316000 r-xp 00001000 00:99 181086076                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+MAP 7f99ea316000-7f99ea317000 r--p 00002000 00:99 181086076                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+MAP 7f99ea317000-7f99ea318000 r--p 00002000 00:99 181086076                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+MAP 7f99ea318000-7f99ea319000 rw-p 00003000 00:99 181086076                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+MAP 7f99ea319000-7f99ea329000 r--p 00000000 00:99 181086039                  /usr/lib/x86_64-linux-gnu/libm.so.6
+MAP 7f99ea329000-7f99ea3a8000 r-xp 00010000 00:99 181086039                  /usr/lib/x86_64-linux-gnu/libm.so.6
+MAP 7f99ea3a8000-7f99ea400000 r--p 0008f000 00:99 181086039                  /usr/lib/x86_64-linux-gnu/libm.so.6
+MAP 7f99ea400000-7f99ea401000 r--p 000e7000 00:99 181086039                  /usr/lib/x86_64-linux-gnu/libm.so.6
+MAP 7f99ea401000-7f99ea402000 rw-p 000e8000 00:99 181086039                  /usr/lib/x86_64-linux-gnu/libm.so.6
+MAP 7f99ea402000-7f99ea4a3000 r--p 00000000 00:99 174991364                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+MAP 7f99ea4a3000-7f99ea5f2000 r-xp 000a0000 00:99 174991364                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+MAP 7f99ea5f2000-7f99ea5fc000 r--p 001ee000 00:99 174991364                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+MAP 7f99ea5fc000-7f99ea826000 rw-p 001f7000 00:99 174991364                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+MAP 7f99ea82a000-7f99ea83a000 rw-p 004a4000 00:99 174991364                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1
+MAP 7f99ea83c000-7f99ea904000 r--p 00000000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99ea904000-7f99eaf8c000 r-xp 000c8000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99eaf8c000-7f99eb52f000 r--p 00750000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99eb52f000-7f99eb570000 r--p 00cf3000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99eb570000-7f99eb577000 rw-p 00d34000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99eb57f000-7f99eb596000 rw-p 00d3c000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99eb596000-7f99eb5ac000 rw-p 00d53000 00:99 174991353                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3
+MAP 7f99eb5ac000-7f99eb5ad000 r--p 00000000 00:99 181086078                  /usr/lib/x86_64-linux-gnu/librt.so.1
+MAP 7f99eb5ad000-7f99eb5ae000 r-xp 00001000 00:99 181086078                  /usr/lib/x86_64-linux-gnu/librt.so.1
+MAP 7f99eb5ae000-7f99eb5af000 r--p 00002000 00:99 181086078                  /usr/lib/x86_64-linux-gnu/librt.so.1
+MAP 7f99eb5af000-7f99eb5b0000 r--p 00002000 00:99 181086078                  /usr/lib/x86_64-linux-gnu/librt.so.1
+MAP 7f99eb5b0000-7f99eb5b1000 rw-p 00003000 00:99 181086078                  /usr/lib/x86_64-linux-gnu/librt.so.1
+MAP 7f99eb5b1000-7f99eb5cb000 r--p 00000000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb5cb000-7f99eb653000 r-xp 0001a000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb653000-7f99eb671000 r--p 000a2000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb671000-7f99eb673000 r--p 000c0000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb673000-7f99eb675000 rw-p 000c2000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb690000-7f99eb69f000 rw-p 000f1000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb69f000-7f99eb6ad000 rw-p 00100000 00:99 174991376                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0
+MAP 7f99eb6ad000-7f99eb6b7000 r--p 00000000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6b7000-7f99eb6e4000 r-xp 0000a000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6e4000-7f99eb6ef000 r--p 00037000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6ef000-7f99eb6f0000 r--p 00041000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6f0000-7f99eb6f1000 rw-p 00042000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6f1000-7f99eb6f7000 rw-p 00054000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6f7000-7f99eb6fc000 rw-p 0005a000 00:99 174991374                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0
+MAP 7f99eb6fc000-7f99eb6fd000 r--p 00000000 00:99 181086011                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+MAP 7f99eb6fd000-7f99eb6fe000 r-xp 00001000 00:99 181086011                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+MAP 7f99eb6fe000-7f99eb6ff000 r--p 00002000 00:99 181086011                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+MAP 7f99eb6ff000-7f99eb700000 r--p 00002000 00:99 181086011                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+MAP 7f99eb700000-7f99eb701000 rw-p 00003000 00:99 181086011                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+MAP 7f99eb703000-7f99eb72b000 r--p 00000000 00:99 181085997                  /usr/lib/x86_64-linux-gnu/libc.so.6
+MAP 7f99eb72b000-7f99eb8b4000 r-xp 00028000 00:99 181085997                  /usr/lib/x86_64-linux-gnu/libc.so.6
+MAP 7f99eb8b4000-7f99eb903000 r--p 001b1000 00:99 181085997                  /usr/lib/x86_64-linux-gnu/libc.so.6
+MAP 7f99eb903000-7f99eb907000 r--p 001ff000 00:99 181085997                  /usr/lib/x86_64-linux-gnu/libc.so.6
+MAP 7f99eb907000-7f99eb909000 rw-p 00203000 00:99 181085997                  /usr/lib/x86_64-linux-gnu/libc.so.6
+MAP 7f99eb916000-7f99eb91a000 r--p 00000000 00:99 181086022                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+MAP 7f99eb91a000-7f99eb93e000 r-xp 00004000 00:99 181086022                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+MAP 7f99eb93e000-7f99eb942000 r--p 00028000 00:99 181086022                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+MAP 7f99eb942000-7f99eb943000 r--p 0002b000 00:99 181086022                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+MAP 7f99eb943000-7f99eb944000 rw-p 0002c000 00:99 181086022                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+MAP 7f99eb944000-7f99eb9e1000 r--p 00000000 00:99 181086090                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+MAP 7f99eb9e1000-7f99ebb29000 r-xp 0009d000 00:99 181086090                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+MAP 7f99ebb29000-7f99ebbb0000 r--p 001e5000 00:99 181086090                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+MAP 7f99ebbb0000-7f99ebbbb000 r--p 0026b000 00:99 181086090                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+MAP 7f99ebbbb000-7f99ebbbe000 rw-p 00276000 00:99 181086090                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+MAP 7f99ebbc5000-7f99ebce9000 r--p 00000000 00:99 174991356                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+MAP 7f99ebce9000-7f99ec208000 r-xp 00123000 00:99 174991356                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+MAP 7f99ec208000-7f99ec213000 r--p 00641000 00:99 174991356                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+MAP 7f99ec213000-7f99ed6a9000 rw-p 0064b000 00:99 174991356                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+MAP 7f99ed714000-7f99ed72a000 rw-p 01ae2000 00:99 174991356                  /opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+MAP 7f99ed734000-7f99ed735000 r--p 00000000 00:99 181085977                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+MAP 7f99ed735000-7f99ed760000 r-xp 00001000 00:99 181085977                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+MAP 7f99ed760000-7f99ed76a000 r--p 0002c000 00:99 181085977                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+MAP 7f99ed76a000-7f99ed76c000 r--p 00036000 00:99 181085977                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+MAP 7f99ed76c000-7f99ed76e000 rw-p 00038000 00:99 181085977                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+{"stage":"graph","mode":"native-probe","nodes":2,"edges":1,"memcpy":0,"memops":2,"kernels":0,"event_records":0}
+GRAPH writes=1 waits=1 reset_writes=0
+{"stage":"native_capture","recorded":true,"ready_before_launch":0}
+{"stage":"bad_cpu_input","step":1,"layer":0,"expected_x0":108,"actual_x0":42405,"expected_id0":3,"actual_id0":-1515870811}
+{"stage":"bad_gpu_output","step":1,"layer":0,"expected_y0":16305,"actual_y0":3835}
+{"stage":"bad_cpu_input","step":2,"layer":0,"expected_x0":215,"actual_x0":108,"expected_id0":6,"actual_id0":3}
+{"stage":"bad_gpu_output","step":2,"layer":0,"expected_y0":16285,"actual_y0":16305}
+{"stage":"bad_cpu_input","step":3,"layer":0,"expected_x0":322,"actual_x0":215,"expected_id0":9,"actual_id0":6}
+{"stage":"bad_gpu_output","step":3,"layer":0,"expected_y0":16485,"actual_y0":16285}
+{"stage":"bad_cpu_input","step":4,"layer":0,"expected_x0":429,"actual_x0":322,"expected_id0":12,"actual_id0":9}
+{"stage":"bad_gpu_output","step":4,"layer":0,"expected_y0":16561,"actual_y0":16485}
+{"stage":"bad_cpu_input","step":5,"layer":0,"expected_x0":536,"actual_x0":429,"expected_id0":15,"actual_id0":12}
+{"stage":"bad_gpu_output","step":5,"layer":0,"expected_y0":15529,"actual_y0":16561}
+{"stage":"bad_cpu_input","step":7,"layer":0,"expected_x0":750,"actual_x0":643,"expected_id0":21,"actual_id0":18}
+{"stage":"bad_gpu_output","step":7,"layer":0,"expected_y0":16461,"actual_y0":16205}
+{"stage":"result","mode":"eager","layers":1,"iterations":5000,"served":5000,"bad_cpu_inputs":1789,"bad_gpu_outputs":1789,"diagnostic_unlock":false,"pass":false}

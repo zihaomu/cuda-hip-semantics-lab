@@ -1,0 +1,143 @@
+{
+  "formal_processes": 60,
+  "phase_counts": {
+    "smoke-r2": 8,
+    "matrix": 44,
+    "controls": 8
+  },
+  "retained_initial_processes": 3,
+  "actual_processes_total": 63,
+  "all_formal_processes_completed": true,
+  "process_timeouts": 0,
+  "diagnostic_unlocks": 0,
+  "same_unmodified_stock_hip_and_hsa": true,
+  "torch_loaded_by_test_processes": false,
+  "main_matrix": [
+    {
+      "kind": "kernel",
+      "mode": "eager",
+      "event": "none",
+      "processes": 6,
+      "checked": 5000,
+      "bad_cpu": 4991,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "eager",
+      "event": "system",
+      "processes": 6,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "capture",
+      "event": "none",
+      "processes": 6,
+      "checked": 5000,
+      "bad_cpu": 5000,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "capture",
+      "event": "system",
+      "processes": 6,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "graph",
+      "event": "none",
+      "processes": 6,
+      "checked": 5000,
+      "bad_cpu": 5000,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "kernel",
+      "mode": "graph",
+      "event": "system",
+      "processes": 6,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "eager",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 1789,
+      "bad_gpu": 1789
+    },
+    {
+      "kind": "d2h",
+      "mode": "eager",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-native",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 5000,
+      "bad_gpu": 5000
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-native",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-explicit",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 5000,
+      "bad_gpu": 5000
+    },
+    {
+      "kind": "d2h",
+      "mode": "capture-explicit",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    },
+    {
+      "kind": "d2h",
+      "mode": "explicit",
+      "event": "none",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 5000,
+      "bad_gpu": 5000
+    },
+    {
+      "kind": "d2h",
+      "mode": "explicit",
+      "event": "system",
+      "processes": 1,
+      "checked": 5000,
+      "bad_cpu": 0,
+      "bad_gpu": 0
+    }
+  ]
+}

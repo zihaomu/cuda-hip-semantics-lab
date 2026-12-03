@@ -1,0 +1,13 @@
+{
+  "owner": "hip-cuda-additional-20261126",
+  "status": "active",
+  "physical_gpus": [
+    4
+  ],
+  "ordinal_basis": "KFD discovery order used by foundation launcher; PCI-sorted SMI index is 7",
+  "pci": "0000:e3:00.0",
+  "uuid": "GPU-15e5401b77393a93",
+  "purpose": "Independent API cases D09-D16",
+  "evidence": "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-additional",
+  "updated_utc": "2026-11-26T09:39:37.508522+00:00"
+}

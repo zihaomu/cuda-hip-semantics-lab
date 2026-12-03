@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-26T09:19:49.209765+00:00",
+  "reservation_released": true,
+  "gpu": {
+    "gpu_busy_percent": "1",
+    "mem_info_vram_used": "60874752",
+    "mem_info_vram_total": "34208743424"
+  },
+  "pci": "0000:e3:00.0"
+}

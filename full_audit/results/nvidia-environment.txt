@@ -1,0 +1,7 @@
+name, pci.bus_id, uuid, driver_version, compute_cap
+NVIDIA GeForce RTX 5090, 00000000:81:00.0, GPU-5864d26e-25e9-041f-2901-2745fccf5e30, 615.71.09, 12.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Sep_01_08:45:21_PDT_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0

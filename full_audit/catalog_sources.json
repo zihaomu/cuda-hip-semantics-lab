@@ -1,0 +1,85 @@
+{
+  "index": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/hip_supported_apis.html",
+  "index_sha256": "c04eaa88608983af4a16ff8e4d5c4159862a741b3b794fe0f957ae20f1a0e83c",
+  "generated_utc": "2026-12-03T03:53:57.448897+00:00",
+  "pages": [
+    {
+      "family": "CUDA Runtime API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+      "html_sha256": "ad611c6a5c38a791e66a4c7340089fc08c19f3135e75504e964d58aad8e166d2",
+      "rows": 1704
+    },
+    {
+      "family": "CUDA Driver API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Driver_API_functions_supported_by_HIP.html",
+      "html_sha256": "487b797c539a753ae53ea0a572f45e309f6ae9948deecc70acfd4a1a8e309a29",
+      "rows": 2303
+    },
+    {
+      "family": "CUComplex API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/cuComplex_API_supported_by_HIP.html",
+      "html_sha256": "e5c145bf835a55bd0072b49ba5065cd3ea91c0adc3682aa4cef76c9c353ea340",
+      "rows": 26
+    },
+    {
+      "family": "CUDA Device API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Device_API_supported_by_HIP.html",
+      "html_sha256": "ee7e1daf720d03130d90c6a68427283cf7568bff47e00458c572e7e22d9ad323",
+      "rows": 1060
+    },
+    {
+      "family": "CUDA RTC API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_RTC_API_supported_by_HIP.html",
+      "html_sha256": "89751b46c44e5e13d3147e07e7b4f33abb9b385a6d2f6113ffff4cf2ae761910",
+      "rows": 49
+    },
+    {
+      "family": "CUFile API*",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/cuFile_API_supported_by_HIP.html",
+      "html_sha256": "a4375afdf20a0cbd8b8d8e92f558522fd4aebfa9488106945d8742c94f39a55e",
+      "rows": 220
+    },
+    {
+      "family": "CUBLAS API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUBLAS_API_supported_by_HIP.html",
+      "html_sha256": "dc2951834436dff626e1fedcba67162d010b332c8d8dfa5cb926752cff2f1980",
+      "rows": 2013
+    },
+    {
+      "family": "CUSPARSE API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUSPARSE_API_supported_by_HIP.html",
+      "html_sha256": "164e3bf9759761bb00d62e0002593e9bddca9aca67af0722bd4dfbbcf0b176e6",
+      "rows": 872
+    },
+    {
+      "family": "CUSOLVER API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUSOLVER_API_supported_by_HIP.html",
+      "html_sha256": "876a4f5ba28c98a6a69ebb6d94063dc7a89a3c7c85a29d18cac05a6f9cc0e1ed",
+      "rows": 778
+    },
+    {
+      "family": "CURAND API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CURAND_API_supported_by_HIP.html",
+      "html_sha256": "cd9f4ebb65146ba78540010dc676c981b8bfb46a57b33b7ae79839df97eb1388",
+      "rows": 151
+    },
+    {
+      "family": "CUFFT API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUFFT_API_supported_by_HIP.html",
+      "html_sha256": "9c52c6ac1ce0ebfb17967b728341681d35514040f1f0d2fb5817fd4a3857f82b",
+      "rows": 291
+    },
+    {
+      "family": "CUTENSOR API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUTENSOR_API_supported_by_HIP.html",
+      "html_sha256": "65733334129a8d19422150e54e0b281688bd65576f33581df5dd2c8f728210db",
+      "rows": 258
+    },
+    {
+      "family": "CUB API",
+      "url": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUB_API_supported_by_HIP.html",
+      "html_sha256": "d86db8d795a3a3519a95785ecbc00b43449227889680c1cf8363f7be140cc17d",
+      "rows": 70
+    }
+  ]
+}

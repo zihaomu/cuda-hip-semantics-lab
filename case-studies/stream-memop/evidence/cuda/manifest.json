@@ -1,0 +1,514 @@
+{
+  "created_utc": "20261027T050314.144422Z",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "source_sha256": "3a90793a23a751ab5c36677f4578ba512f0d734ecd119ceb60191f7b6b090ac4",
+  "cases": [
+    {
+      "width": 32,
+      "bytes": 4096,
+      "iterations": 250,
+      "status": "PASS",
+      "exit_code": 0,
+      "outer_timeout": false,
+      "log": "write32-4096bytes.log",
+      "result": {
+        "width": 32,
+        "bytes": 4096,
+        "iterations": 250,
+        "checked": 250,
+        "bad_before_sync": 0,
+        "bad_words": 0,
+        "bad_after_sync": 0,
+        "timeout": 0
+      },
+      "loaded_dsos": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+          "sha256": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "feee7549138dc862300b9ba9b2b02502059c838a6c0b92d2ea4c0a357e8e0b45"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "4472cde19acc87a431ad1eefe9e86f8238dd1f26f8dac692cff7040474d9d085"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "4b3a59575a0812a466235bc745814ca5b13825ef5f8ad5680637872ac64cc7ca"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+        },
+        {
+          "path": "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+          "sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+        }
+      ],
+      "cuda_dso_identity_valid": true
+    },
+    {
+      "width": 32,
+      "bytes": 1048576,
+      "iterations": 2000,
+      "status": "PASS",
+      "exit_code": 0,
+      "outer_timeout": false,
+      "log": "write32-1048576bytes.log",
+      "result": {
+        "width": 32,
+        "bytes": 1048576,
+        "iterations": 2000,
+        "checked": 2000,
+        "bad_before_sync": 0,
+        "bad_words": 0,
+        "bad_after_sync": 0,
+        "timeout": 0
+      },
+      "loaded_dsos": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+          "sha256": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "feee7549138dc862300b9ba9b2b02502059c838a6c0b92d2ea4c0a357e8e0b45"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "4472cde19acc87a431ad1eefe9e86f8238dd1f26f8dac692cff7040474d9d085"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "4b3a59575a0812a466235bc745814ca5b13825ef5f8ad5680637872ac64cc7ca"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+        },
+        {
+          "path": "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+          "sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+        }
+      ],
+      "cuda_dso_identity_valid": true
+    },
+    {
+      "width": 32,
+      "bytes": 8388608,
+      "iterations": 250,
+      "status": "PASS",
+      "exit_code": 0,
+      "outer_timeout": false,
+      "log": "write32-8388608bytes.log",
+      "result": {
+        "width": 32,
+        "bytes": 8388608,
+        "iterations": 250,
+        "checked": 250,
+        "bad_before_sync": 0,
+        "bad_words": 0,
+        "bad_after_sync": 0,
+        "timeout": 0
+      },
+      "loaded_dsos": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+          "sha256": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "feee7549138dc862300b9ba9b2b02502059c838a6c0b92d2ea4c0a357e8e0b45"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "4472cde19acc87a431ad1eefe9e86f8238dd1f26f8dac692cff7040474d9d085"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "4b3a59575a0812a466235bc745814ca5b13825ef5f8ad5680637872ac64cc7ca"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+        },
+        {
+          "path": "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+          "sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+        }
+      ],
+      "cuda_dso_identity_valid": true
+    },
+    {
+      "width": 64,
+      "bytes": 4096,
+      "iterations": 250,
+      "status": "PASS",
+      "exit_code": 0,
+      "outer_timeout": false,
+      "log": "write64-4096bytes.log",
+      "result": {
+        "width": 64,
+        "bytes": 4096,
+        "iterations": 250,
+        "checked": 250,
+        "bad_before_sync": 0,
+        "bad_words": 0,
+        "bad_after_sync": 0,
+        "timeout": 0
+      },
+      "loaded_dsos": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+          "sha256": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "feee7549138dc862300b9ba9b2b02502059c838a6c0b92d2ea4c0a357e8e0b45"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "4472cde19acc87a431ad1eefe9e86f8238dd1f26f8dac692cff7040474d9d085"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "4b3a59575a0812a466235bc745814ca5b13825ef5f8ad5680637872ac64cc7ca"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+        },
+        {
+          "path": "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+          "sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+        }
+      ],
+      "cuda_dso_identity_valid": true
+    },
+    {
+      "width": 64,
+      "bytes": 1048576,
+      "iterations": 2000,
+      "status": "PASS",
+      "exit_code": 0,
+      "outer_timeout": false,
+      "log": "write64-1048576bytes.log",
+      "result": {
+        "width": 64,
+        "bytes": 1048576,
+        "iterations": 2000,
+        "checked": 2000,
+        "bad_before_sync": 0,
+        "bad_words": 0,
+        "bad_after_sync": 0,
+        "timeout": 0
+      },
+      "loaded_dsos": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+          "sha256": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "feee7549138dc862300b9ba9b2b02502059c838a6c0b92d2ea4c0a357e8e0b45"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "4472cde19acc87a431ad1eefe9e86f8238dd1f26f8dac692cff7040474d9d085"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "4b3a59575a0812a466235bc745814ca5b13825ef5f8ad5680637872ac64cc7ca"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+        },
+        {
+          "path": "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+          "sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+        }
+      ],
+      "cuda_dso_identity_valid": true
+    },
+    {
+      "width": 64,
+      "bytes": 8388608,
+      "iterations": 250,
+      "status": "PASS",
+      "exit_code": 0,
+      "outer_timeout": false,
+      "log": "write64-8388608bytes.log",
+      "result": {
+        "width": 64,
+        "bytes": 8388608,
+        "iterations": 250,
+        "checked": 250,
+        "bad_before_sync": 0,
+        "bad_words": 0,
+        "bad_after_sync": 0,
+        "timeout": 0
+      },
+      "loaded_dsos": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09",
+          "sha256": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "feee7549138dc862300b9ba9b2b02502059c838a6c0b92d2ea4c0a357e8e0b45"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "4472cde19acc87a431ad1eefe9e86f8238dd1f26f8dac692cff7040474d9d085"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "4b3a59575a0812a466235bc745814ca5b13825ef5f8ad5680637872ac64cc7ca"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+        },
+        {
+          "path": "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96",
+          "sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+        }
+      ],
+      "cuda_dso_identity_valid": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/cuda-13.0/bin/nvcc",
+        "--version"
+      ],
+      "log": "nvcc-version.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "nvidia-smi",
+        "-L"
+      ],
+      "log": "nvidia-smi-L.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "nvidia-smi",
+        "-q"
+      ],
+      "log": "nvidia-smi-q.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/usr/local/cuda-13.0/bin/nvcc",
+        "-std=c++17",
+        "-O2",
+        "-lineinfo",
+        "-arch=sm_120",
+        "--cudart",
+        "shared",
+        "-Xcompiler",
+        "-pthread",
+        "/work/cuda_memop_publication.cu",
+        "-o",
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "-L",
+        "/usr/local/cuda-13.0/lib64/stubs",
+        "-L",
+        "/usr/local/cuda-13.0/targets/x86_64-linux/lib/stubs",
+        "-lcuda"
+      ],
+      "log": "build.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "32",
+        "250",
+        "4096"
+      ],
+      "log": "write32-4096bytes.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "32",
+        "2000",
+        "1048576"
+      ],
+      "log": "write32-1048576bytes.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "32",
+        "250",
+        "8388608"
+      ],
+      "log": "write32-8388608bytes.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "64",
+        "250",
+        "4096"
+      ],
+      "log": "write64-4096bytes.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "64",
+        "2000",
+        "1048576"
+      ],
+      "log": "write64-1048576bytes.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    },
+    {
+      "argv": [
+        "/work/results-20261027T050314.144422Z/cuda_memop_publication",
+        "64",
+        "250",
+        "8388608"
+      ],
+      "log": "write64-8388608bytes.log",
+      "exit_code": 0,
+      "outer_timeout": false
+    }
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "GPU-17390cc0-bf3c-53e3-170c-21eb949de43b",
+    "CUDA_LAUNCH_BLOCKING": "0",
+    "LD_LIBRARY_PATH": "/usr/local/lib/python3.12/dist-packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+    "CUDA_MODULE_LOADING": "LAZY",
+    "CUDA_FORCE_PTX_JIT": null,
+    "CUDA_DEVICE_MAX_CONNECTIONS": null,
+    "LD_PRELOAD": null,
+    "CUDA_INJECTION64_PATH": null
+  },
+  "nvcc": "/usr/local/cuda-13.0/bin/nvcc",
+  "nvcc_sha256": "b8e2347d9d7fcadf8812a27324d515de99d033d3e48611811ece7e66d7895f8a",
+  "binary_sha256": "700ef78e4cb772b82d5417824b94adc4e679b178fd7d3e563fcec0d7f37b0b51",
+  "effective_LD_LIBRARY_PATH": "/usr/local/cuda-13.0/lib64:/usr/local/cuda-13.0/targets/x86_64-linux/lib:/usr/local/lib/python3.12/dist-packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+  "status": "PASS"
+}

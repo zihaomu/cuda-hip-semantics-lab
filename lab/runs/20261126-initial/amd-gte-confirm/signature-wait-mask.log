@@ -1,0 +1,9 @@
+clang++: warning: argument unused during compilation: '-L/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-gte-confirm/sdk/lib' [-Wunused-command-line-argument]
+/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-gte-confirm/source/signature_probe.cpp:14:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   14 |   hipStreamWaitValue32(stream, address, 7u, hipStreamWaitValueEq, 0xffu);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1201.
+/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-gte-confirm/source/signature_probe.cpp:14:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   14 |   hipStreamWaitValue32(stream, address, 7u, hipStreamWaitValueEq, 0xffu);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.

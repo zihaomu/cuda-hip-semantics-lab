@@ -1,0 +1,13 @@
+/home/zihaomu/hip-cuda-api-semantics-lab-20261126/src/api.hh(55): error: cannot deduce "auto" type
+  inline auto Memcpy = cudaMemcpy; inline auto MemcpyAsync = cudaMemcpyAsync; inline auto EventCreateWithFlags = cudaEventCreateWithFlags;
+                                          ^
+
+/home/zihaomu/hip-cuda-api-semantics-lab-20261126/src/memop_lab.cpp(319): error: class "cudaDeviceProp" has no member "clockRate"
+      bounded_delay<<<1, 1, 0, stream>>>(static_cast<unsigned long long>(properties.clockRate)*30);
+                                                                                    ^
+
+/home/zihaomu/hip-cuda-api-semantics-lab-20261126/src/memop_lab.cpp(478): error: class "cudaDeviceProp" has no member "clockRate"
+                runtime, driver, properties.warpSize, properties.clockRate,
+                                                                 ^
+
+3 errors detected in the compilation of "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/src/memop_lab.cpp".

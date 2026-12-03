@@ -1,0 +1,52 @@
+{
+  "side": "cuda",
+  "pci": "0000:81:00.0",
+  "rc": 0,
+  "command": [
+    "/usr/local/cuda-13.4/bin/nvcc",
+    "-arch=sm_120",
+    "-cudart=shared",
+    "-std=c++17",
+    "-O2",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/results/rounding-cuda/rounding.cu",
+    "-o",
+    "/home/zihaomu/hip-cuda-full-audit-20261203/results/rounding-cuda/rounding.bin"
+  ],
+  "results": {
+    "__half2int_rd": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "__half2int_rn": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "__half2int_ru": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    },
+    "__half2int_rz": {
+      "tested": 63488,
+      "different": 0,
+      "first": null
+    }
+  },
+  "expressions": {
+    "__half2int_rd": "__half2int_rd(xh)",
+    "__half2int_rn": "__half2int_rn(xh)",
+    "__half2int_ru": "__half2int_ru(xh)",
+    "__half2int_rz": "__half2int_rz(xh)"
+  },
+  "generator_sha256": "85c647a50c12c13ee4b94c732ee74d52db9783f601caf11389c92e3acf0539d2",
+  "template_sha256": "77655eabe38ebba2036fd052fa6511f997f41b56ef9d4c7e0e205c1ec383d83a",
+  "binary_sha256": "1209e233cd072c47b0e0ba8ac00fa8f338fd0a299aa7fdd1e9b134ebaf575314",
+  "source_sha256": "e89372e7de8adf80bbc2fe3d7f21d95e6fd5a0cb729afd48829cd51907d8b4a9",
+  "raw_compressed_sha256": "4f558cb6384325317488b572b62aa24531f7e3094d779d74f57976ee911ab1e2",
+  "loaded_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.615.71.09": "85a8cc8cf00419ceb295ec62c481d05b4cdbdab10f25c5375d6d24bdbe00b4d9",
+    "/usr/local/cuda-13.4/targets/x86_64-linux/lib/libcudart.so.13.4.92": "7fb00519a24512bf677b59e87921e5c05aac8246ceb6a57435c0d9dfeef364f6"
+  }
+}

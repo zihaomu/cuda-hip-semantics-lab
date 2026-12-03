@@ -1,0 +1,275 @@
+{
+  "side": "hip",
+  "pci": "0000:43:00.0",
+  "rc": 0,
+  "source_sha256": "4f40863856e7fd6234e489322c1e2a9ba1a68d65503bd89bfbab77f49c8f7c51",
+  "sdk_sha256": "4b930ee0665f978d62fcdd063a491dc6d28910b69b309c01867d584acb4d442f",
+  "fft": {
+    "C2C": {
+      "n7/s-1": {
+        "max_abs_error": 5.549782393643454e-07,
+        "output_hex": "000000c1000000009e44e53ff65407c1cc40e6bfe68005c1034904c1db2a7fc10692c840db2a0f41bcf94dbe3407ac3f51a272c0b4a7ba3f",
+        "count": 14
+      },
+      "n7/s1": {
+        "max_abs_error": 5.549782340352749e-07,
+        "output_hex": "000000c10000000051a272c0b4a7ba3fbcf94dbe3407ac3f0692c840db2a0f41034904c1db2a7fc1cc40e6bfe68005c19e44e53ff65407c1",
+        "count": 14
+      },
+      "n8/s-1": {
+        "max_abs_error": 1.9001211537528206e-07,
+        "output_hex": "000000c1000040c07a82da403d411dc1000080400000e0c0f30435407a82bac00000a0c1000010411af6953f867d85c000000000000040c0f30435c0d0b02fbe",
+        "count": 16
+      },
+      "n8/s1": {
+        "max_abs_error": 1.9001211359892523e-07,
+        "output_hex": "000000c1000040c0f30435c0c0b02fbe00000000000040c018f6953f867d85c00000a0c100001041f30435407a82bac0000080400000e0c07a82da403d411dc1",
+        "count": 16
+      },
+      "n17/s-1": {
+        "max_abs_error": 1.518874459094377e-06,
+        "output_hex": "000040c0000000006c33a6c0045ca540b63c76418cc19ec026bb22c110afcdc03fe38840a0ea493ec64ff3c01e8d7cc166c609c01c239e3f81b46f40a7f3c7c129b1d4c1d8347a4148f0dfc1b0f2eebec84e5541282d0bc17aac2740821f2dc1961bcf40c2b236c0c237f140b4d64ac042526f3fd6b3e5be2c7b0e40b0f820417ac3fac04a8d95c0",
+        "count": 34
+      },
+      "n17/s1": {
+        "max_abs_error": 9.1822823300447e-07,
+        "output_hex": "000040c0000000007ac3fac04a8d95c02c7b0e40aff8204142526f3fc8b3e5bec237f140b4d64ac0961bcf40c2b236c07aac2740821f2dc1c84e5541282d0bc148f0dfc1b0f2eebe29b1d4c1d9347a4181b46f40a6f3c7c166c609c01c239e3fc64ff3c01e8d7cc13fe38840a0ea493e26bb22c112afcdc0b63c76418cc19ec06c33a6c0045ca540",
+        "count": 34
+      }
+    },
+    "Z2Z": {
+      "n7/s-1": {
+        "max_abs_error": 1.709743457922741e-14,
+        "output_hex": "00000000000020c000000000000000008c17c61894a8fc3f0005b2c79eea20c0ffbdf13319c8fcbfd17678c01cb020c09a0efe57208920c00b3a9f725be52fc0311dfcaf401219400b3a9f725be521404810726036bfc9bf8ab6c303e680f53fca0b630c4a540ec00228903df654f73f",
+        "count": 14
+      },
+      "n7/s1": {
+        "max_abs_error": 1.709743457922741e-14,
+        "output_hex": "00000000000020c00000000000000000ca0b630c4a540ec00228903df654f73f4810726036bfc9bf8ab6c303e680f53f311dfcaf401219400b3a9f725be521409a0efe57208920c00b3a9f725be52fc0ffbdf13319c8fcbfd17678c01cb020c08c17c61894a8fc3f0005b2c79eea20c0",
+        "count": 14
+      },
+      "n8/s-1": {
+        "max_abs_error": 1.2878587085651816e-14,
+        "output_hex": "00000000000020c000000000000008c0e69d3f334f501b40f3ce9f9927a823c000000000000010400000000000001cc0cd3b7f669ea00640e69d3f334f5017c000000000000034c0000000000000224066880133c3bef23f1a62c0ccb0af10c0000000000000000000000000000008c0cd3b7f669ea006c040430c9819f6c5bf",
+        "count": 16
+      },
+      "n8/s1": {
+        "max_abs_error": 1.5987211554602254e-14,
+        "output_hex": "00000000000020c000000000000008c0cc3b7f669ea006c040430c9819f6c5bf000000000000000000000000000008c068880133c3bef23f1a62c0ccb0af10c000000000000034c00000000000002240cc3b7f669ea00640e69d3f334f5017c000000000000010400000000000001cc0e69d3f334f501b40f3ce9f9927a823c0",
+        "count": 16
+      },
+      "n17/s-1": {
+        "max_abs_error": 1.1324274851176597e-13,
+        "output_hex": "00000000000008c000000000000000007d29ff556dc614c03f70b06d80ab1440dfef04ba96c72e40cb738e8831d813c0e2555dae645724c0517b8258e2b519c0eee418f8671c11400042ff184e3dc93f29830fa9f8691ec05cd421bda3912fc0de119deecc3801c08c6e096a64c4f33f80da2a7e90f60d40e37b84c674fe38c01410c32e25963ac063aa2b299b462f40a8d548f508fe3bc0a03dc25258deddbfb32bdffbd8a92a401ca01ae7a46521c044ebc1c48ef504402a6d833af0a325c02439519b72e319408be9402458d606c01c249717f8261e40fab5730ed65a09c0b8e0d2ea47eaed3fa0184fe878b6dcbf6d38e2b865cf014001834df1151f244032dcc32e6f581fc0ae193f48a9b112c0",
+        "count": 34
+      },
+      "n17/s1": {
+        "max_abs_error": 6.039613253960852e-14,
+        "output_hex": "00000000000008c0000000000000000032dcc32e6f581fc0ae193f48a9b112c06d38e2b865cf014000834df1151f2440b8e0d2ea47eaed3fa6184fe878b6dcbf1c249717f8261e40f7b5730ed65a09c02439519b72e319408ce9402458d606c044ebc1c48ef504402a6d833af0a325c0b32bdffbd8a92a401ca01ae7a46521c0a8d548f508fe3bc0c03dc25258deddbf1410c32e25963ac063aa2b299b462f4080da2a7e90f60d40e37b84c674fe38c0de119deecc3801c0806e096a64c4f33f29830fa9f8691ec05cd421bda3912fc0eee418f8671c11404042ff184e3dc93fe2555dae645724c0527b8258e2b519c0dfef04ba96c72e40cb738e8831d813c07d29ff556dc614c03f70b06d80ab1440",
+        "count": 34
+      }
+    },
+    "R2C": {
+      "n7/s-1": {
+        "max_abs_error": 5.549782287062044e-07,
+        "output_hex": "000000c100000000020080bfeda99ec0020080bfcd019bc0020080bfdb2a47c1",
+        "count": 8
+      },
+      "n8/s-1": {
+        "max_abs_error": 1.9001211093438997e-07,
+        "output_hex": "000000c100000000000000407a829ac000000040000000c000000040cc1354bf0000a0c100000000",
+        "count": 10
+      },
+      "n17/s-1": {
+        "max_abs_error": 1.074268670464562e-06,
+        "output_hex": "000040c000000000727bd0c0a6749d40c0ed0c417659f0c002c693c0d6533fc0800dbd405875d73fc4d010bf6de0cec068306f3ee7e3c040f49d0841135d02c1b850dac138d60041",
+        "count": 18
+      }
+    },
+    "D2Z": {
+      "n7/s-1": {
+        "max_abs_error": 7.105427357601002e-15,
+        "output_hex": "00000000000020c00000000000000000040000000000f0bf000a648f3dd513c0040000000000f0bfa2edf080396013c0040000000000f0bf0b3a9f725be528c0",
+        "count": 8
+      },
+      "n8/s-1": {
+        "max_abs_error": 8.08266887437253e-15,
+        "output_hex": "00000000000020c000000000000000000000000000000040e69d3f334f5013c0000000000000004000000000000000c0ffffffffffffff3f32effc997982eabf00000000000034c00000000000000000",
+        "count": 10
+      },
+      "n17/s-1": {
+        "max_abs_error": 3.907985046680551e-14,
+        "output_hex": "00000000000008c00000000000000000d98261426e0f1ac0f6c4f7da94ae1340fdbe1e14b89d2140e6bc94b52e0b1ec0d627b02fc07812c0c889fdc97aea07c08604d807b0a1174018aa03f0aaeefa3f1228f936181ae2bff99911b40ddc19c018cb26b10ee6cd3ffa9ac4c77c1c18402af1b48dbe132140d52bf752a24b20c0def20512174a3bc028dee0f5c61a2040",
+        "count": 18
+      }
+    },
+    "C2R": {
+      "n7/s1": {
+        "max_abs_error": 7.669952184485851e-07,
+        "output_hex": "00000040bc4eb0c05156b340f7abacc0e46b95c1ba99614014878e40",
+        "count": 7
+      },
+      "n8/s1": {
+        "max_abs_error": 1.9001211803981732e-07,
+        "output_hex": "000000c018f695bf000000c0000000410000b0c17a82dac00000004000000041",
+        "count": 8
+      },
+      "n17/s1": {
+        "max_abs_error": 1.5237193071726551e-06,
+        "output_hex": "000080c0a00a9fc0dde6e04094d648c19c6d0d41221d9ec0620c7e407a653f41be082ec12adb30c204e94dc080956940300a33c1932d844112cd70c165e3e241347e54c0",
+        "count": 17
+      }
+    },
+    "Z2D": {
+      "n7/s1": {
+        "max_abs_error": 1.687538997430238e-14,
+        "output_hex": "000000000000004068c8c07ad70916c00c38d705ca6a16404e1f87ac7e9515c05c18af777cad32c0bccc890c37330c40c42ae879e2d01140",
+        "count": 7
+      },
+      "n8/s1": {
+        "max_abs_error": 1.2434497875801753e-14,
+        "output_hex": "00000000000000c068880133c3bef2bf00000000000000c0000000000000204000000000000036c0e69d3f334f501bc000000000000000400000000000002040",
+        "count": 8
+      },
+      "n17/s1": {
+        "max_abs_error": 8.79296635503124e-14,
+        "output_hex": "00000000000010c02af3ac0554e113c01c1228acdb1c1c40b18aa178d21a29c02b2dda7ab3ad21402573d594a4c313c04c54dfc68bc10f40a56b8a2aafec274039c76fd117c125c0eca9733f651b46c0e156bcc220bd09c0de21d4e7af320d40b5ec8407466126c018953556b28530400ce6fe34a2192ec0b262d1ad6c5c3c4000677db3c58f0ac0",
+        "count": 17
+      }
+    }
+  },
+  "sparse": {
+    "Gather": [
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "expected": [
+          10.0,
+          30.0,
+          50.0
+        ],
+        "actual": [
+          10.0,
+          30.0,
+          50.0
+        ]
+      },
+      {
+        "indices": [
+          4,
+          0,
+          2
+        ],
+        "expected": [
+          50.0,
+          10.0,
+          30.0
+        ],
+        "actual": [
+          50.0,
+          10.0,
+          30.0
+        ]
+      }
+    ],
+    "Scatter": [
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "expected": [
+          2.0,
+          20.0,
+          -1.0,
+          40.0,
+          4.0
+        ],
+        "actual": [
+          2.0,
+          20.0,
+          -1.0,
+          40.0,
+          4.0
+        ]
+      },
+      {
+        "indices": [
+          4,
+          0,
+          2
+        ],
+        "expected": [
+          -1.0,
+          20.0,
+          4.0,
+          40.0,
+          2.0
+        ],
+        "actual": [
+          -1.0,
+          20.0,
+          4.0,
+          40.0,
+          2.0
+        ]
+      }
+    ],
+    "Axpby": [
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "expected": [
+          -6.0,
+          -20.0,
+          -32.0,
+          -40.0,
+          -42.0
+        ],
+        "actual": [
+          -6.0,
+          -20.0,
+          -32.0,
+          -40.0,
+          -42.0
+        ]
+      },
+      {
+        "indices": [
+          4,
+          0,
+          2
+        ],
+        "expected": [
+          -12.0,
+          -20.0,
+          -22.0,
+          -40.0,
+          -46.0
+        ],
+        "actual": [
+          -12.0,
+          -20.0,
+          -22.0,
+          -40.0,
+          -46.0
+        ]
+      }
+    ]
+  },
+  "loaded_libraries": {
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/libhipfft.so.0": "a7077483beec9f8caff8be70016782baf4e560fcbe62d24605e272893a39cd28",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/libhipsparse.so.4": "334386bf18c5ad24a3e3b55a40d9d860cde33995b0fbd38623f5b7ad87de76f6",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/librocfft.so.0": "c9db76006309cb9be895c2150007cb3831e8618387b4461e469ccf4dc8cccb91",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib/librocsparse.so.1": "821c65bf0b0fb1da822c4275421e0d2ce4655871ba09e1a65a3914c8de722d97"
+  }
+}

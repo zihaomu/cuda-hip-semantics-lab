@@ -1,0 +1,1234 @@
+{
+  "start_utc": "2026-11-26T09:16:27.904537+00:00",
+  "backend": "hip",
+  "host": "90d1144f53cd",
+  "kernel": "7.0.0-42-generic",
+  "expected_pci": "0000:e3:00.0",
+  "arch": "gfx1201",
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "4",
+    "CUDA_VISIBLE_DEVICES": null,
+    "ROCR_VISIBLE_DEVICES": null,
+    "DEEPINFER_IMAGE_ID": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "DEEPINFER_ROCM_RELEASE": "10.1.0",
+    "DEEPINFER_ENVIRONMENT_REPORT": "/workspaces/deepinfer_workspace/artifacts/amd/rocm10/foundation-environment-reports/ef7367ff89a04d55b97d96e2aa47a289.json",
+    "LD_LIBRARY_PATH": "/opt/rocm10/runtime:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib:/opt/venv/lib/python3.13/site-packages/_rocm_sdk_libraries/lib:/opt/rocm/core-10.1/lib",
+    "GPU_STREAMOPS_CP_WAIT": null
+  },
+  "source_sha256": {
+    "src/api.hh": "680a1cf898da8fdb99834e074607436c2124b58ec21b0f6e0c12ab1e109d3797",
+    "src/bounds_kernels.hh": "16fdfc864ff0f5167834e742d806da9c68d7e876e8ec16da7f4bcddc64bad55a",
+    "src/bounds_unit.cpp": "00fbf45fda2731412d53f7f15c333788cbee59142c51f72bbeff28f44add5055",
+    "src/memop_lab.cpp": "e305d1dbe6618a72de7a3fbaa0ec26b77c21334a7aafc7faf63e21c1917c6c30",
+    "src/signature_probe.cpp": "2457654b0771466eeb99849d9484a7be06e07f9a4b2cd2e7fb83aa44f34fdac1"
+  },
+  "runner_sha256": "b117bc417a471c4dc889b711f551f63049a215e89b49d1c42ce02ed9cbc3652d",
+  "commands": [
+    {
+      "label": "compiler-version",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "--version"
+      ],
+      "start_utc": "2026-11-26T09:16:27.907660+00:00",
+      "elapsed_seconds": 0.11471438291482627,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "compiler-version.log",
+      "log_sha256": "ddb18f67d6247cf6746252d04edfa1cc236c709cd7c8e9038619066fb99b97fd",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "build",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "-std=c++17",
+        "-O2",
+        "-DLAB_HIP",
+        "--offload-arch=gfx1201",
+        "--rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode",
+        "--rocm-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "--hip-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "-L/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk/lib",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/src/memop_lab.cpp",
+        "-o",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "-pthread"
+      ],
+      "start_utc": "2026-11-26T09:16:28.022911+00:00",
+      "elapsed_seconds": 1.9182694191113114,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "signature-wait-mask",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "-std=c++17",
+        "-O2",
+        "-DLAB_HIP",
+        "--offload-arch=gfx1201",
+        "--rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode",
+        "--rocm-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "--hip-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "-L/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk/lib",
+        "-c",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/src/signature_probe.cpp",
+        "-o",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/signature-wait-mask.o"
+      ],
+      "start_utc": "2026-11-26T09:16:29.941676+00:00",
+      "elapsed_seconds": 1.1667139979545027,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "signature-wait-mask.log",
+      "log_sha256": "4565de1f6b5cedc288d521ec1658966686c25bf8fc3a0e33c3857bf2850389b3",
+      "identities": [],
+      "results": [],
+      "api_errors": [],
+      "expected_compile_success": true
+    },
+    {
+      "label": "signature-event-system",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "-std=c++17",
+        "-O2",
+        "-DLAB_HIP",
+        "--offload-arch=gfx1201",
+        "--rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode",
+        "--rocm-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "--hip-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "-L/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk/lib",
+        "-DLAB_EVENT_FLAG",
+        "-c",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/src/signature_probe.cpp",
+        "-o",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/signature-event-system.o"
+      ],
+      "start_utc": "2026-11-26T09:16:31.109177+00:00",
+      "elapsed_seconds": 1.2171031800098717,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "signature-event-system.log",
+      "log_sha256": "c13b3000bb250295c28b9a9bc1b0c20d1776f941a55b18e04eaebbe88b9c8abe",
+      "identities": [],
+      "results": [],
+      "api_errors": [],
+      "expected_compile_success": true
+    },
+    {
+      "label": "bounds-ir",
+      "command": [
+        "/opt/venv/bin/hipcc",
+        "-std=c++17",
+        "-O2",
+        "-DLAB_HIP",
+        "--offload-arch=gfx1201",
+        "--rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode",
+        "--rocm-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "--hip-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk",
+        "-L/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/sdk/lib",
+        "--offload-device-only",
+        "-S",
+        "-emit-llvm",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/src/bounds_unit.cpp",
+        "-o",
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/bounds.ll"
+      ],
+      "start_utc": "2026-11-26T09:16:32.326640+00:00",
+      "elapsed_seconds": 0.6154761551879346,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "bounds-ir.log",
+      "log_sha256": "c13b3000bb250295c28b9a9bc1b0c20d1776f941a55b18e04eaebbe88b9c8abe",
+      "identities": [],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "identity-smoke",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "identity"
+      ],
+      "start_utc": "2026-11-26T09:16:32.943323+00:00",
+      "elapsed_seconds": 0.1649214548524469,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "identity-smoke.log",
+      "log_sha256": "f7142aa9786431fc03001cb0b3e75594c9834e89c7c7aa755efafc0b07b09477",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D01-kernel-32",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "32",
+        "kernel",
+        "none",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:33.164495+00:00",
+      "elapsed_seconds": 0.16470043710432947,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D01-kernel-32.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D01-d2h-32",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "32",
+        "d2h",
+        "none",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:33.329836+00:00",
+      "elapsed_seconds": 0.1648663671221584,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D01-d2h-32.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D01-kernel-64",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "64",
+        "kernel",
+        "none",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:33.495510+00:00",
+      "elapsed_seconds": 0.4653017211239785,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D01-kernel-64.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D01-d2h-64",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "64",
+        "d2h",
+        "none",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:33.961633+00:00",
+      "elapsed_seconds": 0.16486501600593328,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D01-d2h-64.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-eq-full-32",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "32",
+        "eq-full"
+      ],
+      "start_utc": "2026-11-26T09:16:34.127296+00:00",
+      "elapsed_seconds": 0.16489728610031307,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-eq-full-32.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-eq-mask-32",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "32",
+        "eq-mask"
+      ],
+      "start_utc": "2026-11-26T09:16:34.293018+00:00",
+      "elapsed_seconds": 0.16497658612206578,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-eq-mask-32.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-wrap-32",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "32",
+        "wrap"
+      ],
+      "start_utc": "2026-11-26T09:16:34.458935+00:00",
+      "elapsed_seconds": 0.16479824692942202,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-wrap-32.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-inverse-wrap-32",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "32",
+        "inverse-wrap"
+      ],
+      "start_utc": "2026-11-26T09:16:34.624568+00:00",
+      "elapsed_seconds": 0.16495295497588813,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-inverse-wrap-32.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-eq-full-64",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "64",
+        "eq-full"
+      ],
+      "start_utc": "2026-11-26T09:16:34.790408+00:00",
+      "elapsed_seconds": 0.16485238610766828,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-eq-full-64.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-eq-mask-64",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "64",
+        "eq-mask"
+      ],
+      "start_utc": "2026-11-26T09:16:34.956139+00:00",
+      "elapsed_seconds": 0.16503148502670228,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-eq-mask-64.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-wrap-64",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "64",
+        "wrap"
+      ],
+      "start_utc": "2026-11-26T09:16:35.122038+00:00",
+      "elapsed_seconds": 0.1649534860625863,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-wrap-64.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-WAIT-inverse-wrap-64",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "wait",
+        "64",
+        "inverse-wrap"
+      ],
+      "start_utc": "2026-11-26T09:16:35.287904+00:00",
+      "elapsed_seconds": 0.1647595469839871,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-WAIT-inverse-wrap-64.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D04-kernel-default",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "32",
+        "kernel",
+        "default",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:35.453145+00:00",
+      "elapsed_seconds": 0.1644701089244336,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D04-kernel-default.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D04-kernel-system",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "32",
+        "kernel",
+        "system",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:35.618546+00:00",
+      "elapsed_seconds": 0.16494848602451384,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D04-kernel-system.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D04-d2h-default",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "32",
+        "d2h",
+        "default",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:35.784430+00:00",
+      "elapsed_seconds": 0.16491089505143464,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D04-d2h-default.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D04-d2h-system",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "pub",
+        "32",
+        "d2h",
+        "system",
+        "10",
+        "1048576"
+      ],
+      "start_utc": "2026-11-26T09:16:35.950221+00:00",
+      "elapsed_seconds": 0.1649877061136067,
+      "exit_code": 2,
+      "process_timeout": false,
+      "log": "smoke-D04-d2h-system.log",
+      "log_sha256": "001d03590b08a05257db0cf37cdabd21745616e6fc35366e242831eab0098d5e",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [],
+      "api_errors": [
+        {
+          "operation": "hipExtMallocWithFlags(&host, bytes, hipMallocSignalMemory)",
+          "code": 1,
+          "text": "invalid argument"
+        }
+      ]
+    },
+    {
+      "label": "smoke-D05-h2d-pageable-4096",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "async",
+        "h2d",
+        "pageable",
+        "4096"
+      ],
+      "start_utc": "2026-11-26T09:16:36.116152+00:00",
+      "elapsed_seconds": 0.5656955088488758,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D05-h2d-pageable-4096.log",
+      "log_sha256": "570eaf99af35e24011935816518dc7a56f7a5f55a726075dddb284a58462768a",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D05",
+          "direction": "h2d",
+          "host_memory": "pageable",
+          "bytes": 4096,
+          "repetition": 0,
+          "delay_nominal_ms": 30,
+          "api_host_us": 19.07,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "h2d",
+          "host_memory": "pageable",
+          "bytes": 4096,
+          "repetition": 1,
+          "delay_nominal_ms": 30,
+          "api_host_us": 3.15,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "h2d",
+          "host_memory": "pageable",
+          "bytes": 4096,
+          "repetition": 2,
+          "delay_nominal_ms": 30,
+          "api_host_us": 3.0,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D05-h2d-pinned-4096",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "async",
+        "h2d",
+        "pinned",
+        "4096"
+      ],
+      "start_utc": "2026-11-26T09:16:36.682936+00:00",
+      "elapsed_seconds": 0.3152477680705488,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D05-h2d-pinned-4096.log",
+      "log_sha256": "ad508dcdf943bae6e17fdbb25b7b9950cb479fcf102d981586c3a86f5f348b82",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D05",
+          "direction": "h2d",
+          "host_memory": "pinned_default",
+          "bytes": 4096,
+          "repetition": 0,
+          "delay_nominal_ms": 30,
+          "api_host_us": 18.22,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "h2d",
+          "host_memory": "pinned_default",
+          "bytes": 4096,
+          "repetition": 1,
+          "delay_nominal_ms": 30,
+          "api_host_us": 1.87,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "h2d",
+          "host_memory": "pinned_default",
+          "bytes": 4096,
+          "repetition": 2,
+          "delay_nominal_ms": 30,
+          "api_host_us": 1.59,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D05-d2h-pageable-4096",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "async",
+        "d2h",
+        "pageable",
+        "4096"
+      ],
+      "start_utc": "2026-11-26T09:16:36.999307+00:00",
+      "elapsed_seconds": 0.31527332798577845,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D05-d2h-pageable-4096.log",
+      "log_sha256": "e844f8c89b10e6ac2a8060c53054cad8877f2559c96de21a81bbf0f5fc22aff6",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D05",
+          "direction": "d2h",
+          "host_memory": "pageable",
+          "bytes": 4096,
+          "repetition": 0,
+          "delay_nominal_ms": 30,
+          "api_host_us": 23267.202,
+          "stream_complete_at_return": true,
+          "query_code": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "d2h",
+          "host_memory": "pageable",
+          "bytes": 4096,
+          "repetition": 1,
+          "delay_nominal_ms": 30,
+          "api_host_us": 22015.21,
+          "stream_complete_at_return": true,
+          "query_code": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "d2h",
+          "host_memory": "pageable",
+          "bytes": 4096,
+          "repetition": 2,
+          "delay_nominal_ms": 30,
+          "api_host_us": 22022.22,
+          "stream_complete_at_return": true,
+          "query_code": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D05-d2h-pinned-4096",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "async",
+        "d2h",
+        "pinned",
+        "4096"
+      ],
+      "start_utc": "2026-11-26T09:16:37.315757+00:00",
+      "elapsed_seconds": 0.3153133981395513,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D05-d2h-pinned-4096.log",
+      "log_sha256": "e25fb69e47f76f0c81c771195f937172a0e44a253d77cae3c5ce818183c40f76",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D05",
+          "direction": "d2h",
+          "host_memory": "pinned_default",
+          "bytes": 4096,
+          "repetition": 0,
+          "delay_nominal_ms": 30,
+          "api_host_us": 17.81,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "d2h",
+          "host_memory": "pinned_default",
+          "bytes": 4096,
+          "repetition": 1,
+          "delay_nominal_ms": 30,
+          "api_host_us": 3.74,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D05",
+          "direction": "d2h",
+          "host_memory": "pinned_default",
+          "bytes": 4096,
+          "repetition": 2,
+          "delay_nominal_ms": 30,
+          "api_host_us": 3.91,
+          "stream_complete_at_return": false,
+          "query_code": 600,
+          "bad_words": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D06",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "warp"
+      ],
+      "start_utc": "2026-11-26T09:16:37.632133+00:00",
+      "elapsed_seconds": 0.2150574300903827,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D06.log",
+      "log_sha256": "e63139c0b38bbb7a13e22abcb8c0e5dee9bba798782fd485bf168c20a3f0e7e3",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D06",
+          "warp_size": 32,
+          "ballot_result_bytes": 8,
+          "activemask_result_bytes": 8,
+          "ballot": 1431655765,
+          "activemask": 4294967295,
+          "lane32_default_shuffle": 32,
+          "lane32_width32_shuffle": 32,
+          "bad_lanes": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D07",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "bounds"
+      ],
+      "start_utc": "2026-11-26T09:16:37.848361+00:00",
+      "elapsed_seconds": 0.21516990894451737,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D07.log",
+      "log_sha256": "c8135b52838bd768667f1f405f2020af096cd675de1d833e0a8caaf9edbdf9aa",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D07",
+          "variant": "none",
+          "registers": 2,
+          "max_threads_per_block": 1024,
+          "local_bytes": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D07",
+          "variant": "max256",
+          "registers": 2,
+          "max_threads_per_block": 256,
+          "local_bytes": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D07",
+          "variant": "min2",
+          "registers": 2,
+          "max_threads_per_block": 256,
+          "local_bytes": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D07",
+          "variant": "min4",
+          "registers": 2,
+          "max_threads_per_block": 256,
+          "local_bytes": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    },
+    {
+      "label": "smoke-D08",
+      "command": [
+        "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/doc/hip_cuda_api_semantics/lab/runs/20261126-initial/amd-r3/memop_lab",
+        "cache"
+      ],
+      "start_utc": "2026-11-26T09:16:38.064989+00:00",
+      "elapsed_seconds": 0.2151271691545844,
+      "exit_code": 0,
+      "process_timeout": false,
+      "log": "smoke-D08.log",
+      "log_sha256": "39a60e83ac82c2c248d1399059edc1482d535900651a9564182927f13a6ff3f0",
+      "identities": [
+        {
+          "backend": "hip",
+          "name": "AMD Radeon AI PRO R9700",
+          "pci": "0000:e3:00.0",
+          "runtime_version": 71626385,
+          "driver_api_version": 71626385,
+          "warp_size": 32,
+          "clock_khz": 2350000,
+          "architecture": "gfx1201"
+        }
+      ],
+      "results": [
+        {
+          "case": "D08",
+          "preference": "none",
+          "enum_value": 0,
+          "get_before_code": 0,
+          "set_code": 0,
+          "set_text": "no error",
+          "get_after_code": 0,
+          "reported_value": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D08",
+          "preference": "shared",
+          "enum_value": 1,
+          "get_before_code": 0,
+          "set_code": 0,
+          "set_text": "no error",
+          "get_after_code": 0,
+          "reported_value": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D08",
+          "preference": "l1",
+          "enum_value": 2,
+          "get_before_code": 0,
+          "set_code": 0,
+          "set_text": "no error",
+          "get_after_code": 0,
+          "reported_value": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        },
+        {
+          "case": "D08",
+          "preference": "equal",
+          "enum_value": 3,
+          "get_before_code": 0,
+          "set_code": 0,
+          "set_text": "no error",
+          "get_after_code": 0,
+          "reported_value": 0,
+          "bad_words": 0,
+          "status": "completed_correct"
+        }
+      ],
+      "api_errors": []
+    }
+  ],
+  "loaded_libraries": {
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36",
+    "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "12d49db16881b9505629192231d5b3971e9030b26a326fc2c003e92da7de0c44"
+  },
+  "binary_sha256": "55254993a3b385a6fc28fde2d355e328222fd24b69b2fb845a082fa25cb0ceea",
+  "end_utc": "2026-11-26T09:16:38.281224+00:00"
+}

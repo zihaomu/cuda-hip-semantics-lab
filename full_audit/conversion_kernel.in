@@ -1,0 +1,42 @@
+#ifdef AMD
+#include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <hip/hip_bf16.h>
+#define API(n) hip##n
+#else
+#include <cuda_runtime.h>
+#include <cuda_fp16.h>
+#include <cuda_bf16.h>
+#define API(n) cuda##n
+#endif
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <set>
+#include <string>
+#include <strings.h>
+#include <vector>
+#define TRY(n,...) do{auto rc=API(n)(__VA_ARGS__);if(int(rc)){std::fprintf(stderr,#n " rc=%d\n",int(rc));std::exit(2);}}while(0)
+using U=unsigned long long;
+__global__ void convert(const double* values,unsigned n,U* results){
+    unsigned i=threadIdx.x;if(i>=n)return;double x=values[i];U input=0,output=0;
+    switch(blockIdx.x){
+CASES
+    }
+    unsigned j=2*(blockIdx.x*n+i);results[j]=input;results[j+1]=output;
+}
+int main(int argc,char** argv){
+    int devices;char pci[32];TRY(GetDeviceCount,&devices);TRY(DeviceGetPCIBusId,pci,sizeof(pci),0);
+    if(argc!=3||devices!=1||strcasecmp(pci,argv[1]))return 3;
+    double samples[]={SAMPLES};unsigned n=sizeof(samples)/sizeof(double);
+    U *dev;double* v;std::vector<U> data(2*COUNT*n);
+    TRY(Malloc,&dev,data.size()*sizeof(U));TRY(Malloc,&v,sizeof(samples));
+    TRY(Memcpy,v,samples,sizeof(samples),API(MemcpyHostToDevice));
+    convert<<<COUNT,32>>>(v,n,dev);TRY(GetLastError);TRY(Memcpy,data.data(),dev,data.size()*sizeof(U),API(MemcpyDeviceToHost));
+    TRY(Free,v);TRY(Free,dev);
+    std::ofstream f(argv[2],std::ios::binary);f.write(reinterpret_cast<char*>(data.data()),data.size()*sizeof(U));f.close();if(!f)return 4;
+    std::ifstream m("/proc/self/maps");std::set<std::string> paths;
+    for(std::string s;std::getline(m,s);){auto i=s.find('/');if(i!=s.npos&&(s.find("libcuda")!=s.npos||s.find("libamdhip64")!=s.npos||s.find("libhsa-runtime64")!=s.npos))paths.insert(s.substr(i));}
+    for(auto& s:paths)std::puts(s.c_str());
+}

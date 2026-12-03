@@ -1,0 +1,40 @@
+{
+  "reviewed_utc": "2026-12-03T02:47:20.840946+00:00",
+  "article": "doc/hip_cuda_api_semantics/blog.zh-CN.md",
+  "article_sha256": "96a4941310b796cf11ef706167d6fa6d585119256fab24528a295cced2100a2c",
+  "title": "CUDA 与 HIP：接口映射之外的语义差异",
+  "status": "local complete first draft; not published",
+  "experiment_date": "2026-11-26",
+  "new_gpu_execution": false,
+  "local_links_checked": 21,
+  "official_citation_urls": {
+    "mapping-runtime": "https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html",
+    "cuda-fast-divide": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SINGLE.html",
+    "cuda-stream": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__STREAM.html",
+    "hip-stream": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_management.html",
+    "cuda-sync": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/api-sync-behavior.html",
+    "hip-memory": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/memory_management.html",
+    "cuda-execution": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-runtime-api/group__CUDART__EXECUTION.html",
+    "hip-enums": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/doxygen/html/group___global_defs.html",
+    "hip-language": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_cpp_language_extensions.html",
+    "hip-porting": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_porting_guide.html",
+    "cuda-memop": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__MEMOP.html",
+    "hip-memop": "https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_memory_operations.html",
+    "cuda-write-flags": "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__TYPES.html#group__CUDA__TYPES_1g57787c039734758648d92109c7373141"
+  },
+  "retained_manifest_commands_readonly_checked": 168,
+  "main_claim_checks": {
+    "math_huge_hip_1": true,
+    "math_huge_cuda_0": true,
+    "destroy_hip_completed": true,
+    "destroy_cuda_pending": true,
+    "shared_hip_2k_executed": true,
+    "shared_cuda_2k_rejected": true,
+    "offset_hip_waited": true,
+    "offset_cuda_pending": true
+  },
+  "issues": [],
+  "passed": true,
+  "characters": 10844,
+  "readme_sha256": "078380d3a0d6aa2199448e82ec15edcf2a214ce0cc3bdf9259e4d416be932d60"
+}

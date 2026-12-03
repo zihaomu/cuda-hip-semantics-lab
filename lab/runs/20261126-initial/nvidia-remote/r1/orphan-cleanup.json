@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-11-26T09:14:49.312084+00:00",
+  "reason": "Reap only this lab r1 orphan after stopping its faulty smoke runner; r2 responder implementation completed normally.",
+  "processes": [
+    {
+      "pid": 851423,
+      "argv": [
+        "/home/zihaomu/hip-cuda-api-semantics-lab-20261126/runs/r1/memop_lab",
+        "wait",
+        "64",
+        "eq-mask"
+      ],
+      "signal": "SIGKILL"
+    }
+  ]
+}

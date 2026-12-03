@@ -1,0 +1,50 @@
+{
+  "strict-kernel-event": {
+    "command": [
+      "/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/bin/clang++",
+      "-O2",
+      "-std=c++17",
+      "-pthread",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DHIP_MEMOP_PUBLICATION_STANDALONE=1",
+      "-x",
+      "hip",
+      "--offload-arch=gfx1201",
+      "--rocm-device-lib-path=/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib/llvm/amdgcn/bitcode",
+      "--hip-path=/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-rootcause-20261023/sdk-shim",
+      "-I/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/include",
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/src/strict-kernel-event.cpp",
+      "-L/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib",
+      "-Wl,-rpath,/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib",
+      "-l:libamdhip64.so.7",
+      "-ldl",
+      "-o",
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-kernel-event"
+    ],
+    "exit_code": 0,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "source_sha256": "12ae5d87065c798ec3a00df11bd6ae09118c67de7b7d580ef289a0e02de0a97d",
+    "binary_sha256": "18fdfe597b5a839a20add4d442d6806769a288cc87ac0418da804b0618614b97"
+  },
+  "strict-d2h-event": {
+    "command": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-pthread",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-I/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/include",
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/src/strict-d2h-event.cpp",
+      "-L/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib",
+      "-Wl,-rpath,/opt/venv/lib/python3.13/site-packages/_rocm_sdk_core/lib",
+      "-l:libamdhip64.so.7",
+      "-ldl",
+      "-o",
+      "/home/zihaomu/zihaomu_workspace/rocm-systems_workspace/romc-systems/publication-event-20261027/bin/strict-d2h-event"
+    ],
+    "exit_code": 0,
+    "image": "sha256:a79c374ab2bc93c0e4358da6c7bda5cb84cf1308e8aff74fc99fc95c511cbd03",
+    "source_sha256": "c8168ea814af1db8721a82bf87239ff6c148edec19e72985d1b411e1a2d6db84",
+    "binary_sha256": "ba058ea6f0c3be0146dddc292bb0c7526765a5a28737b8be16396dd69b68ae54"
+  }
+}
