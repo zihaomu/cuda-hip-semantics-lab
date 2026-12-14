@@ -1,6 +1,8 @@
-# 重复运行
+# Reproducing the experiments
 
-先确认设备空闲及共享预约，选择唯一 PCI/UUID。以下是本次使用的入口；重复执行要更换 `--out`，runner 拒绝覆盖既有日志。实际命令也保存在 manifest。
+**English** · [简体中文](REPRODUCE.zh-CN.md)
+
+Check that the device is idle and reserved for you. Select a single PCI/UUID. The commands below were used here. Change `--out` for each run because the runner protects existing logs. Manifests retain actual commands.
 
 ## AMD
 
@@ -12,13 +14,13 @@ HIP_VISIBLE_DEVICES=4 /home/zihaomu/zihaomu_workspace/rocm10-launch.sh \
     --pci 0000:e3:00.0 --out runs/my-new-run/amd --only all
 ```
 
-这里 4 是 **KFD discovery ordinal**，对应 PCI `0000:e3:00.0`，不是 PCI 排序的 SMI index；后者为 7。程序实际 PCI 不符会在任何测试 kernel 运行前退出。
+Here 4 is the **KFD discovery ordinal** for PCI `0000:e3:00.0`. Its PCI-sorted SMI index is 7. A PCI mismatch aborts before any test kernel runs.
 
-公共 launcher 核对固定 image/profile。pip SDK 若缺少编译发现路径和无版本开发链接，runner 只在输出目录下建立 `sdk/` symlink overlay；实际加载库仍为锁定 package。不要修改宿主 SDK 或用另一个 HIP runtime 冒充这个环境。
+The launcher checks the pinned image and profile. If the pip SDK lacks discovery paths or unversioned development links, the runner creates an `sdk/` symlink overlay only in the output directory. The loaded libraries still come from the pinned package. Leave the host SDK intact and use the specified runtime.
 
 ## NVIDIA
 
-将本 lab 的 `src/`、`scripts/` 复制到远端自己的新目录，再在远端执行：
+Copy `src/` and `scripts/` into your own fresh remote directory and run there.
 
 ```bash
 cd /home/zihaomu/hip-cuda-api-semantics-lab-20261126
@@ -29,16 +31,16 @@ python3 -u scripts/run_suite.py \
   --pci 0000:81:00.0 --out runs/my-new-run --only all
 ```
 
-实际 SSH 入口为 `nvidia-5090x2`。不是使用十月归档的 CUDA 13.0 二进制；不要混用结果版本。
+We used SSH alias `nvidia-5090x2`. Keep these results separate from the October CUDA 13.0 binaries.
 
-`--only D03` 可单独复核 WAIT 比较；支持 D01–D08 的逗号分隔选择。`--only smoke` 将发布轮数减为 10，并减少部分配置，不能替代正式矩阵。
+`--only D03` rechecks WAIT comparisons. Use comma-separated IDs from D01–D08. `--only smoke` reduces publication to 10 rounds and omits some configurations. Use the full matrix for formal results.
 
-## 不用 GPU 的结果审计
+## CPU-only result audit
 
 ```bash
 python3 scripts/summarize.py runs/20261126-initial
 ```
 
-审计检查四个正式 manifest 的源码快照、二进制和全部日志 hash，比较两端同源性，分开统计自然 WAIT 与解锁，以及解析 LLVM IR / PTX。它不运行 GPU，也不能把单机观察升级为跨硬件规范保证。
+The audit checks source snapshots, binaries and all log hashes for four formal manifests, compares source identity, separates natural WAIT from release and reads LLVM IR/PTX. It runs no GPU work and cannot establish cross-device guarantees.
 
-每个进程最长 30 秒；WAIT 在提交前启动 CPU responder 并预热 completion kernel，100 ms 后诊断解锁，再保留 2 秒回收窗口；publication 的 CPU observer 也有停止标记和超时。runner 收到 SIGTERM 时会清理自己的子进程组。不得设置 `GPU_STREAMOPS_CP_WAIT=1`。
+Limit each process to 30 seconds. Before WAIT submission, warm up the completion kernel and start the CPU responder. Release diagnostically after 100 ms and allow two seconds for cleanup. The publication observer also has a stop flag and timeout. On SIGTERM the runner cleans up its own child process group. Leave `GPU_STREAMOPS_CP_WAIT=1` disabled.

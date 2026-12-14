@@ -1,5 +1,7 @@
 # CUDA 与 HIP：接口映射之外的语义差异
 
+[English](blog.md) · **简体中文**
+
 2026-12-03 移植示例版 · 差异对照采集于 11 月 26 日，示例验证见文末
 
 把 CUDA 程序移植到 HIP，最容易看见的变化往往是名字：头文件换成 `hip/hip_runtime.h`，`cudaMalloc` 换成 `hipMalloc`，stream、event 和 kernel 的调用形式也很熟悉。AMD 的 HIPIFY 还提供了[官方 API 对应表][mapping-runtime]，帮助开发者完成这一步。
@@ -12,7 +14,7 @@
 
 ## 我们比较了什么
 
-后续核查覆盖 HIPIFY 10.1 的 13 张官方表。举一个和同步无关、只需一行代码的例子：对精确可表示的 half 值 `1.5`，`__half2int_rn(h)` 在 RTX 5090 上返回 `2`，在 R9700 上返回 `1`。如果程序需要 ties-to-even，在 HIP 设备端可以写 `__float2int_rn(__half2float(h))`。half 能精确扩展成 float。这种写法在所有 63,488 个有限 half 位型上都与原生 CUDA 和独立整数舍入参考一致。[舍入实验与全部接口对照](full_audit/README.md)
+后续核查覆盖 HIPIFY 10.1 的 13 张官方表。举一个和同步无关、只需一行代码的例子：对精确可表示的 half 值 `1.5`，`__half2int_rn(h)` 在 RTX 5090 上返回 `2`，在 R9700 上返回 `1`。如果程序需要 ties-to-even，在 HIP 设备端可以写 `__float2int_rn(__half2float(h))`。half 能精确扩展成 float。这种写法在所有 63,488 个有限 half 位型上都与原生 CUDA 和独立整数舍入参考一致。[舍入实验与全部接口对照](full_audit/README.zh-CN.md)
 
 | 项目 | AMD 环境 | NVIDIA 环境 |
 |---|---|---|
@@ -24,9 +26,9 @@
 
 本文的数值和行为观察属于这两个环境。引用的官方资料主要固定到 HIP `docs-10.1.0` 与 CUDA `archive/13.0.0`；**文档版本和实际 CUDA 13.4 工具链分别标注**，不把这组实验称为所有版本或“最新主线”的统一结论。
 
-实验保留了命令、源码快照、二进制 SHA256、实际加载的 HIP/CUDA DSO 路径及 hash，以及原始退出码。我们还检查最终数据，避免只靠 API 返回成功或一段计时就宣布通过。完整材料见[第一轮报告](lab/RESULTS.md)、[第二轮报告](lab/ADDITIONAL_RESULTS.md)及[复现入口](lab/REPRODUCE.md)。
+实验保留了命令、源码快照、二进制 SHA256、实际加载的 HIP/CUDA DSO 路径及 hash，以及原始退出码。我们还检查最终数据，避免只靠 API 返回成功或一段计时就宣布通过。完整材料见[第一轮报告](lab/RESULTS.zh-CN.md)、[第二轮报告](lab/ADDITIONAL_RESULTS.zh-CN.md)及[复现入口](lab/REPRODUCE.zh-CN.md)。
 
-从 CUDA 迁移时，可以按案例编号找代码。下文的 `HIP(call)` 会检查返回码，调用失败时停止示例。文中节选沿用完整程序的变量名。读者可以先编译示例，再把对应片段放进自己的 stream、分配器或 kernel 提交路径。[16 项移植索引与运行命令](porting/README.md) · [HIP 完整程序](porting/examples.hip) · [可复用函数](porting/recipes.hpp)
+从 CUDA 迁移时，可以按案例编号找代码。下文的 `HIP(call)` 会检查返回码，调用失败时停止示例。文中节选沿用完整程序的变量名。读者可以先编译示例，再把对应片段放进自己的 stream、分配器或 kernel 提交路径。[16 项移植索引与运行命令](porting/README.zh-CN.md) · [HIP 完整程序](porting/examples.hip) · [可复用函数](porting/recipes.hpp)
 
 ## 同名的快速除法，可以分别得到 1 和 0
 
@@ -294,7 +296,7 @@ HIP(hipStreamWaitValue64(s, signal, 1, hipStreamWaitValueEq, UINT64_MAX));
 
 CUDA 对正常 WRITE 的前置 stream 范围 fence，在 [WRITE flags 文档][cuda-write-flags]中有说明；所核对的 HIP 对应页描述前序命令执行完成后的顺序，没有给出同等表述。名称映射与实验差异，仍不足以单独证明某层违反已有 HIP 契约。
 
-应用最终采用了显式交接方案。库层提案的讨论和关闭记录保留在[原博客](case-studies/stream-memop/blog.zh-CN.md)与[memop 专题](memop_publication.md)。本文不重新判定固件、driver 或 CLR 的唯一责任，而是把这个经历放回更一般的移植问题：应用依赖的保证，需要明确写出来。
+应用最终采用了显式交接方案。库层提案的讨论和关闭记录保留在[原博客](case-studies/stream-memop/blog.zh-CN.md)与[memop 专题](memop_publication.zh-CN.md)。本文不重新判定固件、driver 或 CLR 的唯一责任，而是把这个经历放回更一般的移植问题：应用依赖的保证，需要明确写出来。
 
 <a id="d01"></a>
 <a id="d04"></a>
@@ -350,7 +352,7 @@ std::memcpy(output, stage, bytes);
 HIP(hipHostFree(stage));
 ```
 
-流水线可为每个在途槽保留一份 staging，并在该槽的最后一次传输后记录完成 event，准备复用时才等待。若调用方只要同步 D2H，直接 `hipMemcpy(output, device, bytes, hipMemcpyDeviceToHost)`，同时确保源数据的生产工作已经完成。pinned 内存使重叠成为可能，实际重叠还取决于目标设备和任务。[实测 pinned/pageable 对照](lab/RESULTS.md) · [完整的 pinned 往返](porting/examples.hip) · [CUDA 同步行为][cuda-sync]
+流水线可为每个在途槽保留一份 staging，并在该槽的最后一次传输后记录完成 event，准备复用时才等待。若调用方只要同步 D2H，直接 `hipMemcpy(output, device, bytes, hipMemcpyDeviceToHost)`，同时确保源数据的生产工作已经完成。pinned 内存使重叠成为可能，实际重叠还取决于目标设备和任务。[实测 pinned/pageable 对照](lab/RESULTS.zh-CN.md) · [完整的 pinned 往返](porting/examples.hip) · [CUDA 同步行为][cuda-sync]
 
 <a id="d11"></a>
 
@@ -369,7 +371,7 @@ else {
 }
 ```
 
-若另一个 stream 消费该指针，消费者先等待分配/生产完成 event，释放所在 stream 再用 `hipStreamWaitEvent` 等待最后一个消费者的完成 event。所有使用都要先于释放。若 CUDA 原代码把 free 当成全设备同步点，应在真正要求全设备完成的位置显式调用 `hipDeviceSynchronize()`。[同 stream 的完整分配与释放](porting/examples.hip) · [两端 Free 的对照条件](lab/ADDITIONAL_RESULTS.md) · [HIP 流顺序分配器](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_runtime_api/memory_management/stream_ordered_allocator.html)
+若另一个 stream 消费该指针，消费者先等待分配/生产完成 event，释放所在 stream 再用 `hipStreamWaitEvent` 等待最后一个消费者的完成 event。所有使用都要先于释放。若 CUDA 原代码把 free 当成全设备同步点，应在真正要求全设备完成的位置显式调用 `hipDeviceSynchronize()`。[同 stream 的完整分配与释放](porting/examples.hip) · [两端 Free 的对照条件](lab/ADDITIONAL_RESULTS.zh-CN.md) · [HIP 流顺序分配器](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_runtime_api/memory_management/stream_ordered_allocator.html)
 
 <a id="d13"></a>
 
@@ -382,7 +384,7 @@ HIP(hipHostGetDevicePointer(reinterpret_cast<void**>(&gpu), host, 0));
 // kernel 使用 gpu，CPU 使用 host。在相应完成点之后读 host，最后 hipHostFree(host)。
 ```
 
-已有 pageable 输入若不能更换分配方式，可采用 D05 的 staging 加显式 H2D/D2H。确实依赖 HMM/pageable direct access 的应用需单独验证设备、操作系统和内存条件。这里实际验证了显式映射后的 GPU 写与 CPU 读。[完整的 mapped 写回](porting/examples.hip) · [两端指针属性对照](lab/ADDITIONAL_RESULTS.md)
+已有 pageable 输入若不能更换分配方式，可采用 D05 的 staging 加显式 H2D/D2H。确实依赖 HMM/pageable direct access 的应用需单独验证设备、操作系统和内存条件。这里实际验证了显式映射后的 GPU 写与 CPU 读。[完整的 mapped 写回](porting/examples.hip) · [两端指针属性对照](lab/ADDITIONAL_RESULTS.zh-CN.md)
 
 <a id="d08"></a>
 
@@ -448,13 +450,13 @@ HIP(hipStreamCreateWithPriority(&urgent, hipStreamNonBlocking, greatest));
 ## 资料与复现
 
 - 本文为 16 个实验主题选取了 [47 条 CUDA → HIP 对应记录](api_pairs.csv)，涵盖 46 条函数映射和 1 条语言限定符对应关系。官方清单更广，仅 HIPIFY 10.1 Runtime 表的 Memory Management 一节就有 60 行列出 HIP 对应名称。[官方 Runtime 表][mapping-runtime]
-- [第一轮 D01–D08](lab/RESULTS.md)：发布、WAIT、event、Async、warp、launch bounds、cache。
-- [第二轮 D09–D16](lab/ADDITIONAL_RESULTS.md)：Memset、资源销毁、Free、limits、指针、shared 配置、priority、快速除法。
-- [可编译探针](lab/src/additional_lab.cpp)、[构建与运行脚本](lab/scripts/run_suite.py)、[复现步骤](lab/REPRODUCE.md)。
+- [第一轮 D01–D08](lab/RESULTS.zh-CN.md)：发布、WAIT、event、Async、warp、launch bounds、cache。
+- [第二轮 D09–D16](lab/ADDITIONAL_RESULTS.zh-CN.md)：Memset、资源销毁、Free、limits、指针、shared 配置、priority、快速除法。
+- [可编译探针](lab/src/additional_lab.cpp)、[构建与运行脚本](lab/scripts/run_suite.py)、[复现步骤](lab/REPRODUCE.zh-CN.md)。
 - [第一轮原始结果](lab/runs/20261126-initial/comparison.json)与[第二轮原始结果](lab/runs/20261126-additional/comparison.json)，以及各自的 [audit](lab/runs/20261126-initial/audit.json) / [audit](lab/runs/20261126-additional/audit.json)。
-- [官方资料索引](sources.md)及[第二轮官方页面获取信息](lab/runs/20261126-additional/official-docs.json)。
+- [官方资料索引](sources.zh-CN.md)及[第二轮官方页面获取信息](lab/runs/20261126-additional/official-docs.json)。
 
-11 月 26 日的实验测量原始行为。12 月 3 日又在原包 HIP 的 R9700 上编译并运行了迁移示例，在 RTX 5090 上运行了原生 CUDA 快速除法作参照。Graph 的示例引用此前的独立验证，wave64 和应用吞吐仍需在对应目标上测量。正文中的时间只用于说明相应条件下的返回行为。[移植示例逐项结果与复现命令](porting/README.md)
+11 月 26 日的实验测量原始行为。12 月 3 日又在原包 HIP 的 R9700 上编译并运行了迁移示例，在 RTX 5090 上运行了原生 CUDA 快速除法作参照。Graph 的示例引用此前的独立验证，wave64 和应用吞吐仍需在对应目标上测量。正文中的时间只用于说明相应条件下的返回行为。[移植示例逐项结果与复现命令](porting/README.zh-CN.md)
 
 [mapping-runtime]: https://rocm.docs.amd.com/projects/HIPIFY/en/docs-10.1.0/reference/tables/CUDA_Runtime_API_functions_supported_by_HIP.html
 [cuda-fast-divide]: https://docs.nvidia.com/cuda/archive/13.0.0/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SINGLE.html

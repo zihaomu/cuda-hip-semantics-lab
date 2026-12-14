@@ -1,5 +1,7 @@
 # GPU 已经通知，CPU 为什么还读到旧数据？一次 HIP/CUDA 内存交接的排查与写法
 
+[English](blog.md) · **简体中文**
+
 > 2026-11-05更新：库提案 #13877 已由作者关闭、未合入，[关闭回复](https://github.com/ROCm/rocm-systems/pull/13877#issuecomment-6646606759)确认按当前HIP契约选择应用侧显式发布。下文11-04的open状态属于当时快照；实验结果及技术建议保留。
 
 2026-11-04 · 独立复现数据采集于 2026-10-27；应用落地状态核对到 2026-11-04。
@@ -140,7 +142,7 @@ RESULT {"width":64,"bytes":1048576,"iterations":2000,"checked":2000,"bad_before_
 
 Graph 也能保留这个差异。HIP 的 eager、原生 capture、显式 Graph 三组共15000轮，未加 event 时14991轮出现旧数据；加 event 后0/15000。另一个严格 D2H→通知→CPU计算→结果回传程序，四种提交模式合计20000个任务，无 event 时16789个任务的 CPU 输入和对应 GPU 输出错误，加 event 后均为0。输入/输出错误是同一批任务，不能相加算成33578个任务。
 
-CUDA 的5000轮独立对照只有 Eager kernel producer，不能把它写成“CUDA 的所有 D2H/Graph 模式也验证过”。完整分组见[数据说明](evidence/README.md)。
+CUDA 的5000轮独立对照只有 Eager kernel producer，不能把它写成“CUDA 的所有 D2H/Graph 模式也验证过”。完整分组见[数据说明](evidence/README.zh-CN.md)。
 
 ## 4. API 名字相近，文档里的承诺不同
 
@@ -276,7 +278,7 @@ KernelIO 的收益还有合并多次小复制、跳过没有 CPU route 的任务
 
 ## 9. 怎样复现和迁移
 
-本目录包含原始 C++ 源码、原始日志、实际运行库身份和离线核对脚本。[复现指南](reproduce.md)给出 build/run 命令，分别记录退出码、超时和加载 DSO；失败控制组返回非零，不能记成通过。
+本目录包含原始 C++ 源码、原始日志、实际运行库身份和离线核对脚本。[复现指南](reproduce.zh-CN.md)给出 build/run 命令，分别记录退出码、超时和加载 DSO；失败控制组返回非零，不能记成通过。
 
 迁移 CPU/GPU 交接时，我会先做这几件事：
 
@@ -290,6 +292,6 @@ KernelIO 的收益还有合并多次小复制、跳过没有 CPU route 的任务
 
 ---
 
-资料入口：[官方文档与固定源码索引](references.md) · [数据范围、版本与 SHA256](evidence/README.md) · [原始 CUDA/HIP 源码](code/README.md)
+资料入口：[官方文档与固定源码索引](references.zh-CN.md) · [数据范围、版本与 SHA256](evidence/README.zh-CN.md) · [原始 CUDA/HIP 源码](code/README.zh-CN.md)
 
 本文没有新增 GPU 测量，没有发布私下沟通内容，也没有将未合入库候选描述成已部署修复。关于当前生产栈的结论，应以它实际使用的版本、内存配置和重新验证结果为准。

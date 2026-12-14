@@ -1,102 +1,106 @@
-# 同类接口的不同细节：八项官方文档核对
+# Eight API comparisons from the official documentation
 
-本页保留首轮 D01–D08。用户要求的更广范围已在[第二轮 D09–D16](lab/ADDITIONAL_RESULTS.md)完成实测，覆盖与 WRITE 发布独立的内存、生命周期、配置和数值场景。
+**English** · [简体中文](semantic_cases.zh-CN.md)
 
-核对版本见[README](README.md)，对应函数逐项见 [CSV](api_pairs.csv)。本页把事实、从文档得到的推论和待验证项分开；“文档不同”不自动等于“实现有 bug”。
+This page covers D01–D08. [Round two, D09–D16](lab/ADDITIONAL_RESULTS.md) extends the tests to memory, lifetime, configuration and numerical behavior independent of WRITE publication.
 
-2026-11-26 实测更新：已按每类设计并运行独立探针，结果见 [lab/RESULTS.md](lab/RESULTS.md)。实际比较版本为 R9700/HIP 7.16.26385 与 RTX 5090/CUDA 13.4.92，与这里 CUDA 13.0 的文档基准分开标注。
+The [README](README.md) lists versions and the [CSV](api_pairs.csv) lists mappings. Each comparison distinguishes documented facts, inferences and open questions. A wording difference alone cannot establish an implementation bug.
 
-## D01：WRITE——执行完成和对 CPU 发布数据不是同一句保证
+Hardware update, 2026-11-26. We designed and ran separate probes for each category. See [lab/RESULTS.md](lab/RESULTS.md). The actual R9700/HIP 7.16.26385 and RTX 5090/CUDA 13.4.92 tests are labeled separately from the CUDA 13.0 documentation baseline.
 
-**对应**：`cuStreamWriteValue32/64` → `hipStreamWriteValue32/64`。
+## D01 — WRITE, execution completion and publication to the CPU
 
-CUDA 的 [WRITE flags][C2] 明确描述正常 WRITE 前有 stream 范围的内存 fence；旧接口的 no-memory-barrier flag 可放松它，该 flag 在 v2 不支持。HIP 的 [WRITE 页面][H1]描述前序命令执行完成后才执行 WRITE，并将 flags 标为保留/当前忽略。对照的 [HIP 7.17 页面][H2]仍采用这类表述。
+**Mapping** — `cuStreamWriteValue32/64` → `hipStreamWriteValue32/64`.
 
-**差别定位**：这是发布保证的文案不对称。CPU 看见通知后能否立即读取先前 payload，不能只靠“同 stream 有序”或 API 名称对应推导。它也不证明 HIP 绝不提供这种行为。完整论证及历史实验边界见 [memop 专题](memop_publication.md)。
+CUDA [WRITE flags][C2] specify a stream-scoped memory fence before ordinary WRITE. The legacy no-memory-barrier flag relaxes this and is unavailable in v2. HIP's [WRITE page][H1] describes execution after prior commands finish, with flags reserved or currently ignored. [HIP 7.17][H2] uses similar wording.
 
-实测：本轮 1 MiB kernel→默认 WRITE 在 R9700 的 32/64 位各 300/300 次快照不符，5090 各 0/300；同步后均正确。单次 D2H 变体在两端均 0/600，不把它和历史多次 D2H/Graph 协议混为一谈。
+**Implication** — Publication guarantees differ in the text. Stream order and mapped names alone cannot establish that a CPU observing notification can immediately read earlier data. HIP may still provide that behavior. See the [memop analysis](memop_publication.md) for the argument and historical limits.
 
-## D02：WAIT——多一个 mask，并且合法等待地址不同
+With 1 MiB kernel → default WRITE, both 32- and 64-bit snapshots mismatched in 300/300 trials each on R9700 and 0/300 each on 5090. All were correct after synchronization. The single D2H variant had 0/600 mismatches on each platform and is separate from historical multi-copy D2H and Graph protocols.
 
-**对应**：`cuStreamWaitValue32/64` → `hipStreamWaitValue32/64`。
+## D02 — WAIT adds a mask and changes eligible addresses
 
-HIP 的 [WAIT 说明][H1]有额外 mask 参数，默认全位；等待地址要求使用 `hipMallocSignalMemory` 分配的内存。CUDA 的 [WAIT 接口][C1]没有这个独立 mask 参数；文档使用 device address，注册 host memory 时要获取 device pointer，并排除 managed memory。
+**Mapping** — `cuStreamWaitValue32/64` → `hipStreamWaitValue32/64`.
 
-若内存字为 `0xA5000007`、目标为 `7`，HIP 的 EQ 配合 `mask=0xff` 可以只检查低位。把它改成 CUDA 的 EQ(value=7) 会比较完整字，不是同一条件。本轮已对两宽度实测：HIP 自然完成；CUDA 全字 EQ 未完成，诊断改写为 7 后回收。另有编译探针确认额外 mask 参数只被 HIP 接受。
+HIP [WAIT][H1] adds a mask defaulting to all bits and requires wait memory allocated with `hipMallocSignalMemory`. CUDA [WAIT][C1] has no separate mask. It uses a device address, requires the device pointer for registered host memory and excludes managed memory.
 
-**影响**：共用通知结构时，应有各自合法的 allocator 和地址转换；不能把 HIP 的 mask 当作 CUDA flags，也不能认为所有 GPU 可访问地址都适合 HIP WAIT。WRITE 的地址条件也不应被擅自缩成与 WAIT 完全相同。
+With memory `0xA5000007` and target `7`, HIP EQ with `mask=0xff` compares the low bits. CUDA EQ(value=7) compares the entire word. At both widths, HIP completed naturally. CUDA remained pending until a diagnostic write of 7 allowed cleanup. Only HIP compiled the extra mask argument.
 
-## D03：GTE——循环序号比较与普通大小比较的文档不同
+**Implication** — Give shared notification structures backend-specific allocators and address conversions. A HIP mask cannot serve as CUDA flags. GPU accessibility alone is insufficient for HIP WAIT. Check WRITE eligibility independently.
 
-CUDA [WAIT 文档][C1]明确把默认条件定义为固定位宽差值的有符号非负判断，即循环意义上的 GTE。HIP [页面][H1]写为掩码后的值与目标进行大小比较，没有给出相同的循环序号说明。
+## D03 — GTE and wrapping sequence numbers
 
-只按两边公式解读，32 位 `current=0`、`target=0xffffffff`、全位 mask：
+CUDA [WAIT][C1] defines the default condition as a nonnegative signed interpretation of a fixed-width difference, a cyclic GTE. HIP [WAIT][H1] compares a masked value with the target without the same cyclic explanation.
+
+Consider 32-bit `current=0`, `target=0xffffffff` and an all-bits mask.
 
 ```text
-CUDA：差值按 32 位回绕为 1，有符号解释仍为 1，条件满足。
-HIP 页面公式的普通无符号解读：0 >= 0xffffffff，条件不满足。
+CUDA wraps the difference to 1. Signed 1 is nonnegative, so the condition holds.
+Ordinary unsigned reading of the HIP formula gives 0 >= 0xffffffff, which is false.
 ```
 
-**结论强度更新**：初稿只有公式推演；本轮两宽度实测已确认 `0/max`、`max/0` 及半区间边界的行为不同。24 条平台/宽度观察全部与上述两种公式吻合。没有把诊断解锁后的完成算成自然完成。其他版本、Graph/batch 及 ASIC 仍需分别核对。
+**Updated evidence** — The draft inferred this from formulas. Tests at both widths now confirm differences at `0/max`, `max/0` and half-range boundaries. All 24 platform/width observations matched these two formulas. Diagnostic releases were excluded from natural completions. Check other versions, Graph/batch use and ASICs separately.
 
-移植带代数的通知协议时，应写明回绕和最大在途距离；不要把普通整数 `>=` 当成循环序号比较。EQ 协议也必须明确 epoch 的复用规则。
+For generation-based notifications, define wraparound and maximum outstanding distance. Ordinary `>=` cannot stand in for cyclic comparison. Define epoch reuse for EQ as well.
 
-## D04：event——HIP 有 scope 扩展，默认值文档还存在冲突
+<a id="d04"></a>
 
-**对应**：`cudaEventCreateWithFlags` → `hipEventCreateWithFlags`。
+## D04 — HIP event scope extensions and conflicting defaults
 
-[HIP flags 定义][H4]提供 `hipEventReleaseToSystem`、`hipEventReleaseToDevice` 和 `hipEventDisableSystemFence`。前两项在 CUDA 平台被文档标为无操作；这不是两个可直接替换成同名 CUDA flag 的枚举值。[CUDA event 文档][C5]应按其自己列出的 flags 使用。
+**Mapping** — `cudaEventCreateWithFlags` → `hipEventCreateWithFlags`.
 
-同一个 HIP 7.16 文档集还有需要警惕的不一致：
+[HIP flags][H4] include `hipEventReleaseToSystem`, `hipEventReleaseToDevice` and `hipEventDisableSystemFence`. The first two are documented no-ops on CUDA platforms. Use the specific flags listed in [CUDA event documentation][C5].
 
-| HIP 官方页面 | 描述 |
+Two descriptions in the same HIP 7.16 documentation set need clarification.
+
+| Official HIP page | Description |
 |---|---|
-| [Coherence control][H3] | 默认 recorded event 使用 device scope；需要 system scope 时可显式选择 |
-| [Event management][H5] / [Global definitions][H4] | 提供关闭 system fence 的 flag，并描述关闭后 host/其他设备可见性风险 |
+| [Coherence control][H3] | A recorded event defaults to device scope. System scope can be selected explicitly |
+| [Event management][H5] / [Global definitions][H4] | A flag disables the system fence, with visibility risks for hosts and other devices |
 
-**不能据此断言所有版本默认 event 都缺少 system fence。** 本轮 mapped+coherent kernel 实验中，默认 scope、显式 system 和 device event 均 0/300 错误，关闭 system fence 为 300/300。这里所有 event 带 DisableTiming，未测 flags 完全为 0 或 coarse-grained payload，也不能由通过反推精确物理 scope。默认契约仍需结合版本实现或维护者澄清。对于显式发布设计，创建时明确要求 system release，同时核对实际执行、capture 保留和生命周期，表意更清楚。
+**Default-event behavior across versions remains open.** In our mapped+coherent kernel test, default scope, explicit system and device events each had 0/300 errors. Disabling the system fence gave 300/300. All used DisableTiming. We tested neither zero flags nor coarse-grained payloads. Passing results cannot identify precise physical scope. Consult the version's implementation or maintainers. When designing explicit publication, request system release at creation and check actual execution, capture retention and lifetime.
 
-HIP 的 [coherence 指南][H3]还区分 fine-/coarse-grained memory：不能把 pinned、mapped、coherent 当成同一个属性。其 host 分配默认值表与脚注也不完全直观，应结合 flags/环境条件阅读；不能只摘表格里的 Default 一行判断。
+HIP's [coherence guide][H3] distinguishes fine- and coarse-grained memory. Pinned, mapped and coherent describe different properties. Read the default host allocation table with its footnotes, flags and environment settings.
 
-## D05：MemcpyAsync——host 是否阻塞，双方承诺的表述不同
+## D05 — MemcpyAsync and host blocking
 
-**对应**：`cudaMemcpyAsync` → `hipMemcpyAsync`。
+**Mapping** — `cudaMemcpyAsync` → `hipMemcpyAsync`.
 
-对于 host 端涉及 pageable memory 的传输，CUDA 的 [API synchronization behavior][C3]保留了可能对 host 同步、可能进行 staging 的空间。HIP 的 [hipMemcpyAsync 说明][H6]写未 pinned 时同步执行，并建议用 `hipHostMalloc` 实现异步传输。
+For pageable host transfers, CUDA's [API synchronization behavior][C3] allows host synchronization or staging. The [hipMemcpyAsync documentation][H6] describes synchronous execution for unpinned memory and recommends `hipHostMalloc` for asynchronous transfers.
 
-**这是文档允许行为的差别，不是“CUDA pageable 一定异步、HIP 一定慢”。** pinned 传输也不等于通知已发布，更不等于 CPU 可以在没有正确交接的情况下读取目标。可移植程序应使用合适的 host 内存、保持源/目标生命周期，并用明确完成条件判断可读取的时机。
+**These descriptions allow different behavior.** They predict neither guaranteed CUDA asynchrony nor slower HIP. Pinned transfers still require a publication and handoff protocol. Use suitable host allocations, keep both buffers alive and define when the CPU may read the result.
 
-实测进一步限制了文档的简单解读：两端 4 KiB pageable H2D 都微秒级返回且 stream 未完成；8 MiB 时 HIP 返回已完成、CUDA 返回仍未完成；pageable D2H 两端都等待完成。不能把 HIP 的未 pinned 同步说明当成所有方向/大小的实际 host 完成保证，详见 lab 原始计时和数据校验。
+Both 4 KiB pageable H2D calls returned in microseconds while the stream was pending. At 8 MiB, HIP was complete on return and CUDA remained pending. Both pageable D2H calls waited. The unpinned HIP description alone cannot guarantee completion at host return for every size and direction. See raw lab timings and data checks.
 
-## D06：ballot / shuffle——函数同名，掩码和 warp 宽度不能硬编码
+## D06 — Ballot, shuffle and mask widths
 
-HIP [语言扩展][H7]的 ballot/active mask 使用 64 位结果；CUDA [warp vote][C4-vote]为 32 位。`__ballot_sync` 的参与 mask 类型也不同。用 32 位变量接收 HIP 结果可能丢掉高位，之后的 popcount/位移也要匹配宽度。
+HIP [language extensions][H7] use 64-bit ballot and active masks. CUDA [warp votes][C4-vote] use 32 bits. Participation mask types for `__ballot_sync` also differ. A 32-bit variable can lose upper HIP bits. Match popcount and shift widths as well.
 
-两边 shuffle 文档的默认参数**都是 `warpSize`**，不是两种不同的参数定义。但 CUDA 的 warp 是 32 lane，HIP AMD 目标可能是 32 或 64 lane；默认实际分组可能不同。不能把这件事表述为“所有 AMD 都是 64”，R9700 的情况也不能替代 CDNA。依据：[HIP shuffle][H7-shuffle]、[CUDA shuffle][C4-shuffle]、[AMD porting guide][H8]。
+Both shuffle interfaces default to **`warpSize`**. CUDA uses 32 lanes while HIP AMD targets may use 32 or 64. Actual grouping can change. R9700 cannot stand in for CDNA. See [HIP shuffle][H7-shuffle], [CUDA shuffle][C4-shuffle] and the [AMD porting guide][H8].
 
-例如，逻辑上要求 32 lane 的子组，迁移时应明确其 width，并为当前实际参与线程构造合法 mask；不能简单把 `0xffffffff` 视为任何 HIP 目标的完整 warp。实测两卡均为 wave32，HIP ballot/activemask 类型 8 字节、CUDA 4 字节；默认 shuffle 在这两张卡上没有分组差异，未测 wave64。
+For a logical 32-lane subgroup, specify the width and construct a legal mask for actual participants. `0xffffffff` is insufficient as a universal full-warp mask. Both tested cards used wave32. HIP ballot/activemask types were 8 bytes and CUDA types 4. Default shuffle grouping matched. Wave64 remains untested.
 
-## D07：launch bounds——相同写法，第二参数的单位不同
+## D07 — Launch bounds use different units for the second argument
 
-这是语言限定符，不是 host API。CUDA [Launch Bounds][C4-launch]的第二参数是期望的每 SM 最小驻留 block 数。AMD [移植指南][H8-launch]明确要求将其换算成 HIP 的每 execution unit 最小 warp 数，换算受目标 CU/WGP 配置和 warpSize 影响。
+This is a language qualifier. CUDA [Launch Bounds][C4-launch] specifies a minimum number of resident blocks per SM. The AMD [porting guide][H8-launch] calls for conversion to minimum warps per execution unit, depending on CU/WGP configuration and warpSize.
 
-因此同一行 `__launch_bounds__(256, 2)` 不能未经换算就解释为两边相同的 occupancy 约束。可能影响寄存器分配、spill 和性能；它不是内存可见性差异。移植时可先只保留第一参数的最大 block 线程数约束，再针对目标调优第二参数。
+`__launch_bounds__(256, 2)` may impose different occupancy constraints. This can affect register allocation, spilling and performance. It concerns resource usage rather than memory visibility. Start with the first argument's maximum threads per block and tune the second for the target.
 
-本轮编译产物已确认：第二参数 2/4 在 AMD LLVM IR 中为 `amdgpu-waves-per-eu=2/4`，在 CUDA PTX 中为 `.minnctapersm 2/4`；四个变体的 GPU 写回正确，没有据简单 kernel 宣称性能影响。
+For values 2/4, AMD LLVM IR contained `amdgpu-waves-per-eu=2/4` and CUDA PTX contained `.minnctapersm 2/4`. GPU writeback was correct for all four variants. The simple kernel establishes no performance result.
 
-## D08：cache config——有官方对应，不等于 AMD 后端有该能力
+## D08 — Cache configuration on AMD
 
-**对应**：`cudaDeviceSetCacheConfig` → `hipDeviceSetCacheConfig`。
+**Mapping** — `cudaDeviceSetCacheConfig` → `hipDeviceSetCacheConfig`.
 
-HIP [Device management][H9]明确写 AMD 不支持该 L1/shared 配置接口并返回 `hipErrorNotSupported`。CUDA [对应接口][C6]是偏好设置，能否改变分区取决于硬件；CUDA 固定分区设备上也可以不起作用。
+HIP [Device management][H9] documents the L1/shared configuration API as unsupported on AMD and returning `hipErrorNotSupported`. The [CUDA equivalent][C6] expresses a preference subject to hardware limits. It may have no effect on fixed-partition CUDA devices.
 
-**实测修正：不能把文档的不支持返回码当成已验证的运行事实。** 本机原包 HIP 的四种 setter 全部返回 success，随后 getter 始终为 None；5090 的 setter 也成功，但 getter 反映四种请求。这是文档/实现偏差和可观察状态差异。不能由此证明实际硬件 cache 分区变化；`hipDeviceGetCacheConfig` 附近的忽略提示，也不能替代 setter 的返回值说明。
+**Hardware results differ from the documented status.** All four stock HIP setters returned success and the getter always reported None. On the 5090 the setters succeeded and the getter reflected all four requests. This establishes a documentation discrepancy and observable state difference. Actual hardware repartitioning remains unproven. The ignored-setting note near `hipDeviceGetCacheConfig` cannot specify the setter's return value.
 
-## 怎么把这些发现用于新的移植
+## Applying these findings to another port
 
-先用[官方对应表](api_mapping.md)定位，再按顺序核对：参数类型/单位 → 内存合法性 → 等待的执行完成点 → 发布范围 → Graph/capture 支持 → 能力和错误 → 版本条件。最后才用真实输入/输出实验判断当前组合是否满足应用需求。
+Start with the [official mappings](api_mapping.md). Check parameter types and units, eligible memory, execution completion, publication scope, Graph/capture support, capabilities and errors, then version conditions. Finally use realistic input and output tests to check the application's requirements on the actual configuration.
 
-本轮没有发现文档明确证明“ROCm 缺乏 CPU/GPU 同步机制”。发现的是：名称转换覆盖不了这些条件；其中有明确差异，也有保证缺少同等表述，以及官方文档自身需要澄清的地方。
+The documentation reviewed here gives no basis for claiming that ROCm lacks CPU/GPU synchronization. Name conversion leaves important conditions unresolved. Some are explicit differences, others involve unequal guarantees or documentation that needs clarification.
 
 [H1]: https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_memory_operations.html
 [H2]: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api/modules/stream_memory_operations.html

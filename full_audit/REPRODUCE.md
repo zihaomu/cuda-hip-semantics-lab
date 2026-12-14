@@ -1,8 +1,10 @@
-# 重算全表与双端实验
+# Reproduce the catalog and paired experiments
 
-在本目录运行命令。保留归档副本时，在单独工作目录重跑，采集脚本会写同名结果。只有下载和解析官方网页需要 Python 的 `requests`、`lxml`。读取归档、重算数值以及验证本地散列使用 Python 3.10 或更高版本。
+**English** · [简体中文](REPRODUCE.zh-CN.md)
 
-## 从已有原始结果复算
+Run these commands from this directory. Collection scripts overwrite results with the same names, so use a separate working copy to preserve the archive. Only downloading and parsing official pages requires `requests` and `lxml`. Reading archived data, recalculating results and checking local hashes require Python 3.10 or later.
+
+## Recompute from archived raw output
 
 ```bash
 python3 compare_math.py
@@ -13,15 +15,17 @@ python3 assemble.py
 python3 verify.py
 ```
 
-编译和执行过的设备探针保留了生成的 `.cu`、二进制、原始输出、编译选项、真实设备和加载库的 SHA256。直接调用 DSO 的 Python 测试保留输入、输出、源码 SHA256、运行库路径与散列。通过 [verification.json](verification.json) 可以验证所有归档文件。旧实验 D01–D16 的设备和输入边界见[第一轮](../lab/RESULTS.md)和[第二轮](../lab/ADDITIONAL_RESULTS.md)。
+Running `assemble.py` regenerates both editions of the findings article and five CSV pairs covering the catalog, broad differences, runtime evidence, contract reviews and focused findings. When changing experiments or descriptions, review [English translations](findings_en.py) and refresh the page data using the [lab guide](../ui/README.md).
 
-## 在一张 GPU 上复核 FP16 舍入
+Device probes retain generated `.cu` files, binaries, raw output, compiler options, actual device information and SHA256 hashes of loaded libraries. Python DSO tests retain inputs, outputs, source SHA256, library paths and hashes. Check the archive against [verification.json](verification.json). For the devices and input limits of D01–D16 see [round one](../lab/RESULTS.md) and [round two](../lab/ADDITIONAL_RESULTS.md).
 
-在本目录中打开 Bash，使用已安装的 HIP 或 CUDA SDK。先设置目标卡在本机的 PCI 地址和编译目标，再选择对应的一段命令。设定可见设备后，程序会要求恰好一张可见卡并核对其 PCI 地址。下列示例中的架构与归档设备一致。
+## Check FP16 rounding on one GPU
+
+Open Bash in this directory with HIP or CUDA installed. Set the PCI address and target architecture, then run the matching block. The program requires exactly one visible device and checks its PCI address. Example architectures match the archived devices.
 
 ```bash
 work_dir=$(mktemp -d)
-# AMD。用实际目标设备的地址和可见序号替换下面两个值。
+# AMD. Replace the address and visible ordinal with those of your device.
 gpu_pci=0000:43:00.0
 hipcc -DAMD -x hip -std=c++17 -O2 --offload-arch=gfx1201 \
   results/rounding-hip/rounding.cu -o "$work_dir/rounding"
@@ -30,17 +34,17 @@ HIP_VISIBLE_DEVICES=0 "$work_dir/rounding" "$gpu_pci" > "$work_dir/hip.bin"
 
 ```bash
 work_dir=$(mktemp -d)
-# NVIDIA。用实际目标设备的地址和可见序号替换下面两个值。
+# NVIDIA. Replace the address and visible ordinal with those of your device.
 gpu_pci=0000:81:00.0
 nvcc -std=c++17 -O2 -arch=sm_120 -cudart=shared \
   results/rounding-cuda/rounding.cu -o "$work_dir/rounding"
 CUDA_VISIBLE_DEVICES=0 "$work_dir/rounding" "$gpu_pci" > "$work_dir/cuda.bin"
 ```
 
-每种舍入模式产生一个包含 65,536 个 32 位小端整数的块，按 FP16 输入位型排列。以下命令把新结果与归档的 CUDA 输出逐项比较，只统计有限输入。将 `side` 设为上一步选择的后端。输出依次表示原生 rd、rn、ru、rz 的差异数，HIP 还会输出先扩展为 float 的四种结果。
+Each mode produces 65,536 little-endian 32-bit integers ordered by FP16 input bits. The following compares the new output with archived CUDA values for finite inputs. Set `side` to the backend used above. Counts are in native rd, rn, ru, rz order. HIP also prints four results after widening to float.
 
 ```bash
-side=hip  # NVIDIA 使用 cuda
+side=hip  # Use cuda for NVIDIA
 python3 - "$side" "$work_dir/$side.bin" <<'PYTHON'
 import gzip
 import struct
@@ -63,25 +67,25 @@ for i, label in enumerate(labels):
 PYTHON
 ```
 
-## 冻结官方表格
+## Freeze the official tables
 
 ```bash
 python3 catalog.py
 python3 contract_index.py
 ```
 
-`HIP_AUDIT_CACHE` 可以指向单独的原文缓存。目录入口、子表 URL 与 HTML 散列见 [catalog_sources.json](catalog_sources.json)，API 手册页、散列和无法下载的地址见 [contract_pages.json](contract_pages.json)。同一版本网页也可能被勘误，先对照散列再比较两次抓取。已有缓存可用 `python3 verify.py --source-cache "$HIP_AUDIT_CACHE"` 对照原 HTML 逐表核对顺序与名称。重新采集产生的新时间戳应保存在新快照。
+`HIP_AUDIT_CACHE` can point to a separate source cache. See [catalog_sources.json](catalog_sources.json) for catalog and table URLs and HTML hashes, and [contract_pages.json](contract_pages.json) for API pages, hashes and failed downloads. Pages can change within a release. Compare hashes first. With a cache, run `python3 verify.py --source-cache "$HIP_AUDIT_CACHE"` to check order and names against the original HTML. Save new capture timestamps in a separate snapshot.
 
-## 采集 SDK 和显卡结果
+## Collect SDK and GPU results
 
-在两台 Linux 环境分别运行下面的脚本。AMD 本轮通过工作区父目录的 `rocm10-launch.sh`，设 `HIP_VISIBLE_DEVICES=1`，隔离到 PCI `0000:43:00.0` 的 gfx1201。CUDA 使用 `CUDA_VISIBLE_DEVICES=GPU-5864d26e-25e9-041f-2901-2745fccf5e30` 选择 PCI `0000:81:00.0` 的 sm_120，并将 `/usr/local/cuda-13.4/lib64` 加入库路径。程序在分配设备内存前校验可见设备数量和 PCI 地址。脚本中锁定了本实验的 SDK 路径和 GPU 编译目标，换环境时需要相应改动。
+Run the scripts in two Linux environments. AMD used `rocm10-launch.sh` from the parent workspace with `HIP_VISIBLE_DEVICES=1` to isolate gfx1201 at PCI `0000:43:00.0`. CUDA selected sm_120 at `0000:81:00.0` via `CUDA_VISIBLE_DEVICES=GPU-5864d26e-25e9-041f-2901-2745fccf5e30` and added `/usr/local/cuda-13.4/lib64` to the library path. Programs check the visible device count and PCI address before allocating device memory. Adjust the pinned SDK paths and GPU targets for your environment.
 
 ```bash
-# 在选定的 AMD 容器内
+# In the selected AMD container
 side=hip
 pci=0000:43:00.0
 include_dir=/opt/rocm/core-10.1/include
-# 在 5090 主机运行时改用以下三个值
+# On the 5090 host, use these three values instead
 # side=cuda
 # pci=0000:81:00.0
 # include_dir=/usr/local/cuda-13.4/targets/x86_64-linux/include
@@ -103,6 +107,6 @@ python3 complex_probe.py "$side" "$pci" "results/complex-$side"
 python3 cub_probe.py "$side" "$pci" "results/cub-$side"
 ```
 
-CUDA 使用 `python3 half_probe.py cuda "$pci" results/half-cuda`。HIP 先以 `python3 half_probe.py hip "$pci" results/half-hip-native-attempt` 保留当前 SDK 对两个 packed min/max 调用的编译诊断，再以 `python3 half_probe.py hip "$pci" results/half-hip --portable-pair-minmax` 跑其余原生函数和两条按 lane 对照。把 CUDA 原始结果放在同一棵目录后，在 AMD 容器运行 `python3 check_recipes.py`，对单独给出的 HIP 等效写法逐位验证。主机的 FP16 舍入参考使用 Python `struct.unpack('<e')`、`floor`、ties-to-even 的 `round`、`ceil` 和 `trunc`。
+For CUDA run `python3 half_probe.py cuda "$pci" results/half-cuda`. For HIP first run `python3 half_probe.py hip "$pci" results/half-hip-native-attempt` to capture compiler diagnostics for two packed min/max calls. Then run `python3 half_probe.py hip "$pci" results/half-hip --portable-pair-minmax` for the remaining native functions and two lane-wise controls. Put CUDA outputs in the same tree and run `python3 check_recipes.py` in the AMD container for a bitwise comparison of the HIP replacements. The host FP16 reference uses Python `struct.unpack('<e')`, `floor`, ties-to-even `round`, `ceil` and `trunc`.
 
-设备二进制与 Python 库探针可能从不同 SDK 布局加载 HIP DSO。本机编译的内核测试记录了 `/opt/rocm/core-10.1/lib/` 下的实际 DSO，若干库测试则显式载入 Python 环境的 `_rocm_sdk_core/lib/`。按每个探针的 `loaded_libraries` 对照。两种布局的文件 SHA256 有差异，即使两者报告相同的 HIP API 版本。支持标记、单机数值、源级签名及运行契约各有自己的证据列。
+Device binaries and Python library probes can load HIP DSOs from different SDK layouts. Locally compiled kernel tests recorded DSOs under `/opt/rocm/core-10.1/lib/`. Several library tests explicitly loaded `_rocm_sdk_core/lib/` in the Python environment. Compare `loaded_libraries` per probe. File SHA256 hashes differ across layouts even when the HIP API version matches. Support flags, numerical results, source signatures and runtime contracts have separate evidence columns.

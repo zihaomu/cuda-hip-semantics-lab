@@ -4,7 +4,13 @@
 
 When you port a CUDA call to HIP, which parts of its behavior can your code rely on? This project compares the two vendors’ API documentation, runs the same cases on AMD and NVIDIA GPUs, and tests HIP implementations for cases where an application needs the observed CUDA behavior.
 
-**[Browse the 260 findings](full_audit/behavior_and_contract.md)** · [Findings as CSV](full_audit/behavior_and_contract.csv) · [Full catalog of 9,795 entries](full_audit/all_entries.csv) · [Read the article in Chinese](blog.zh-CN.md)
+**[Open the interactive lab](https://zihaomu.github.io/cuda-hip-semantics-lab/en/)** · [中文版](https://zihaomu.github.io/cuda-hip-semantics-lab/zh/) · [One-minute video](ui/demo.en.mp4) · [Lab guide](ui/README.md)
+
+Try the same FP16 input on both recorded backends, then switch to the tested HIP expression. The five experiments, guided demo and [260 searchable findings](https://zihaomu.github.io/cuda-hip-semantics-lab/en/#index) are available in English and Chinese. To use the lab offline, open [ui/en.html](ui/en.html) after downloading the repository. No GPU is required.
+
+![The same FP16 input of 1.5 returned 2 on the RTX 5090 and 1 on the R9700](ui/preview.en.png)
+
+**[Browse the 260 findings](full_audit/behavior_and_contract.md)** · [Findings as CSV](full_audit/behavior_and_contract.csv) · [Full catalog of 9,795 entries](full_audit/all_entries.csv) · [Read the porting article](blog.md)
 
 For example, `__half2int_rn` returned `2` on the RTX 5090 and `1` on the R9700 for the same exactly representable half-precision input, `1.5`. To get round-to-nearest, ties-to-even behavior on the tested HIP stack, use `__float2int_rn(__half2float(h))`. Every finite half is exactly representable as a float. This expression matched both native CUDA and an independent rounding reference for all 63,488 finite FP16 bit patterns. [CUDA results](full_audit/results/rounding-cuda/manifest.json) · [HIP results for both implementations](full_audit/results/rounding-hip/manifest.json)
 
@@ -31,15 +37,15 @@ The documentation comparison primarily uses the ROCm 10.1 HIP manuals and the CU
 
 ## Explore the project
 
-The detailed findings, porting guides, and articles are in Chinese. You can search the findings by CUDA or HIP symbol and follow each entry to its sources and raw results.
+Every guide, report and article has a language switch below its title. English files use the base name. Chinese documents and CSV tables with explanatory text use the `.zh-CN` suffix. Both editions share API names, row numbers, raw results and source code.
 
 | What you want to do | Where to start |
 |---|---|
-| Look up a CUDA call, its HIP counterpart, and the evidence for a difference | [Per-entry findings](full_audit/behavior_and_contract.md) |
+| Look up a CUDA call, its HIP counterpart, and the evidence for a difference | [Per-entry findings](full_audit/behavior_and_contract.md) · [Contract reviews](full_audit/reviewed_contracts.csv) |
 | Port stream, event, warp, or numerical operations using compilable HIP examples | [16 porting cases](porting/README.md) |
-| Inspect matched experiments on memory publication, waits, copies, and resource lifetimes | [First experiment series](lab/RESULTS.md) · [Second series](lab/ADDITIONAL_RESULTS.md) |
-| Trace the FreeToken case where the CPU observed a GPU notification before the data it announced | [Case study, source, and logs](case-studies/stream-memop/README.md) |
-| Find the original API selection and vendor references | [Mapping guide](study-guide.zh-CN.md) · [Sources](sources.md) |
+| Inspect matched experiments on memory publication, waits, copies, and resource lifetimes | [Lab guide](lab/README.md) · [First experiment series](lab/RESULTS.md) · [Second series](lab/ADDITIONAL_RESULTS.md) |
+| Trace the FreeToken case where the CPU observed a GPU notification before the data it announced | [Case study, source, and logs](case-studies/stream-memop/README.md) · [Publication guarantees](memop_publication.md) |
+| Find the original API selection and vendor references | [Study guide](study-guide.md) · [API mappings](api_mapping.md) · [Sources](sources.md) |
 
 ## Verify the archive
 

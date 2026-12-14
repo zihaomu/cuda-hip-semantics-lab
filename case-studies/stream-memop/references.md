@@ -1,35 +1,37 @@
-# 文档和公开来源索引
+# Documentation and public sources
 
-核对日期：2026-11-04。固定版本链接用于说明当时合同，不自动代表未来版本；各官方页面的检索时间、HTML hash和短摘录见 [official-sources.json](evidence/docs/official-sources.json)。完整官方网页不随博客包转载。
+**English** · [简体中文](references.zh-CN.md)
 
-## 官方API文档
+Reviewed November 4, 2026. Versioned pages describe contracts at that time. [official-sources.json](evidence/docs/official-sources.json) contains fetch times, HTML hashes and short excerpts. Full pages are outside this bundle.
 
-1. [CUDA13.0：CUstreamWriteValue_flags](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__TYPES.html#group__CUDA__TYPES_1g57787c039734758648d92109c7373141)。关键短语为“memory fence before the write”；说明正常WRITE有类似system fence、但作用于stream的语义，并说明v2不支持no-barrier flag。不要只看现代WRITE函数简介而遗漏flags条目。
-2. [CUDA13.0：Stream Memory Operations](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__MEMOP.html)。用于查询指针、内存种类、能力及调度限制；不能把轻量memop握手当作任意CUDA任务之间都能被调度器识别的依赖。
-3. [HIP10.1：Stream memory operations](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_memory_operations.html)。WRITE描述先前命令的执行完成；WAIT文档要求signal memory，并列出单项WAIT查询。该页未提供对应的默认WRITE通知前发布说明。
-4. [HIP10.1：Coherence control](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_runtime_api/memory_management/coherence_control.html)。用于选择合法内存、host同步点及system-release event；默认分配的属性可能受flags/环境影响，示例用显式mapped/coherent条件。
-5. [HIP10.1：Event management](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/event_management.html)。`hipEventRecordExternal` 在capture时保留external event节点；这里同时需要处理event记录的顺序和生命周期。
+## Official API documentation
 
-以上文案差异支持保守的移植策略，不自动证明某一层违反规范。文章中的API选择还结合了附带的真实输入/输出实验和已合入应用实现。
+1. [CUDA 13.0 CUstreamWriteValue_flags](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__TYPES.html#group__CUDA__TYPES_1g57787c039734758648d92109c7373141) describes a “memory fence before the write” with system-fence-like behavior scoped to the stream. It also excludes the no-barrier flag for v2. Consult flags alongside the modern WRITE summary.
+2. [CUDA 13.0 Stream Memory Operations](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__MEMOP.html) covers pointers, memory, capabilities and scheduling restrictions. The scheduler may miss dependencies expressed only by memop handshakes.
+3. [HIP 10.1 Stream memory operations](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/stream_memory_operations.html) describes completion of preceding commands for WRITE, requires signal memory for WAIT and lists the individual WAIT query. It omits a comparable publication statement before default WRITE.
+4. [HIP 10.1 Coherence control](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_runtime_api/memory_management/coherence_control.html) covers legal memory, host synchronization and system-release events. Flags and environment can influence default allocations. The example explicitly requests mapped and coherent memory.
+5. [HIP 10.1 Event management](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/reference/hip_runtime_api/modules/event_management.html) describes preserving an external event node during capture with `hipEventRecordExternal`. Account for record order and event lifetime.
 
-## 固定源码
+These differences support a conservative port without proving a violation at a particular layer. We also used actual I/O tests and the merged application implementation.
 
-6. [FreeToken合并commit](https://github.com/FlashML-org/FreeToken/commit/9cacd0896c9beb67d88c22a38be54236023b4605)：2026-11-03合入，PR #764。
-7. [GpuSync的HIP发布/等待](https://github.com/FlashML-org/FreeToken/blob/9cacd0896c9beb67d88c22a38be54236023b4605/python/freetoken/kernel/csrc/cpu_moe/gpu_sync_hip.cpp#L247)：每任务event、external recording、reset/ready WRITE，以及native/显式节点路径。
-8. [KernelIO的publish/combine](https://github.com/FlashML-org/FreeToken/blob/9cacd0896c9beb67d88c22a38be54236023b4605/python/freetoken/kernel/csrc/cpu_moe/gpu_sync_io.cu#L20)：写数据线程参与system fence、单block交接、跳过空任务与融合累加。
-9. [启动数值检查和回退](https://github.com/FlashML-org/FreeToken/blob/9cacd0896c9beb67d88c22a38be54236023b4605/python/freetoken/moe/cpu_executor.py#L345)：按activation dtype对照同步CPU参考，处理KernelIO重试、Graph数值失败及API错误。
-10. [设备库WRITE helper，LLVM `d6f6cb69`](https://github.com/ROCm/llvm-project/blob/d6f6cb691863e9258034ab48c1dfce21689d5606/amd/device-libs/opencl/src/misc/amdblit.cl#L805)：relaxed、all-SVM-device-scope store；不能脱离caller依赖单独判定该primitive有错。
-11. [HSA packet release字段，rocm-systems `02d6cbc7`](https://github.com/ROCm/rocm-systems/blob/02d6cbc71114d691b674a444a948d5d0d705c3a8/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa.h#L2924)：解释dispatch release的时机在kernel完成之后、packet完成之前。它不等同于kernel中通知store之前的发布。
+## Pinned code
 
-FreeToken实际合并代码快照和Apache-2.0许可随材料提供；两个独立反例的完整来源在 [provenance.json](evidence/provenance.json)。
+6. [FreeToken merge](https://github.com/FlashML-org/FreeToken/commit/9cacd0896c9beb67d88c22a38be54236023b4605) for PR #764 on November 3, 2026.
+7. [GpuSync HIP publish/wait](https://github.com/FlashML-org/FreeToken/blob/9cacd0896c9beb67d88c22a38be54236023b4605/python/freetoken/kernel/csrc/cpu_moe/gpu_sync_hip.cpp#L247) covers per-task events, external recording, reset/ready WRITE and native versus explicit nodes.
+8. [KernelIO publish/combine](https://github.com/FlashML-org/FreeToken/blob/9cacd0896c9beb67d88c22a38be54236023b4605/python/freetoken/kernel/csrc/cpu_moe/gpu_sync_io.cu#L20) covers writer participation in system fences, single-block handoff, skipping empty tasks and fused accumulation.
+9. [Startup numerical checks and fallback](https://github.com/FlashML-org/FreeToken/blob/9cacd0896c9beb67d88c22a38be54236023b4605/python/freetoken/moe/cpu_executor.py#L345) compare activation types against a synchronous CPU reference and handle KernelIO retries, graph numerical failures and API errors.
+10. [Device WRITE helper at LLVM `d6f6cb69`](https://github.com/ROCm/llvm-project/blob/d6f6cb691863e9258034ab48c1dfce21689d5606/amd/device-libs/opencl/src/misc/amdblit.cl#L805) uses a relaxed all-SVM-device-scope store. Evaluate it with its caller dependencies.
+11. [HSA packet release fields at rocm-systems `02d6cbc7`](https://github.com/ROCm/rocm-systems/blob/02d6cbc71114d691b674a444a948d5d0d705c3a8/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa.h#L2924) place dispatch release after kernel completion but before packet completion. Publication before an in-kernel notification store has different timing.
 
-## 公开实验和评审
+This bundle includes the merged FreeToken snapshot and Apache-2.0 license. [provenance.json](evidence/provenance.json) records sources for the independent counterexamples.
 
-12. [#764及合入说明](https://github.com/FlashML-org/FreeToken/pull/764)：应用最终采用KernelIO优先及有序copy回退；合入不表示库提案也已接受。
-13. [RTX5090独立实测](https://github.com/ROCm/rocm-systems/pull/13877#issuecomment-6435423373)：直接kernel、两宽度、三个尺寸，共5000轮；提供公开可复制代码与记录。
-14. [R9700/W7900D及NVIDIA应用测试报告](https://github.com/FlashML-org/FreeToken/pull/764#issuecomment-6520510101)：其他测试者公开的应用资格与层延迟；博客与本地原始实验分开标注。
-15. [W7900D与R9700差异的后续分析](https://github.com/FlashML-org/FreeToken/pull/764#issuecomment-6533314804)：映射/缓存和固件操作的解释属于报告者的分析，不在博客中升级为独立确认的唯一根因。
-16. [库层提案 #13877](https://github.com/ROCm/rocm-systems/pull/13877)：核对时仍open且未合入，原head为 `65467398df1f6781507dda33227d8f4cf078a2c7`。正文按当前库补丁未获接受的前提选择应用方案。
-17. [模型三方案集中跟进](https://github.com/ROCm/rocm-systems/pull/13877#issuecomment-6443439345)：候选正确性与性能边界，含全部慢轮；不能用这些数据宣称已部署CLR修复或稳定模型提速。
+## Public experiments and reviews
 
-博客包保存PR的状态元数据、公开评论/评审链接和body hash，供定位当时记录；不全文转载review文本，也不包含私信。全部技术结论保持在代码、文档及公开证据的范围内。
+12. [#764 and merge notes](https://github.com/FlashML-org/FreeToken/pull/764) describe KernelIO first with an ordered-copy fallback. Application acceptance was separate from the library proposal.
+13. [Independent RTX 5090 run](https://github.com/ROCm/rocm-systems/pull/13877#issuecomment-6435423373) includes public code and results for 5,000 direct-kernel rounds at two widths and three sizes.
+14. [R9700/W7900D and NVIDIA application tests](https://github.com/FlashML-org/FreeToken/pull/764#issuecomment-6520510101) cover other testers’ qualification runs and layer latency, separate from the local logs.
+15. [W7900D versus R9700 follow-up](https://github.com/FlashML-org/FreeToken/pull/764#issuecomment-6533314804) explains mapping, caches and firmware operations from the reporter’s perspective. We have not established a unique cause independently.
+16. [Library proposal #13877](https://github.com/ROCm/rocm-systems/pull/13877) was open and unmerged at review, with head `65467398df1f6781507dda33227d8f4cf078a2c7`. The article assumes no accepted library patch.
+17. [Three model approaches](https://github.com/ROCm/rocm-systems/pull/13877#issuecomment-6443439345) compares correctness and performance with all slow rounds. It establishes neither a deployed CLR fix nor a stable model speedup.
+
+The bundle preserves PR state metadata, public comment and review links, and body hashes for historical lookup. It excludes private messages and full review text. Conclusions stay within code, documentation and public evidence.

@@ -5,6 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 from crosscheck import ROOT, R, bessel_oracle, csvrows, evidence, read
+from findings_en import english_tables
 from reviewed import CASES, SOURCE_OVERRIDES
 
 def save(name,rows):
@@ -12,11 +13,24 @@ def save(name,rows):
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
-def save_behavior_markdown(rows, summary, catalog):
+def chinese_evidence(rows):
+    """Preserve raw paths and point readers to the matching lab reports."""
+    for original in rows:
+        row = original.copy()
+        for key in ('evidence', 'experiment_evidence'):
+            if key in row:
+                row[key] = row[key].replace('RESULTS.md', 'RESULTS.zh-CN.md')
+        yield row
+
+
+def save_behavior_markdown(rows, summary, catalog, zh):
+    def tr(chinese, english):
+        return chinese if zh else english
+
     families = {
         'CUDA Runtime API': 'CUDA Runtime', 'CUDA Driver API': 'CUDA Driver',
         'CUComplex API': 'cuComplex', 'CUDA Device API': 'CUDA Device',
-        'CUDA RTC API': 'NVRTC 与 HIPRTC', 'CUFile API*': 'cuFile',
+        'CUDA RTC API': tr('NVRTC 与 HIPRTC', 'NVRTC and HIPRTC'), 'CUFile API*': 'cuFile',
         'CUBLAS API': 'cuBLAS', 'CUSPARSE API': 'cuSPARSE', 'CUSOLVER API': 'cuSOLVER',
         'CURAND API': 'cuRAND', 'CUFFT API': 'cuFFT', 'CUTENSOR API': 'cuTENSOR', 'CUB API': 'CUB',
     }
@@ -34,7 +48,7 @@ def save_behavior_markdown(rows, summary, catalog):
     nvidia = next(csv.DictReader(nvidia_env[:2], skipinitialspace=True))
     toolkit = next(line.split(', V')[1] for line in nvidia_env if line.startswith('Cuda compilation tools, release '))
     lines = [
-        '# CUDA 与 HIP 逐条差异清单', '',
+        '# CUDA 与 HIP 逐条差异清单', '', '[English](behavior_and_contract.md) · **简体中文**', '',
         f"本次核对了 HIPIFY 10.1 官方目录的 **{summary['official_families']} 张表、{summary['total']:,} 条记录**，"
         f"其中 **{summary['mapped']:,} 条**列有 HIP 对应名称。清单收录了 **{len(rows)} 条**有实测差异或文档依据的记录，"
         f"涉及 **{len(rows) - enum_count} 个函数映射**和 **{enum_count} 个枚举取值**。"
@@ -48,7 +62,7 @@ def save_behavior_markdown(rows, summary, catalog):
         f"CUDA Toolkit {toolkit} |", '',
         f"全目录实验使用 PCI `{gpu['pci_bus_id']}` 的 R9700，早期 D01–D16 实验使用同型号的 `0000:e3:00.0`。"
         '文档结论主要依据 ROCm 10.1 的 HIP 手册和 CUDA 13.0 手册，表中版本用于复核运行结果。'
-        '[AMD 环境记录](results/foundation.json) · [NVIDIA 环境记录](results/nvidia-environment.txt) · [早期实验环境](../lab/RESULTS.md)', '',
+        '[AMD 环境记录](results/foundation.json) · [NVIDIA 环境记录](results/nvidia-environment.txt) · [早期实验环境](../lab/RESULTS.zh-CN.md)', '',
         '## 多少条出现差异', '',
         f'- **双端实测**覆盖 {compared} 条映射，其中 **{measured} 条**出现本清单统计的运行差异，包含容差内的数值差异。',
         f'- **文档与契约**发现涉及 **{reviewed} 条**，其中 **{measured + reviewed - len(rows)} 条**也有运行差异，两组去重后为 **{len(rows)} 条**。'
@@ -56,8 +70,35 @@ def save_behavior_markdown(rows, summary, catalog):
         f"- **待核对**的映射有 {summary['mapped_without_direct_semantic_finding_or_bilateral_runtime']:,} 条，目前缺少双端运行或逐项契约结论。"
         '[待核对清单](pending_behavior.csv)', '',
         '目录计数包括函数、类型、枚举和宏。以下条目标题中的编号沿用官方表的全目录行号。'
-        '[CSV 版](behavior_and_contract.csv) · [完整统计口径](README.md)', '',
+        '[CSV 版](behavior_and_contract.zh-CN.csv) · [完整统计口径](README.zh-CN.md)', '',
         '## 分类导航', '', '| API 类别 | 条目数 |', '|---|---:|',
+    ] if zh else [
+        '# CUDA and HIP findings by API', '', '**English** · [简体中文](behavior_and_contract.zh-CN.md)', '',
+        f"The HIPIFY 10.1 catalog covers **{summary['official_families']} tables and {summary['total']:,} entries**. "
+        f"**{summary['mapped']:,} entries** name a HIP counterpart. The **{len(rows)} findings** below cover "
+        f"**{len(rows) - enum_count} function mappings** and **{enum_count} enum values** with measured differences "
+        "or documented evidence. [Original catalog](official_rows.csv)", '',
+        '## Hardware and software', '',
+        '| Platform | GPU | GPU driver | Runtime and toolchain |', '|---|---|---|---|',
+        f"| AMD | {gpu['name']} ({gpu['architecture']}) | Linux `amdgpu` kernel module `{amd['driver_module']}` | "
+        f"ROCm {amd['rocm_release']}, HIP {amd['hip_build']} |",
+        f"| NVIDIA | {nvidia['name']} (compute capability {nvidia['compute_cap']}) | NVIDIA driver `{nvidia['driver_version']}` | "
+        f"CUDA Toolkit {toolkit} |", '',
+        f"The full audit used the R9700 at PCI `{gpu['pci_bus_id']}`. D01–D16 used the same model at `0000:e3:00.0`. "
+        "Contract findings mainly use the ROCm 10.1 HIP manuals and CUDA 13.0 manuals. The versions above identify the runs. "
+        "[AMD environment](results/foundation.json) · [NVIDIA environment](results/nvidia-environment.txt) · "
+        "[Earlier tests](../lab/RESULTS.md)", '',
+        '## Coverage', '',
+        f"- **Paired tests** covered {compared} mappings. **{measured}** showed differences counted here, "
+        "including numerical differences within tolerance.",
+        f"- **Documentation and contracts** identified **{reviewed}** mappings. Of these, **{measured + reviewed - len(rows)}** "
+        f"also differed in execution, giving **{len(rows)} distinct entries**. Findings include API restrictions, "
+        "permitted numerical variation and behavior requiring porting changes.",
+        f"- **Awaiting review** — {summary['mapped_without_direct_semantic_finding_or_bilateral_runtime']:,} mappings lack "
+        "both paired runtime results and individual contract findings. [Open entries](pending_behavior.csv)", '',
+        "Catalog counts include functions, types, enums and macros. Entry numbers refer to the original catalog rows. "
+        "[CSV](behavior_and_contract.csv) · [Counting rules](README.md)", '',
+        '## Browse by family', '', '| API family | Entries |', '|---|---:|',
     ]
     for family, entries in groups.items():
         anchor = family.lower().replace(' ', '-')
@@ -67,21 +108,21 @@ def save_behavior_markdown(rows, summary, catalog):
         for r in entries:
             lines.extend([f"### {r['row']} · `{r['cuda']}` → `{r['hip']}`", ''])
             if r['observation']:
-                label = '实测差异' if r['primary'] == 'execution_difference' else '实测对照'
-                lines.append(f"- **{label}**　{r['observation']}")
+                label = tr('实测差异', 'Observed difference') if r['primary'] == 'execution_difference' else tr('实测对照', 'Control')
+                lines.append(f"- **{label}** {r['observation']}")
             if r['contract_finding']:
-                lines.append(f"- **文档与契约**　{r['contract_finding']}")
-            lines.append(f"- **移植建议**　{r['porting']}")
+                lines.append(f"- **{tr('文档与契约', 'Documentation and contract')}** {r['contract_finding']}")
+            lines.append(f"- **{tr('移植建议', 'Porting advice')}** {r['porting']}")
             links = []
             for path in filter(None, r['evidence'].split(';')):
                 label = path.removeprefix('results/').removeprefix('../lab/').removesuffix('/manifest.json')
                 links.append(f'[{label}]({path})')
-            for label, field in [('CUDA 文档', 'cuda_source'), ('HIP 文档', 'hip_source')]:
+            for label, field in [(tr('CUDA 文档', 'CUDA documentation'), 'cuda_source'), (tr('HIP 文档', 'HIP documentation'), 'hip_source')]:
                 if r[field] and r[field] != r['official_table']:
                     links.append(f'[{label}]({r[field]})')
-            links.append(f"[HIPIFY 映射]({r['official_table']})")
-            lines.extend(['- **证据与来源**　' + ' · '.join(links), ''])
-    (ROOT/'behavior_and_contract.md').write_text('\n'.join(lines), encoding='utf-8')
+            links.append(f"[{tr('HIPIFY 映射', 'HIPIFY mapping')}]({r['official_table']})")
+            lines.extend([tr('- **证据与来源** ', '- **Evidence and sources** ') + ' · '.join(links), ''])
+    (ROOT / tr('behavior_and_contract.zh-CN.md', 'behavior_and_contract.md')).write_text('\n'.join(lines), encoding='utf-8')
 
 def main():
     official=csvrows(ROOT/'official_rows.csv')
@@ -197,8 +238,7 @@ def main():
               cuda_doc=cu,hip_doc=hi,docs_supplemental_version=other_release,manual_wording=manual_wording,doc_topic_comparison=('different_topics' if t1!=t2 else 'same_topics') if paired_docs else '',
               cuda_sdk_location=loc(ha),hip_sdk_location=loc(hb),sdk_comment_comparison=wording,cub_device_macro_cuda_then_hip=macro,
               cuda_comment_location=comment_ref(ca),hip_comment_location=comment_ref(cb),legacy_sample=(c,h) in related,legacy_topic=old))
-    save('all_entries.csv',rows)
-    save('runtime_evidence.csv',runtime_rows);save('reviewed_contracts.csv',contract_rows);save('doc_review_queue.csv',candidates)
+    save('doc_review_queue.csv',candidates)
     contracts_by_row={r['row']: r for r in contract_rows}
     focused=[]
     for r in rows:
@@ -209,10 +249,9 @@ def main():
         focused.append(dict(row=r['row'],family=r['family'],cuda=r['cuda'],hip=r['hip'],primary=r['primary'],
             observation=r['observation'],contract_finding=r['contract_finding'],porting=r['porting'],
             evidence=';'.join(paths),cuda_source=d.get('cuda_source') or r['cuda_doc'],hip_source=d.get('hip_source') or r['hip_doc'],official_table=r['source']))
-    save('behavior_and_contract.csv',focused)
     differences=[r for r in rows if r['header_differences'] or r['reviewed_contract'] or
                  set(r['actual_levels'].split('|')) & (observed|{'device_property','query_acceptance','compile_difference','nan_encoding_only'})]
-    save('difference_index.csv',[{k:r[k] for k in ['row','family','cuda','hip','primary','actual_levels','observation','reviewed_contract','contract_finding','header_differences','porting']} for r in differences])
+    difference_index = [{k:r[k] for k in ['row','family','cuda','hip','primary','actual_levels','observation','reviewed_contract','contract_finding','header_differences','porting']} for r in differences]
     def counts(data,key):return dict(Counter(r[key] for r in data))
     families=[]
     for p in sources['pages']:
@@ -239,7 +278,14 @@ def main():
     assert len(pending)==summary['mapped_without_direct_semantic_finding_or_bilateral_runtime']
     save('pending_behavior.csv',[{k:r[k] for k in ('row','family','section','cuda','hip','primary','header_dimensions','header_differences','sdk_comment_comparison','cuda_doc','hip_doc','cuda_comment_location','hip_comment_location')} for r in pending])
     assert sum(summary['primary_counts'].values())==len(rows)
-    save_behavior_markdown(focused, summary, rows)
+    tables = dict(all_entries=rows, runtime_evidence=runtime_rows, reviewed_contracts=contract_rows,
+                  behavior_and_contract=focused, difference_index=difference_index)
+    english = english_tables(tables)
+    for name, entries in tables.items():
+        save(name + '.zh-CN.csv', list(chinese_evidence(entries)))
+        save(name + '.csv', english[name])
+    save_behavior_markdown(list(chinese_evidence(focused)), summary, rows, zh=True)
+    save_behavior_markdown(english['behavior_and_contract'], summary, rows, zh=False)
     (R/'bessel-oracle.json').write_text(json.dumps(bessel_oracle(),indent=2)+'\n')
     (ROOT/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
     print({k:v for k,v in summary.items() if k not in ('families','rng')})
