@@ -1,0 +1,129 @@
+<!doctype html>
+<html data-pages lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="交互对照 CUDA 与 HIP 的双端实测结果，查询 260 条行为差异与文档发现。">
+  <title>CUDA → HIP 迁移实验室 · Semantics Lab</title>
+  <link rel="icon" href="../logo.svg?v=2c67899e0976" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=2a5d86e7e67b">
+  <script defer src="../data.js?v=f0968a49e4ad"></script>
+  <script defer src="../chips.js?v=e12ae4a6cb6c"></script>
+  <script defer src="../cases.js?v=765c9da5b296"></script>
+  <script defer src="../app.js?v=725d9c57cfa3"></script>
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/">
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#lab"><img src="../logo.svg?v=2c67899e0976" alt="" width="34" height="36">Semantics Lab</a>
+      <nav>
+        <a id="lab-nav" href="#lab"><i data-icon="flask"></i>交互实验</a>
+        <a id="index-nav" href="#index"><i data-icon="list"></i>差异索引<span class="count">260</span></a>
+      </nav>
+      <div class="links">
+        <button id="about" aria-label="实测环境"><i data-icon="cpu"></i><span>实测环境</span></button>
+        <a id="language" href="../en/" lang="en" hreflang="en">English</a>
+        <a href="https://github.com/zihaomu/cuda-hip-semantics-lab" target="_blank" rel="noopener" aria-label="GitHub 仓库"><i data-icon="github"></i><span>GitHub</span><i data-icon="upRight"></i></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 以查看实验和索引。</noscript>
+    <section id="lab-page">
+      <div class="intro">
+        <div><h1>CUDA <span class="arrow">→</span> HIP <span>迁移实验室</span></h1>
+          <p>同一组输入，两张 GPU，逐项对照运行结果和移植写法。</p>
+        </div>
+        <button class="primary" id="play"><i data-icon="play"></i>播放演示 <span>01:00</span></button>
+      </div>
+      <div id="deck">
+        <div id="chapters" aria-label="选择实验"></div>
+        <div class="board">
+          <div class="circuit" aria-hidden="true"></div>
+          <div class="diagram">
+            <div class="device cuda">
+              <div class="chip"></div>
+              <div class="spec"><b>RTX 5090</b><span>CUDA 13.4</span></div>
+            </div>
+            <div class="input">
+              <div id="param"></div>
+              <div class="picker">
+                <button id="prev" aria-label="上一个对照条件"><i data-icon="left"></i></button>
+                <strong id="value"></strong>
+                <button id="next" aria-label="下一个对照条件"><i data-icon="right"></i></button>
+              </div>
+              <div id="detail"></div>
+            </div>
+            <div class="device hip">
+              <div class="chip"></div>
+              <div class="spec"><b>R9700</b><span>HIP 7.16</span></div>
+            </div>
+          </div>
+          <div class="results" aria-live="polite" aria-atomic="true">
+            <div class="cuda"><code></code><strong></strong></div>
+            <div id="verdict"></div>
+            <div class="hip"><code></code><strong></strong></div>
+          </div>
+        </div>
+        <div class="notes">
+          <section>
+            <div class="note-title"><i data-icon="bulb"></i><h2 id="question"></h2></div>
+            <p id="why"></p>
+            <div id="stats" hidden></div>
+            <div class="note-actions">
+              <button id="evidence" class="text-button"><i data-icon="file"></i>查看实验证据<i data-icon="right"></i></button>
+            </div>
+          </section>
+          <section>
+            <div class="note-title"><i data-icon="code"></i><h2>HIP 移植建议</h2></div>
+            <p id="tip"></p>
+            <div id="recipe"><code></code><button id="copy" aria-label="复制代码" title="复制代码"><i data-icon="copy"></i></button></div>
+            <div class="note-actions" id="actions"></div>
+          </section>
+        </div>
+      </div>
+      <div class="foot"><span><i data-icon="database"></i>数据来自项目归档，仅代表所测设备和版本。</span>
+        <a href="#index">浏览全部 260 条差异<i data-icon="arrow"></i></a>
+      </div>
+    </section>
+    <section id="index-page" hidden>
+      <div class="intro">
+        <div><h1>差异索引</h1>
+          <p>189 条运行差异和 103 条文档发现中，有 32 条同时具备两种证据。去重后共 260 条。</p>
+        </div>
+        <a id="download" class="secondary" href="#index" download><i data-icon="download"></i>下载 CSV</a>
+      </div>
+      <div class="filterbar">
+        <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索 CUDA / HIP 名称、现象或移植建议" aria-label="搜索差异"></label>
+        <select id="family" aria-label="API 类别"><option value="">全部 API 类别</option></select>
+        <select id="type" aria-label="证据类型">
+          <option value="">全部证据</option><option value="runtime">运行差异</option>
+          <option value="doc">文档发现</option><option value="both">两者都有</option>
+        </select>
+      </div>
+      <div id="matches" role="status"></div>
+      <div id="entries"></div>
+      <div id="pagination"></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="modal-title">
+    <div class="modal-title"><h2 id="modal-title"></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="player" hidden>
+    <div id="show-head"><img src="../logo.svg?v=2c67899e0976" width="38" alt="">CUDA → HIP <span>迁移实验室</span><small></small>
+      <button id="exit" aria-label="退出演示"><i data-icon="close"></i></button>
+    </div>
+    <div id="stage"></div>
+    <div id="caption" aria-live="polite"></div>
+    <div class="controls">
+      <button id="pause" aria-label="暂停"></button>
+      <input id="seek" type="range" min="0" max="60" step=".1" value="0" aria-label="演示进度">
+      <output id="time">00:00 / 01:00</output>
+      <button id="expand" aria-label="切换全屏"><i data-icon="expand"></i></button>
+    </div>
+  </div>
+</body>
+</html>
