@@ -32,10 +32,13 @@ const repo = 'https://github.com/zihaomu/cuda-hip-semantics-lab/blob/main/';
 function link(href, title) {
   return `<a class="resource" href="${escapeText(href)}" target="_blank" rel="noopener">${escapeText(title)}${icon('upRight')}</a>`;
 }
-function local(file) {
+function local(file, label) {
+  if (!english && !file.endsWith('.zh-CN.md')) {
+    file = file.replace(/\.md$/, '.zh-CN.md').replace(/all_entries\.csv$/, 'all_entries.zh-CN.csv');
+  }
   const href = document.documentElement.hasAttribute('data-pages') || file.endsWith('.md')
     ? repo + file : '../' + file;
-  return link(href,file);
+  return link(href, label || file);
 }
 
 all('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
@@ -168,12 +171,20 @@ $('#about').onclick = () => show(t('实测环境与数据范围', 'Test setup an
   <p>${t('页面回放仓库中两台设备的运行记录，没有实时调用你的 GPU。结果仅适用于记录的输入、设备和软件版本。运行差异也可能落在数值容差内。', 'This page replays archived runs on two GPUs. The observations apply to the recorded inputs, devices and software versions. Some numerical differences fall within tolerance.')}</p>
   <h3>${t('索引覆盖哪些接口？', 'What does the index cover?')}</h3>
   <p>${t('HIPIFY 10.1 的 9,795 条记录中，5,858 条给出 HIP 名称，546 条有双端运行证据。索引收录 260 条运行差异或文档发现。没在索引中找到的接口，不能据此判定行为一致。', 'Of the 9,795 HIPIFY 10.1 entries, 5,858 name a HIP counterpart and 546 have runs on both platforms. The index contains 260 runtime or documentation findings. An absent entry does not imply equivalent behavior.')}</p>
-  <div class="resources">${local('full_audit/README.md')}${local('full_audit/REPRODUCE.md')}${local('full_audit/all_entries.csv')}</div>`);
+  <h3>${t('指南与复现', 'Guides and reproduction')}</h3>
+  <div class="resources">
+    ${local('ui/README.md', t('实验室使用说明与演示视频', 'Lab guide and demo video'))}
+    ${local('blog.md', t('CUDA 与 HIP 的语义差异', 'CUDA and HIP semantics'))}
+    ${local('porting/README.md', t('16 个移植案例与代码', '16 porting examples with code'))}
+    ${local('full_audit/README.md', t('全目录对照与统计口径', 'Catalog coverage and counting rules'))}
+    ${local('full_audit/REPRODUCE.md', t('复现实验', 'Reproduce the experiments'))}
+    ${local('full_audit/all_entries.csv', t('全部 9,795 条记录（CSV）', 'All 9,795 entries (CSV)'))}
+  </div>`);
 $('#evidence').onclick = () => {
   const model = getCase();
   show(cases[current].name + t(' · 实验证据', ' · Evidence'),
     `<p>${model.extra}</p>${machines}<h3>${t('归档文件', 'Archived files')}</h3>
-     <div class="resources">${model.files.map(local).join('')}</div>
+     <div class="resources">${model.files.map(file => local(file)).join('')}</div>
      ${model.row ? `<a class="secondary" href="#entry/${model.row}">${t('查阅对应条目', 'Open finding')} #${model.row} ${icon('arrow')}</a>` : ''}`);
 };
 
